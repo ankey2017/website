@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>物管通 EstatePilot 用户操作手册</title>
+<style>
+:root {
+  --fs-body: 10.5pt;
+  --fs-h2: 15pt;
+  --fs-h3: 12pt;
+  --fs-cap: 9pt;
+  --fs-cover-sub: 13pt;
+  --fs-cover-title: 30pt;
+  --ff-head: 微软雅黑;
+  --ff-body: 微软雅黑;
+  --color-primary: #16309e;
+  --color-accent: #1e3fd8;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-faint: #9ca3af;
+  --color-border: #d6dbe8;
+  --color-pale: #eef2ff;
+  --color-ok: #0f8f6d;
+  --color-okbg: #eefaf5;
+  --color-warn: #c2760a;
+  --color-warnbg: #fffaef;
+  --sp-para: 4pt;
+}
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  line-height: 1.65;
+}
+p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  line-height: 1.65;
+  margin-top: var(--sp-para);
+  margin-bottom: var(--sp-para);
+  text-align: justify;
+}
+h2 {
+  font-family: var(--ff-head);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: left;
+  margin-top: 16pt;
+  margin-bottom: 6pt;
+}
+h3 {
+  font-family: var(--ff-head);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: left;
+  margin-top: 11pt;
+  margin-bottom: 3pt;
+}
+li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  line-height: 1.65;
+  text-align: justify;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+td p, th p {
+  margin-top: 0pt;
+  margin-bottom: 0pt;
+  line-height: 1.45;
+}
+@page {
+  @bottom-center { content: counter(page) " / " counter(pages); }
+}
+@page cover {
+  @bottom-center { content: none; }
+}
+section[role="cover"] { page: cover; }
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p style="text-align:center;font-size:var(--fs-body);color:var(--color-muted);margin-top:34pt;margin-bottom:0pt;">&nbsp;</p>
+  <p style="text-align:center;margin-top:18pt;margin-bottom:0pt;"><img src="images/linzi-logo.png" width="380" alt="林子软件 LOGO" style="display: block; margin-left: auto; margin-right: auto;"></p>
+  <p style="text-align:center;font-family:var(--ff-head);font-size:var(--fs-cover-title);font-weight:700;color:var(--color-primary);margin-top:74pt;margin-bottom:2pt;line-height:1.25;">物管通 EstatePilot</p>
+  <p style="text-align:center;font-family:var(--ff-head);font-size:19pt;font-weight:700;color:var(--color-text);margin-top:4pt;margin-bottom:6pt;line-height:1.3;">用户操作手册</p>
+  <p style="text-align:center;font-size:var(--fs-cover-sub);color:var(--color-muted);margin-top:10pt;margin-bottom:0pt;">小区物业收费、报修、停车、访客的全流程操作指引</p>
+  <p style="text-align:center;font-size:var(--fs-cover-sub);color:var(--color-muted);margin-top:2pt;margin-bottom:0pt;">按任务拆步骤，新人照着做就能上手</p>
+  <table style="border-collapse:collapse;width:78%;margin-top:70pt;">
+    <tbody>
+      <tr>
+        <td style="border:none;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);font-family:var(--ff-body);font-size:10pt;color:var(--color-muted);text-align:left;padding:5pt 0pt;">适用版本</td>
+        <td style="border:none;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);font-family:var(--ff-body);font-size:10pt;color:var(--color-text);text-align:left;padding:5pt 0pt;">V1.0.0</td>
+      </tr>
+      <tr>
+        <td style="border:none;border-bottom:1px solid var(--color-border);font-family:var(--ff-body);font-size:10pt;color:var(--color-muted);text-align:left;padding:5pt 0pt;">读者对象</td>
+        <td style="border:none;border-bottom:1px solid var(--color-border);font-family:var(--ff-body);font-size:10pt;color:var(--color-text);text-align:left;padding:5pt 0pt;">物业管理员、收费员、前台、维修师傅</td>
+      </tr>
+      <tr>
+        <td style="border:none;border-bottom:1px solid var(--color-border);font-family:var(--ff-body);font-size:10pt;color:var(--color-muted);text-align:left;padding:5pt 0pt;">维护人</td>
+        <td style="border:none;border-bottom:1px solid var(--color-border);font-family:var(--ff-body);font-size:10pt;color:var(--color-text);text-align:left;padding:5pt 0pt;">林子软件　18929748802（微信同号）</td>
+      </tr>
+      <tr>
+        <td style="border:none;border-bottom:1px solid var(--color-border);font-family:var(--ff-body);font-size:10pt;color:var(--color-muted);text-align:left;padding:5pt 0pt;">更新日期</td>
+        <td style="border:none;border-bottom:1px solid var(--color-border);font-family:var(--ff-body);font-size:10pt;color:var(--color-text);text-align:left;padding:5pt 0pt;">2026 年 11 月 28 日</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="text-align:center;font-size:9pt;color:var(--color-faint);margin-top:80pt;margin-bottom:0pt;">林子软件　数字化管理，经营更轻松</p>
+</section>
+
+<section role="toc" data-page-restart="1">
+{{TOC}}
+</section>
+
+<section role="content">
+
+<h2 id="sec-1" style="font-family:var(--ff-head);font-size:var(--fs-h2);font-weight:700;color:var(--color-primary);text-align:left;margin-top:6pt;margin-bottom:6pt;">一、这本手册怎么用</h2>
+
+<h3 id="sec-1-1" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:10pt;margin-bottom:4pt;">（一）手册信息</h3>
+
+<table style="border-collapse:collapse;width:100%;">
+  <thead>
+    <tr>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:10pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:5pt 7pt;width:22%;">项目</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:10pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:5pt 7pt;">内容</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">系统名称</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">物管通 EstatePilot（小区物业管理单机软件）</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">适用版本</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">V1.0.0（Windows 10 / 11　64 位，单机版）</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">读者</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">一线操作人员（收费员、前台、维修师傅）与管理员（物业主管 / 经理）</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">维护人</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">林子软件　联系电话 18929748802（微信同号）</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">更新日期</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">2026 年 11 月 28 日</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="sec-1-2" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:11pt;margin-bottom:4pt;">（二）按任务找页码，不要按菜单找</h3>
+
+<p>物业的日常活儿就那几件，所以本手册按「你要办的事」组织，而不是按软件左侧菜单罗列。菜单叫什么不重要，重要的是你想干什么。下表是任务索引，先在这里找到要做的事，再翻到对应章节。</p>
+
+<table style="border-collapse:collapse;width:100%;">
+  <thead>
+    <tr>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:44%;">你要办的事</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:36%;">看哪一节</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;">谁能做</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">每天上班先看一眼小区情况</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 2　查看首页看板</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">全部角色</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">新交付一栋楼，把房子和业主录进去</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 3 / 任务 4</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">收一户本月的物业费、打印收据</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 5　收取物业费</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">收费员、管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">月初批量生成本月应收</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 6　批量生成应收</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">收费员、管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">找出欠费户，打电话催缴并留痕</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 7　登记一次催缴</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">收费员、管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">业主来电报修，登记一张工单</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 8　登记报修单</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">前台、管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">派单给师傅、师傅完工回填</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 9　派单与完工</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员、工程维修</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">登记车位、登记车辆、查到期</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 10 — 任务 12</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">收费员、管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">有人来访，登记进出</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 13　登记访客与离开</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">前台、管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">发停水停电通知并张贴</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 14　发布公告</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">记一笔非物业费的收入或支出</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 15　记一笔收支</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">月底出收缴率报表交上去</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 16　导出报表</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">给新同事开账号、调权限</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 17　新建账号</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">改小区名称、收据抬头、催缴天数</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 18　修改基础参数</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">有人问「这数据谁改的」</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 19　查操作日志</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">换电脑 / 数据要带走</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 20　备份与迁移</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="sec-1-3" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:11pt;margin-bottom:4pt;">（三）三个先记住的操作习惯</h3>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;"><strong>一步一个动作。</strong>本手册里每一步只做一件事，做完再下一步。界面上带引号的文字（如「物业费收缴」）就是屏幕上原样的字，照着找即可。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;"><strong>看到「完成标志」再往下走。</strong>每个任务末尾都写了「完成标志」，也就是屏幕上会出现什么才算成功。没看到就说明没做成，别急着做下一步。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;"><strong>填错了先想「能不能改」。</strong>收费记录、催缴记录、操作日志这三类是只增不改的留痕数据，填错了要走冲正或作废，不能直接删。具体见第四章常见报错与处理。</li>
+</ol>
+
+<p class="note" style="border-left:3pt solid var(--color-accent);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:7pt;margin-bottom:7pt;">&nbsp;&nbsp;本手册所有截图均为软件真实界面，图中姓名、电话、门牌号、金额均为演示数据。你电脑上的数字会和截图不同，这是正常的。</p>
+
+<h2 id="sec-2" style="font-family:var(--ff-head);font-size:var(--fs-h2);font-weight:700;color:var(--color-primary);text-align:left;margin-top:16pt;margin-bottom:6pt;">二、上手前先弄清三件事</h2>
+
+<h3 id="sec-2-1" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:10pt;margin-bottom:4pt;">（一）数据存在哪、会不会丢</h3>
+
+<p>物管通是单机软件，所有数据存在你这台电脑的一个数据库文件里，不上传、不联网。</p>
+
+<table style="border-collapse:collapse;width:100%;">
+  <thead>
+    <tr>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:10pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:5pt 7pt;width:28%;">项目</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:10pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:5pt 7pt;">说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">数据库文件</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">estatepilot.db，默认在 %APPDATA%\EstatePilot\ 目录</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">附件</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">证件照、报修照片等，存放在同目录下的 attachments 文件夹</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">自动备份</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">每次启动软件自动备份一次到 backup 目录，保留最近 30 份，按日期命名</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">断网能否使用</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">能，全程离线，激活也是离线验签，不联网、不上报机器码</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">授权方式</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">买断制、一机一码，绑定本机机器码</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:7pt;margin-bottom:7pt;">&nbsp;&nbsp;<strong>重要：</strong>数据只有这一份，就在这台电脑上。换电脑、重装系统之前，一定要先把整个 EstatePilot 文件夹拷走（见任务 20）。不要以为「装在软件里就有云备份」——物管通没有云端。</p>
+
+<h3 id="sec-2-2" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:11pt;margin-bottom:4pt;">（二）四种角色分别能干什么</h3>
+
+<p>账号由管理员创建，一人一号，登录后能看到的菜单随角色变化。界面上藏起入口只是第一道，后台每个操作还会再校验一次角色，所以不用指望「换个账号」就能看到别人的数据。</p>
+
+<table style="border-collapse:collapse;width:100%;">
+  <thead>
+    <tr>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:10pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:5pt 7pt;width:16%;">角色</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:10pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:5pt 7pt;width:22%;">通常是</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:10pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:5pt 7pt;">主要能做的事</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">管理员</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">物业主管 / 经理</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">全部功能：档案、收费、工单、报表、账号、系统设置、操作日志、授权激活</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">收费员</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">前台 / 财务</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">收费录入与查询、欠费催缴、停车收费、访客登记；收支台账只读</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">工程维修</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">维修师傅</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">接单与完工、填处理结果与材料；房屋与业主档案只读、工单报表可看</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">普通员工</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">值班 / 内勤</td>
+      <td style="border:1px solid var(--color-border);font-size:10pt;color:var(--color-text);padding:5pt 7pt;text-align:left;">只读：看档案、看欠费清单、看公告，不能写入任何数据</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="sec-2-3" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:11pt;margin-bottom:4pt;">（三）第一次打开软件要做的四步</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>已拿到安装包或绿色版压缩包；电脑能正常启动 Windows；已联系销售方准备授权。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">解压压缩包，双击「物管通 EstatePilot」图标启动（绿色版免安装；也可用安装包安装）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">在弹出的创建管理员窗口中，填写登录账号、姓名和密码，<strong>密码不少于 6 位</strong>，点击「创建」。这一步不允许跳过。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">进入激活页后，点击复制「本机机器码」——是带横杠的 8 段字符，<strong>不要把格式改掉</strong>。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">把机器码发给销售方，收到授权码后粘贴进输入框，点击激活。验签通过后自动转入登录页。</li>
+</ol>
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>登录页出现，用刚创建的账号能登进去，右上角授权状态显示正常（不是「未授权」）。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;如果登录后右上角显示「未授权」，说明激活没成功。未授权状态下只能查看界面，不能录入数据——先解决授权再开始录数据，否则白干。</p>
+
+<h2 id="sec-3" style="font-family:var(--ff-head);font-size:var(--fs-h2);font-weight:700;color:var(--color-primary);text-align:left;margin-top:16pt;margin-bottom:6pt;">三、日常操作：按任务走</h2>
+
+<p>以下任务按一天到一年的实际顺序排列。第一次用建议照顺序做一遍：先把房子录进去，才能收费；收了费才有欠费；有了报修单才谈得上派单。</p>
+
+<h3 id="t1" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 1：登录与切换账号</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>已有可用账号；知道自己属于哪个角色。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">双击桌面图标启动，进入登录页。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">输入登录账号与密码，点击「登录」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">换人操作时，点击右上角的用户区域，选择「退出登录」，再用另一个账号登录。</li>
+</ol>
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>右上角用户区显示当前账号姓名和角色（如「收费员小林 / 收费员」），左侧菜单只出现该角色能看的项。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-accent);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;同一台电脑可以多人轮流登录，数据随角色可见。人员离职不要删账号，改为「停用」——历史收费记录和操作日志的归属关系都会保留，查账不断线。</p>
+
+<h3 id="t2" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 2：查看首页看板，判断今天该干什么</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>已登录。任何角色都能看看板。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">登录后默认停在「首页看板」。如果不是，点击左侧「首页看板」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">看上方六张指标卡（图 2-1 标注 1）：总户数、欠费户数、今日新增报修工单、待处理工单、本月物业费应收、本月实收金额。卡片左下角的小字给出补充口径，例如实收卡下方是本月收缴率。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">看左下「待催缴清单」（标注 2）：按欠费金额从大到小排，每行有房号、业主、欠费金额、逾期天数。左侧红色序号是欠费期数。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">看右下「待处理工单」（标注 3）：每行有工单号、房号或位置、报修内容摘要、状态（待派单 / 维修中）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">要直接干活就点右上「物业费收缴」（标注 4），或点清单右上角的「查看全部」跳到对应页面。</li>
+</ol>
+
+{{FIG:home.png|图 2-1　首页看板：六张指标卡（1）、待催缴清单（2）、待处理工单（3）、快捷入口（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>六个数字都能看到且不为空白；待催缴清单最上面那户，就是你这个月最该先打电话的人。</p>
+
+<p><strong>看板怎么读：</strong>不熟悉的时候，按下面这张对照表判断优先级。</p>
+
+<table style="border-collapse:collapse;width:100%;">
+  <thead>
+    <tr>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:34%;">看到的信号</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:30%;">说明什么</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;">该做什么</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">欠费户数大于 0，且逾期天数为红色</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">已过催缴提醒天数</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">做任务 7，登记催缴</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">本月实收为 0 而应收不为 0</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">本月还没开始收费</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">先做任务 6 生成应收，再逐户收取</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">待处理工单里「待派单」条数多</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">前台登记了但没人派单</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员做任务 9 派单</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">「维修中」挂了很多天</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">师傅没回填完工</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">催师傅回填，或改派他人</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="t3" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 3：新交付的楼栋，把房屋档案建起来</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员角色；手上有楼栋、单元、房号、建筑面积的清单（纸质台账或 Excel 都行）。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「房屋业主档案」，停在「房屋档案」页签（图 3-1 标注 1）。另一个页签「业主档案」是按业主维度看，此处先不用。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">录入前先用筛选区（标注 2）查一下这个房号在不在。搜索框支持「楼栋 / 房号 / 业主 / 电话」任一关键字，避免重复录入。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击右上「＋ 新增房屋」（标注 3）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">在弹窗里按顺序填（图 3-2 标注 1）：楼栋（例 3）、单元（例 2）、房号（例 1801）、建筑面积（单位 ㎡，<strong>填纯数字，不带单位</strong>）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选房屋性质（标注 2：住宅 / 商铺 / 办公）和房屋状态（空置 / 已入住 / 出租）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选交付日期（标注 3）。备注框可留空，也可写「交付时墙面有裂缝」这类交房记录。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击「保存」（图 3-2 标注 4）。</li>
+</ol>
+
+{{FIG:fangwuda.png|图 3-1　房屋档案：页签（1）、筛选区（2）、新增房屋（3）、行内操作（4）}}
+{{FIG:xinzfw.png|图 3-2　新增房屋弹窗：楼栋到面积（1）、性质与状态（2）、交付日期（3）、保存（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>列表里出现这条房号，状态显示为「空置」，操作列出现「登记业主 / 编辑 / 删除」三个按钮。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-accent);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;<strong>同一楼栋、同一单元内房号唯一。</strong>录重了软件会直接拦住，不会出现两套「1栋1单元101」。确实要分户（如 101 和 101-2），在房号里写清后缀，别靠备注区分。</p>
+
+<p><strong>一次要录一栋楼怎么办：</strong>先用模板批量导入楼栋、单元、房号。导入结束会告诉你成功几条、失败几条、失败原因——先看失败原因再补，不要反复整体重导。</p>
+
+<h3 id="t4" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 4：业主入住，把业主绑定到房屋</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>房屋档案已存在（任务 3）；有业主姓名、电话、证件信息。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">在「房屋档案」列表找到该房号，点击该行操作列的「登记业主」（图 3-1 标注 4）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填写业主姓名、联系电话（11 位手机号）、证件号码。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">如有多名共有人或家庭成员，继续添加；一套房设一名主业主。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">上传证件照或租赁合同作为附件（单张不超过 5MB，可多张）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">保存。</li>
+</ol>
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>列表该行的「主业主」从空白变成业主姓名，房屋状态改为「已入住」或「出租」。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-accent);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;附件不是必填，但建议把租赁合同传上去。业主退租、换人、押金纠纷时，合同是最直接的依据，比翻微信记录快得多。</p>
+
+<h3 id="t5" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 5：收一户的物业费并打印收据</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>收费员或管理员角色；房屋已建档；收费项目已在系统设置里建好（任务 18）。<strong>这是用得最多的一个任务，务必先走一遍。</strong></p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「物业费收缴」，停在「收费台账」页签（图 5-1 标注 1）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击右上「＋ 收费登记」（标注 3）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">在弹窗里选「收费房屋」（图 5-2 标注 1）——可以下拉选，也可以输入房号搜索。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「收费项目」（如物业服务费），再选「费用期间」（如 2026-11）。<strong>这两项选完，应收金额会自动算出来</strong>：按面积的按面积算，按户的按户算。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">核对「应收金额」（标注 2）。确实要改才改，改了必须写清原因（如「业主报修三个月未处理，减免 100 元」）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「实收金额」（标注 2 右侧）。<strong>实收等于应收，这笔就是已结清；实收小于应收，系统自动生成欠费差额。</strong></li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「收费方式」（现金 / 微信 / 支付宝 / 银行转账等）和「缴费日期」（标注 3）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">「收据号」留空会自动生成（前缀在系统设置里配，默认 SF），也可以照纸质收据手填。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击「保存收费」（标注 4）。</li>
+</ol>
+
+{{FIG:wuyejf.png|图 5-1　收费台账：页签（1）、生成应收（2）、收费登记（3）、底部汇总（4）}}
+{{FIG:wuyejf2.png|图 5-2　收费登记弹窗：房屋与项目（1）、应收与实收（2）、方式与日期（3）、保存（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>台账顶部「实收金额」变大、「收费记录」条数加一，新增那一行的状态显示为绿色「已结清」；点该行「收据」可以打印。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;<strong>不会重复收。</strong>同一房屋、同一项目、同一期间只允许一笔应收，重复录入会提示「该期间费用已登记」。确实收错了，不要删记录，找管理员做冲正（见第四章）。</p>
+
+<p><strong>实收金额怎么填才不会错：</strong></p>
+
+<table style="border-collapse:collapse;width:100%;">
+  <thead>
+    <tr>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:30%;">情况</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:32%;">实收怎么填</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;">结果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">业主足额缴纳</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">填与应收相同的金额</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">状态「已结清」，不产生欠费</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">业主只交一部分</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">填实际收到的钱</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">自动生成欠费差额，进待催缴清单</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">业主预交下月</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">填实收，费用期间选下月</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">该期间直接结清</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">业主现场要求抹零</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">改应收并填调整原因，或直接改实收</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">两种都行，但必须留原因</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="t6" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 6：月初批量生成本月应收</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员或收费员；房屋档案与收费项目都已就绪；本月这个期间还没生成过。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">进入「物业费收缴」，停在「收费台账」页签。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击右上「生成应收」（图 5-1 标注 2）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选择要生成的收费项目和费用期间，确认范围（全部楼栋或某几栋）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">确认生成，等待提示「生成成功 N 条」。</li>
+</ol>
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>台账条数增加；顶部「应收金额」合计等于应缴户数乘单价；状态列大部分为未缴费。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;生成前先看一眼本月是否已经生成过。重复生成会被「该期间费用已登记」拦住；但如果中途改过单价，要留意老数据是不是按老价生成的，必要时冲正重做。</p>
+
+<h3 id="t7" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 7：找出欠费户，登记一次催缴</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>该户已产生欠费（实收小于应收）；收费员或管理员。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">进入「物业费收缴」，点击「欠费催缴」页签（图 7-1 标注 1）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">看上方四张统计卡：欠费户数、欠费总额、重度欠费（逾期 90 天以上）、催缴提醒天数。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">看欠费清单（标注 3）：每行有房号 / 业主、联系电话、欠费金额、最长逾期天数、风险等级（轻度 / 中度 / 重度）、最近缴费时间。点行首的箭头可展开该户每期欠款明细。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">挑一户，点右侧「登记催缴」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">在弹窗里核对业主、电话、欠费金额（图 7-2 标注 1）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「催缴方式」（标注 2）：电话 / 上门 / 短信。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">在「沟通记录」（标注 3）写业主的实际答复，例如「业主表示本周五到物业办公室缴纳」。<strong>写原话，别写「已催」两个字。</strong></li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击「登记催缴」（标注 4）。</li>
+</ol>
+
+{{FIG:xuanfecs.png|图 7-1　欠费催缴：页签与统计（1）、催缴提醒说明（2）、欠费清单（3）}}
+{{FIG:djcs.png|图 7-2　登记催缴弹窗：业主信息（1）、催缴方式（2）、沟通记录（3）、提交（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>弹窗下方「历史催缴记录」出现刚才这一条；该户「最近缴费」列仍为空（钱还没收，只是催过）。</p>
+
+<p><strong>风险等级怎么用来排优先级：</strong></p>
+
+<table style="border-collapse:collapse;width:100%;">
+  <thead>
+    <tr>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:16%;">等级</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:22%;">逾期天数</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:38%;">建议动作</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;">频率</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">轻度</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">1 — 30 天</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">电话提醒，记录业主答复</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">每 7 天一次</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">中度</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">31 — 90 天</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">电话加上门，留书面记录</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">每 3 — 5 天一次</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">重度</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">90 天以上</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">上门加发书面催缴函，报主管；同步准备法律途径材料</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">每周一次</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="note" style="border-left:3pt solid var(--color-accent);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:7pt;margin-bottom:6pt;">&nbsp;&nbsp;催缴记录<strong>只增不改</strong>：谁在什么时候催的、业主怎么答复的都留着。业主后来说「没人通知我」，调出记录就能对上。也正因如此，填之前想清楚，别顺手乱写。</p>
+
+<h3 id="t8" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 8：业主来电报修，登记一张工单</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>前台或管理员；已问清房号与故障现象；可以拍现场照片。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「报修工单」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">先用上方状态页签（图 8-1 标注 1）确认这张单是不是已经有人登记过——「全部 / 待派单 / 维修中 / 已完成 / 驳回」，冒号后的数字就是条数。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击右上「＋ 登记报修」（标注 4）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">在弹窗里选「报修房号」（图 8-2 标注 1）。如果是楼道灯、电梯、水泵这类公共部位，选「公共区域 / 其他」，并在右侧「公共区域位置」写清楚，例如「3 栋大堂」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「报修类型」（水电故障 / 门窗损坏 / 电梯故障 / 其他）和「紧急程度」（普通 / 较急 / 紧急）（标注 2）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「联系电话」（11 位手机号），方便师傅出发前联系。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「报修内容」（标注 3）。<strong>写现象、位置、影响范围</strong>，例如「厨房水管接口渗水，地面有积水，已关总阀」。别只写「漏水」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">如有现场照片，点「上传图片」（标注 4）传上去（支持 JPG / PNG / WEBP / PDF，单个不超过 5MB）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点「保存」。</li>
+</ol>
+
+{{FIG:baoxgd.png|图 8-1　报修工单：状态页签（1）、筛选（2）、行内操作（3）、登记报修（4）}}
+{{FIG:baoxgd2.png|图 8-2　登记报修弹窗：房号与位置（1）、类型与紧急度（2）、报修内容（3）、现场照片（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>列表最上面出现新工单，工单号形如 WX-2026-0009，状态是「待派单」，维修人员列为空。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-accent);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;现场照片尽量拍。漏水点、门禁故障、破损的玻璃，拍下来挂在工单上，材料用了多少也记着，事后跟业主、跟上级都说得清。手机上拍完传到电脑再上传即可。</p>
+
+<h3 id="t9" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 9：派单给师傅，以及师傅完工回填</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员负责派单；工程维修角色负责接单完工。两台角色可以在同一台电脑上切换账号。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;"><strong>管理员派单：</strong>进入「报修工单」，在「待派单」页签找到这单。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点该行操作列的「派单」（图 8-1 标注 3）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选择维修人员，可填预计上门时间与备注（如「带上 4 分水龙头」），确认派单。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;"><strong>师傅完工：</strong>用工程维修账号登录，进入「报修工单」，在「维修中」页签找到自己的单。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点操作列「完工」，填写处理结果（换了什么、怎么修的）、使用材料及数量、完工时间，提交。</li>
+</ol>
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>工单状态从「待派单」变为「维修中」（派单后），再变为绿色「已完成」（完工后）；「已完成」页签的数字增加。</p>
+
+<p><strong>修不了怎么办：</strong>在完工窗口选「驳回」，填写驳回原因（<strong>不少于 10 个字</strong>，例如「需外委电梯维保单位处理，超出物业维修范围」）。前台回访业主后，可以重新派单或转外委。驳回原因写得越具体，前台跟业主解释越省事。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;已完成的工单<strong>不允许删除</strong>。确实要冲正，得管理员操作并写入操作日志。这是有意设计的——工单是责任的凭证，能随便删就等于没有记录。</p>
+
+<h3 id="t10" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 10：新增车位</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员或收费员；手上有机动车位分配表。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「停车管理」，停在「车位档案」页签（图 10-1 标注 4）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击右上「＋ 新增车位」（标注 3）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「车位编号」（图 10-2 标注 1，例 A-001，建议按区域编，便于现场找位）和「车位类型」（固定 / 临时 / 人防）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「区域」（标注 2，例如「地下车库 B 区」）和「绑定房屋」（选「不绑定」表示尚未分配）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「月租金」（标注 3，<strong>纯数字，单位元</strong>）和「车位状态」（空闲 / 在用 / 停用）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点「保存」（标注 4）。</li>
+</ol>
+
+{{FIG:tingcgl.png|图 10-1　停车管理：到期提醒（1）、登记车辆（2）、新增车位（3）、车位台账（4）}}
+{{FIG:xizcw.png|图 10-2　新增车位：编号与类型（1）、区域与绑定房屋（2）、租金与状态（3）、保存（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>车位列表出现新编号，状态为「空闲」，「绑定车辆」列为空。</p>
+
+<h3 id="t11" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 11：登记车辆并绑定车位</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>车位已建档（任务 10）；知道车牌号、车主姓名、停车到期日。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">进入「停车管理」，点击右上「登记车辆」（图 10-1 标注 2）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「车牌号」（图 11-1 标注 1）。<strong>要符合大陆车牌格式</strong>，例如 粤A12345，软件会校验。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「车主姓名」（标注 1 右侧）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「联系电话」（标注 2，11 位）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">可填车辆颜色与车型（标注 2 右侧），方便保安现场认车。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「绑定车位」（标注 3，下拉里显示如「A-001（在用）」）和「绑定房屋」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「停车到期日」（标注 4）。临停车辆可不填。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点「保存」。</li>
+</ol>
+
+{{FIG:dengjcl.png|图 11-1　登记车辆：车牌与车主（1）、联系电话（2）、绑定车位与房屋（3）、到期日（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>车位台账该车位的「绑定车辆」从 0 辆变成 1 辆；「车辆登记」页签出现该车牌。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-accent);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;<strong>车牌不会录重。</strong>格式校验加唯一约束，同一个车牌不可能出现两辆车。录入时报「车牌已存在」，说明这辆车之前登记过，去搜出来改，不要再新加一条。</p>
+
+<h3 id="t12" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 12：查到期的停车费并通知续费</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>停车管理可进入（收费员或管理员）。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">进入「停车管理」。页面顶部黄色横条会自动列出<strong>已到期或 7 天内到期</strong>的车牌（图 10-1 标注 1），例如「粤A10001（2026-10-01）」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点横条右侧「查看车辆」直接跳到车辆清单，只看得到期的。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">按到期日先后打电话通知业主续费。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">业主交费后，按任务 5 用「车位管理费」项目登记收款。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">到「车辆登记」页签找到该车，点「编辑」把停车到期日往后推。</li>
+</ol>
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>黄色提示条里不再出现这个车牌；车辆到期日已更新到下一周期。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-accent);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;到期提醒同时显示在首页和停车列表两处，别等到业主开车进闸被拦才发现过期。临停车辆只登记进出、按小时计费，不参与月度应收，不会搅乱月账。</p>
+
+<h3 id="t13" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 13：有人来访，登记进与出</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>前台或管理员。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「访客登记」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">先看清单里的「状态」列（图 13-1 标注 2）：绿色「在场」表示人还在小区里没走，「已离开」表示已登记离开。<strong>交接班时先看这一列。</strong></li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击右上「＋ 访客登记」（标注 4）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「访客姓名」（图 13-2 标注 1）和「联系电话」（11 位）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「来访房号」（标注 2）。选完后「被访业主」可留空，默认取该房号的主业主；也可手填实际被访人。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">确认「来访时间」（标注 3，默认当前时间），「离开时间」先留空。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「来访事由」（标注 4），例如「探亲访友」「家政服务」「快递配送」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点「保存」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">访客离开时，在清单里找到这条记录，点操作列「登记离开」（图 13-1 标注 3），系统自动写入离开时间。</li>
+</ol>
+
+{{FIG:fangkdj.png|图 13-1　访客登记：状态筛选（1）、在场标记（2）、登记离开（3）、访客登记入口（4）}}
+{{FIG:fangkdj2.png|图 13-2　访客登记录入：姓名与电话（1）、房号与业主（2）、进出时间（3）、来访事由（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>清单里新增一条，状态为绿色「在场」；登记离开后该行状态变为「已离开」，离开时间不再是横杠。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-accent);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;交接班时看一眼「在场」清单，就不用在口头交代「还有两个人在 3 号楼没走」。访客记录挂在房号上，业主档案里也能查到谁来访问过。</p>
+
+<h3 id="t14" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 14：发布停水停电公告</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员角色。收费员只能查看公告，看不到发布入口。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「公告通知」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击页面右上「发布公告」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「公告标题」（图 14-2 标注 1）。要写到一眼看懂，例如「关于 3 栋 11 月 8 日停水的通知」，不要只写「通知」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「公告类型」（通知 / 停水停电 / 缴费提醒 / 社区活动）和「生效日期」（标注 2）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「失效日期」（标注 3）。<strong>留空表示长期有效</strong>；填了日期，过期后自动失效但记录仍留档。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「公告正文」（标注 4）：几点停、停哪几栋、什么时候来水、注意事项。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点「保存并发布」。</li>
+</ol>
+
+{{FIG:tongzgg.png|图 14-1　公告通知：类型筛选（1）、生效与失效日期（2）、状态（3）、公告标题列表（4）}}
+{{FIG:tongzgg2.png|图 14-2　发布公告：标题（1）、类型与生效日期（2）、失效日期（3）、正文（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>列表最上面出现新公告，状态列显示绿色「生效」（生效日期是今天或之前）。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;物管通的公告是<strong>内部存档与打印张贴</strong>用途，不会推送到业主手机。想让业主在微信里收到通知，需在业主群另发，或改用云端物业系统。公告的价值在于留档：什么时候发过什么通知，事后能查。</p>
+
+<h3 id="t15" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 15：记一笔非物业费的收入或支出</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员。收费员的收支台账是只读的，看不到新增入口。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「收支台账」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">看上方四张汇总卡（图 15-1 标注 1）：收入合计、支出合计、收支结余、记录数。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击右上「＋ 新增收支」（标注 3）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「日期」和「类型」（图 15-2 标注 1：收入 / 支出）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「分类」（标注 2）。收入分停车费收入、广告位收入、场地租赁收入、其他；支出分人员工资、保洁耗材、维修材料、公共能耗、办公费用、其他。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「金额」（标注 2 右侧，纯数字）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「往来单位 / 人」（标注 3，例如「广告公司」「供电公司」）和「经办人」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">在「备注」（标注 4）写清事由，例如「10 月工资」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点「保存」。</li>
+</ol>
+
+{{FIG:shoujtj.png|图 15-1　收支台账：汇总卡（1）、类型与分类筛选（2）、新增收支（3）、金额与往来单位（4）}}
+{{FIG:shoujtj2.png|图 15-2　新增收支记录：日期与类型（1）、分类与金额（2）、往来单位与经办人（3）、备注（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>列表新增一条，收入为绿色带加号，支出为红色带减号；顶部收入或支出合计立即变化。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;<strong>物业费不要在这里重复录。</strong>物业费由收费模块汇总后自动并入收入，这里只记停车费、广告位、场地租赁这类非收费类收入。两边都录一遍会把营收算成两倍。凭证可以挂附件，查账时有据可依。</p>
+
+<h3 id="t16" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 16：月底导出收缴率报表</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员；或工程维修角色看工单部分报表。报表现算，不需要先生成。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「统计报表」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">在上方设统计条件（图 16-1 标注 1）：开始日期、结束日期、楼栋（全部或某栋）、收缴率分组（按楼栋 / 按项目）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点「生成报表」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">看汇总卡（标注 3）：涉及户数、应收金额、实收金额、欠费金额、收缴率。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">看下方分组明细（标注 4）：每栋的涉及户数、应收、实收、欠费、收缴率，右侧进度条直观对比。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">切换页签（标注 2）可看「工单统计」「收支汇总」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点右上「导出当前报表」，存成 Excel 交给上级。</li>
+</ol>
+
+{{FIG:tongjbb.png|图 16-1　统计报表：统计条件（1）、三个页签（2）、汇总卡（3）、分组明细（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>汇总卡的应收金额与「物业费收缴」台账顶部的应收金额一致（同口径同区间）；导出的 Excel 能正常打开，且合计与页面数字相同。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-accent);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;<strong>两套数字的问题没有了。</strong>报表直接读台账数据，不二次加工，台账改了报表就跟着变。没数据的楼栋显示 0 和 0.0%，不会留白让你以为漏了。</p>
+
+<h3 id="t17" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 17：给新同事开账号、配权限</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「账号管理」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击右上「＋ 新增账号」（图 17-1 标注 4）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填登录账号（建议用拼音，如 cashier2）、姓名、初始密码（不少于 6 位）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「角色」（标注 1）。选完后「可访问页面」（标注 2）会自动列出该角色能看的页面。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">保存，把账号和初始密码交给同事，让他登录后自己改密码。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">人员离职时，点该行「停用」（标注 3），<strong>不要删账号</strong>。</li>
+</ol>
+
+{{FIG:zanghaogl.png|图 17-1　账号管理：角色（1）、可访问页面（2）、停用（3）、新增账号（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>列表出现新账号，状态为绿色「启用」；用该账号登录，左侧菜单只剩它角色该有的项。</p>
+
+<p><strong>四种角色分别看到什么：</strong></p>
+
+<table style="border-collapse:collapse;width:100%;">
+  <thead>
+    <tr>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:18%;">角色</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;">可访问页面</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">管理员</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">全部页面</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">收费员</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">全部页面（收支台账只读）</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">工程维修</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">报修工单、房屋业主档案（只读）、统计报表（工单部分）</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">普通员工</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">首页看板、房屋业主档案、物业费收缴（均为只读）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:7pt;margin-bottom:6pt;">&nbsp;&nbsp;离职人员<strong>一定要停用而不是删除</strong>。停用后历史收费记录、操作日志里的归属关系都保留，查账不断线；删除会让「这笔钱是谁收的」变得查不清。</p>
+
+<h3 id="t18" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 18：修改小区名称、收据抬头、催缴天数</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员。这些参数决定打印出来的收据长什么样，<strong>第一次用就该配好</strong>。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「系统设置」，停在「基础参数」页签（图 18-1 标注 1）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「小区名称」（标注 2）——会出现在收据和报表上，写全称，例如「阳光花园」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「物业公司名称」。收据抬头留空时，会用小区名称。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">设「欠费提醒天数」（默认 7）：到期前 N 天开始在欠费清单里提示催缴。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">选「默认收费周期」（月 / 季 / 年），决定生成应收时的默认期间。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">填「收据抬头」和「收据号前缀」（默认 SF），前缀会拼在收据号前面。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点「保存设置」（标注 4）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">切到「收费项目」页签，维护物业服务费、公共能耗、垃圾清运、电梯费、车位管理费、装修管理费等项目的单价、计费方式（按面积 / 按户 / 按车位）和周期。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">切到「字典维护」页签，维护报修类型、收支分类、车位类型等下拉选项。</li>
+</ol>
+
+{{FIG:xitongsj.png|图 18-1　系统设置：五个页签（1）、基础参数（2）、运行信息（3）、保存设置（4）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>保存后重新打开「系统设置」，填的内容还在；去「物业费收缴」新建一笔，收据抬头和编号前缀已经是新配的。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;<strong>收费项目被引用后删不掉。</strong>已经被收费记录用过的项目，删除时会被拒绝，并提示有多少条在用。这是保护机制——删了会让历史记录失去项目名称。确实不用了，改成「停用」：停用后不出现在下拉里，历史记录照常显示。</p>
+
+<h3 id="t19" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 19：查操作日志，弄清数据是谁改的</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员。</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">点击左侧「操作日志」。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">用上方筛选（图 19-1 标注 1）按关键字（操作人 / 操作 / 对象 / 备注）、操作动作、操作人、日期区间过滤。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">看清单（标注 2）：时间、操作人、角色、操作、对象、结果、备注。成功是绿色「成功」，失败会标出来。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">需要交给上级或核对账目时，点右上「导出 Excel」。</li>
+</ol>
+
+{{FIG:caozrj.png|图 19-1　操作日志：筛选条件（1）、日志清单（2）、保留期限说明（3）}}
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>能按「操作人」筛出某个人当天的全部动作；某笔收费冲正、某张工单派单，都能在这里找到对应记录。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;日志记录登录、退出、收费冲正、工单派单与完工、字典变更、账号创建、激活等关键动作，<strong>只增不改，自动保留最近 3 个月</strong>。超过 3 个月的老日志会被清掉，需要长期留存的请按期导出 Excel 存档。</p>
+
+<h3 id="t20" style="font-family:var(--ff-head);font-size:var(--fs-h3);font-weight:700;color:var(--color-primary);text-align:left;margin-top:12pt;margin-bottom:4pt;">任务 20：换电脑 / 备份数据</h3>
+
+<p class="pre" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>前提：</strong>管理员；知道数据目录在哪。这一步做错会丢数据，请照顺序来。</p>
+
+<p><strong>备份步骤：</strong></p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">完全退出物管通（不只是关窗口）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">打开文件资源管理器，在地址栏粘贴 %APPDATA%\EstatePilot，回车。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">把整个 EstatePilot 文件夹复制到 U 盘或移动硬盘。里面有 estatepilot.db（数据库）、attachments（附件）、backup（自动备份）。</li>
+</ol>
+
+<p><strong>换到新电脑：</strong></p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">在新电脑上装好物管通，先启动一次并<strong>创建管理员账号</strong>，然后退出。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">同样打开 %APPDATA%\EstatePilot，把旧电脑拷来的 estatepilot.db 和 attachments 覆盖过去。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">重新启动软件，用旧电脑的管理员账号登录。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">到「系统设置」看授权状态，按提示取新机器码申请授权码并激活（<strong>授权一机一码，换电脑必须重新激活</strong>）。</li>
+</ol>
+
+<p class="done" style="border-left:3pt solid var(--color-ok);background-color:var(--color-okbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#0b5f49;margin-top:6pt;margin-bottom:5pt;">&nbsp;&nbsp;<strong>完成标志：</strong>新电脑上能看到旧电脑的全部房屋、收费、工单数据；附件（证件照、报修照片）能正常打开；授权状态正常。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#70430a;margin-top:6pt;margin-bottom:6pt;">&nbsp;&nbsp;<strong>顺序不要搞反。</strong>先在旧电脑上确认拷走的是最新数据，再动新电脑。反过来先在新电脑上录了半天数据，再覆盖旧库，那半天的活就没了。</p>
+
+<h2 id="sec-4" style="font-family:var(--ff-head);font-size:var(--fs-h2);font-weight:700;color:var(--color-primary);text-align:left;margin-top:16pt;margin-bottom:6pt;">四、常见报错与处理</h2>
+
+<p>下表按「现象 / 报错原文 — 可能原因 — 处理办法」三列排列。遇到问题时先在这里找，找不到再联系售后。</p>
+
+<table style="border-collapse:collapse;width:100%;">
+  <thead>
+    <tr>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 5pt;width:32%;">现象 / 报错原文</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 5pt;width:26%;">可能原因</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 5pt;">处理办法</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">右上角显示「未授权」，只能看界面、不能录入</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">授权码没激活成功；或换电脑、重装系统后机器码变了</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">到激活页重新复制本机机器码（8 段带横杠，别改格式）发给售后换授权码。数据不会丢，激活后照常使用</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">提示「该期间费用已登记」</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">同一房屋、同一项目、同一期间已经录过一笔应收</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">到「收费台账」按房号搜出那条记录，直接「编辑」补实收，不要新加一条</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">提示「该车牌已存在」，或车牌保存不了</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">车牌格式不对（如少了省份简称）；或这辆车之前登记过</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">检查是否为「粤A12345」格式；若是重复登记，到「车辆登记」搜出来编辑，别新建</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">新增房屋保存没反应，或提示房号重复</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">同楼栋单元内房号已存在；或必填项（楼栋、单元、房号）留空</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">先用筛选区按房号搜一次；确认三个必填项都填了，面积填纯数字不带「㎡」</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">点「删除」删不掉收费记录或已完成工单</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">收费记录与已完成工单属于留痕数据，不允许直接删除</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">收费错误找管理员做<strong>冲正</strong>（写原因，进操作日志）；工单由管理员冲正并写日志</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">删除收费项目时，提示有多少条在用</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">该项目已被收费记录引用，删除会让历史记录失去项目名称</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">改为「停用」：不再出现在下拉里，历史记录照常显示</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">收据打印出来抬头是空的，或还是老名字</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">「系统设置 → 基础参数」里的收据抬头或小区名称没保存</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">重新填写并点「保存设置」；收据抬头留空时会自动用小区名称</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">登录提示密码错误，但确定没输错</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">密码区分大小写；或账号已被管理员停用</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">确认大小写与输入法；找管理员在「账号管理」里「重置密码」，或检查状态是否为「启用」</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">同事说「看不到某个菜单」</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">角色权限不含该页面</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">属正常行为。确需开放，由管理员在「账号管理」里调整角色，改完立刻生效，重新登录即见</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">杀毒软件报毒，或双击没反应</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">单机小工具被部分杀软误报</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">先把软件加入杀毒软件信任列表再运行；仍不行联系售后</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">数据好像少了，或误删了数据</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">可能误操作；或打开了旧的数据库文件</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">先到 %APPDATA%\EstatePilot\backup 找最近的备份（保留 30 份，按日期命名），关掉软件后用备份文件替换 estatepilot.db。替换前先把当前库另存一份</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">软件启动慢，或列表卡</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">数据量大（如 1000 户、5 万条收费记录）；或电脑同时开了很多程序</td>
+      <td style="border:1px solid var(--color-border);font-size:9pt;color:var(--color-text);padding:4pt 5pt;text-align:left;">按设计规模，列表首屏应在 1 秒内加载。若明显超出，关掉其他程序重试；持续异常联系售后</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>仍无法解决时</strong>，联系售后前请准备好这三样，能大幅缩短处理时间：</p>
+
+<ol style="margin-top:4pt;margin-bottom:4pt;">
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">报错截图（整个窗口，不要只截报错文字）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">你在做什么操作时出的错（例如「点收费登记保存时」）。</li>
+  <li style="font-size:var(--fs-body);color:var(--color-text);text-align:justify;margin-bottom:2pt;">%APPDATA%\EstatePilot 目录下的 estatepilot.db 副本（先退出软件再拷）。</li>
+</ol>
+
+<p class="note" style="border-left:3pt solid var(--color-primary);background-color:var(--color-pale);padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:10pt;color:#26346b;margin-top:7pt;margin-bottom:6pt;">&nbsp;&nbsp;联系方式：18929748802（林子，微信同号）。工作时间外如未接听，加微信留言，看到会回。</p>
+
+<h2 id="sec-5" style="font-family:var(--ff-head);font-size:var(--fs-h2);font-weight:700;color:var(--color-primary);text-align:left;margin-top:16pt;margin-bottom:6pt;">五、附录：新手第一周建议怎么做</h2>
+
+<p>软件再顺手，一次把所有数据都搬进去也容易乱。建议按这个节奏来，一天做一件，做完再往下。</p>
+
+<table style="border-collapse:collapse;width:100%;">
+  <thead>
+    <tr>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:14%;">时间</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;width:52%;">做什么</th>
+      <th style="background-color:var(--color-pale);color:var(--color-primary);font-family:var(--ff-head);font-size:9.5pt;font-weight:700;border:1px solid var(--color-border);text-align:left;padding:4pt 6pt;">对应任务</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">第 1 天</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">装好、激活、配小区名称与收费项目、给自己和同事开账号</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">二（三）、任务 17、18</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">第 2 天</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">先录一栋楼的房屋和一个业主，跑通「收费 → 打收据」全流程</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 3、4、5</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">第 3 — 4 天</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">用导入模板把其余楼栋房屋批量导进去，逐个核对房号与面积</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 3</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">第 5 天</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">生成本月应收，把已经收过的钱补录进去</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 6、5</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">第 6 天</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">把现有欠费户过一遍，每户登记一次催缴</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 7</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">第 7 天</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">出一次收缴率报表，跟手上的台账对一遍数字</td>
+      <td style="border:1px solid var(--color-border);font-size:9.5pt;color:var(--color-text);padding:4pt 6pt;text-align:left;">任务 16</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>核对数字的方法：</strong>拿月底的收缴率报表，跟你原来 Excel 台账上的「本月应收」「本月实收」对。两个数对上，说明基础数据录对了；对不上，先查是不是有房屋漏录或单价配错——这比逐条翻记录快得多。</p>
+
+<p class="note" style="border-left:3pt solid var(--color-border);background-color:#f7f8fa;padding-left:8pt;padding-top:3pt;padding-bottom:3pt;font-size:9pt;color:var(--color-muted);margin-top:12pt;margin-bottom:4pt;">&nbsp;&nbsp;本手册适用于物管通 EstatePilot V1.0.0。软件升级后如界面有变化，以实际界面为准；手册同步更新时会修改首页的版本号与更新日期。</p>
+
+<p style="text-align:center;font-size:9pt;color:var(--color-muted);margin-top:8pt;">林子软件　技术支持 18929748802（微信同号）</p>
+
+</section>
+</body>
+</html>

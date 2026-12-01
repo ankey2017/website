@@ -1,0 +1,11 @@
+﻿frame 0/1840
+frame 200/1840
+frame 400/1840
+frame 600/1840
+frame 800/1840
+frame 1000/1840
+frame 1200/1840
+frame 1400/1840
+frame 1600/1840
+frame 1800/1840
+done E:\vscode\zhouji\webHome\_video\promo_drone.mp4 61.35

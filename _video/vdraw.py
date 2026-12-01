@@ -1098,6 +1098,120 @@ def make_label_sheet(seed=179, w=900, h=1100, cols=3, rows=5):
     return im
 
 
+def make_drone_schedule(seed=201, w=1140, h=780):
+    """Excel 排期表：同一台机的日期被两个客户重叠，撞期没人发现"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w - 1, h - 1], fill=(255, 255, 255, 255))
+    d.rectangle([0, 0, w - 1, 46], fill=(33, 115, 70, 255))
+    d.text((16, 8), "无人机租期排期 (改4).xlsx", font=font(26, "b"), fill=(255, 255, 255, 255))
+    cols = ["设备SN", "机型", "客户", "起租", "归还", "押金", "状态"]
+    base = [190, 190, 200, 130, 130, 130, 170]
+    k = w / float(sum(base))
+    colw = [int(v * k) for v in base]
+    colw[-1] = w - sum(colw[:-1])
+    y = 46
+    d.rectangle([0, y, w - 1, y + 44], fill=(235, 241, 246, 255))
+    x = 0
+    for c, cw in zip(cols, colw):
+        d.text((x + 12, y + 10), c, font=font(23, "b"), fill=(54, 68, 86, 255))
+        d.line([x, y, x, h], fill=(210, 216, 224, 255), width=1)
+        x += cw
+    rows = [
+        ("SN-3A7F21", "Mavic 3E", "中建八局", "11-20", "11-24", "8000", "已归还"),
+        ("SN-3A7F21", "Mavic 3E", "华测测绘", "11-22", "11-26", "8000", "在租"),
+        ("SN-5C11D8", "M300 RTK", "电力巡检", "11-21", "11-28", "20000", "在租"),
+        ("SN-5C11D8", "M300 RTK", "某影视公司", "11-25", "11-30", "?", "待确认"),
+        ("SN-9B33E0", "Matrice 350", "农科院", "11-18", "11-22", "", "维修中"),
+        ("SN-9B33E0", "Matrice 350", "植保队", "11-19", "11-25", "15000", "在租"),
+        ("SN-2D88A4", "Mavic 3T", "消防支队", "11-23", "11-27", "9000", "在租"),
+    ]
+    y += 44
+    rowh = 62
+    for i, r in enumerate(rows):
+        d.rectangle([0, y, w - 1, y + rowh], fill=(247, 250, 252, 255) if i % 2 == 0 else (255, 255, 255, 255))
+        d.line([0, y, w, y], fill=(214, 220, 228, 255), width=1)
+        x = 0
+        for j, (val, cw) in enumerate(zip(r, colw)):
+            col = (34, 46, 60, 255)
+            fw = "r"
+            if val in ("?", "维修中", "") or val == "在同一天":
+                col = (198, 42, 42, 255)
+                fw = "b"
+            d.text((x + 12, y + 16), val or "—", font=font(23, fw), fill=col)
+            x += cw
+        y += rowh
+    # 红框圈出前两行的租期重叠
+    rx0 = colw[0] + colw[1] + colw[2] + 2
+    d.rectangle([rx0, 46 + 44 + 4, w - colw[6] - 6, 46 + 44 + 62 * 2 - 4],
+                outline=(205, 50, 50, 210), width=3)
+    # 批注放在表格下方，不压数据
+    ny = 46 + 44 + 62 * len(rows) + 26
+    d.line([24, ny + 4, 24, ny + 44], fill=(205, 50, 50, 220), width=5)
+    d.text((44, ny), "同一台机，两单重叠 2 天", font=font(28, "b"), fill=(198, 42, 42, 240))
+    d.text((44, ny + 42), "排表的人没看出来，出库那天才发现", font=font(22), fill=(150, 96, 92, 235))
+    return im
+
+
+def make_contract(seed=203, w=820, h=1120, title="无人机租赁合同"):
+    """纸质租赁合同：签字栏空着、划痕条款手写补一句"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=4, fill=(252, 251, 247, 255))
+    d.text((w / 2, 52), title, font=font(38, "b"), fill=(44, 54, 70, 255), anchor="mm")
+    d.line([48, 92, w - 48, 92], fill=(150, 160, 176, 255), width=2)
+    # 条款
+    for i in range(7):
+        y = 122 + i * 74
+        d.text((48, y), f"{i + 1}.", font=font(22), fill=(120, 132, 150, 255))
+        _scribble(d, 82, y + 20, rng.randint(320, 520), rng, color=(96, 106, 124, 200), thick=2, gap_prob=0.2)
+        if rng.random() < 0.5:
+            _scribble(d, 82, y + 48, rng.randint(200, 460), rng, color=(96, 106, 124, 180), thick=2, gap_prob=0.22)
+    # 手写补充条款
+    y0 = 122 + 7 * 74 + 6
+    d.text((48, y0 - 30), "补充：", font=font(24, "b"), fill=(60, 70, 86, 255))
+    _scribble(d, 118, y0 + 4, 470, rng, color=(178, 44, 44, 225), thick=4, gap_prob=0.1)
+    _scribble(d, 118, y0 + 44, 380, rng, color=(178, 44, 44, 225), thick=4, gap_prob=0.12)
+    # 签字栏
+    sy = h - 250
+    d.line([48, sy, w - 48, sy], fill=(180, 190, 206, 255), width=1)
+    for i, lab in enumerate(["出租方", "承租方"]):
+        x = 60 + i * 380
+        d.text((x, sy + 34), lab, font=font(24), fill=(110, 120, 136, 255))
+        d.line([x, sy + 118, x + 250, sy + 118], fill=(150, 160, 176, 255), width=1)
+        if i == 1:
+            d.text((x + 60, sy + 78), "（没签）", font=font(26, "b"), fill=(198, 46, 46, 235))
+    return im
+
+
+def make_battery_tags(seed=205, w=780, h=620, n=8):
+    """电池标签：循环次数、健康度全靠手写，糊的"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cols, rows = 2, 4
+    cw, ch = w // cols, h // rows
+    for i in range(n):
+        x = (i % cols) * cw
+        y = (i // cols) * ch
+        d.rounded_rectangle([x + 10, y + 10, x + cw - 10, y + ch - 10], radius=8,
+                            fill=(250, 250, 246, 255), outline=(206, 210, 218, 255), width=2)
+        d.text((x + 28, y + 26), f"TB-{60 + i}", font=font(26, "b"), fill=(44, 54, 70, 255))
+        cyc = rng.choice(["循环 ?", "循环 138", "循环 92", "循环 210", "循环 ?", "循环 46", "循环 173", "循环 ?"])
+        d.text((x + 28, y + 66), cyc, font=font(24, "b" if "?" in cyc else "r"),
+               fill=(198, 42, 42, 235) if "?" in cyc else (70, 80, 96, 255))
+        health = rng.choice(["健康度 ??", "健康度 92%", "健康度 78%", "健康度 61%",
+                             "健康度 ?", "健康度 96%", "健康度 74%", "健康度 ?"])
+        d.text((x + 28, y + 102), health, font=font(24, "b" if "?" in health else "r"),
+               fill=(198, 42, 42, 235) if "?" in health else (70, 80, 96, 255))
+        if i % 3 == 0:
+            _scribble(d, x + 28, y + 140, rng.randint(100, 200), rng,
+                      color=(160, 120, 60, 210), thick=2, gap_prob=0.2)
+    return im
+
+
 def gradient_overlay(w, h, c1, c2, vertical=True):
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)

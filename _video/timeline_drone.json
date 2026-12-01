@@ -1,0 +1,28 @@
+{
+  "total": 61.35,
+  "rate": "+20%",
+  "s1": {
+    "start": 0.35,
+    "end": 17.17,
+    "dur": 16.82,
+    "wav": "E:\\vscode\\zhouji\\webHome\\_video\\audio\\drone_s1_r20.wav"
+  },
+  "s2": {
+    "start": 17.62,
+    "end": 43.14,
+    "dur": 25.51,
+    "wav": "E:\\vscode\\zhouji\\webHome\\_video\\audio\\drone_s2_r20.wav"
+  },
+  "s3": {
+    "start": 43.59,
+    "end": 53.55,
+    "dur": 9.96,
+    "wav": "E:\\vscode\\zhouji\\webHome\\_video\\audio\\drone_s3_r20.wav"
+  },
+  "s4": {
+    "start": 54.1,
+    "end": 57.55,
+    "dur": 3.46,
+    "wav": "E:\\vscode\\zhouji\\webHome\\_video\\audio\\drone_s4_r20.wav"
+  }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>probe</title>
+<style>
+:root {
+  --fs-body: 10.5pt;
+  --fs-cap: 9pt;
+  --color-primary: #16309e;
+  --color-text: #1f2937;
+  --color-warn: #c2760a;
+  --color-warnbg: #fff9ec;
+}
+body { font-family: 微软雅黑; font-size: var(--fs-body); color: var(--color-text); }
+p { font-size: var(--fs-body); color: var(--color-text); }
+</style>
+</head>
+<body>
+<section role="cover">
+  <p style="text-align:center;font-size:var(--fs-body);">COVER</p>
+  <p style="text-align:center;font-size:26pt;font-family:微软雅黑;font-weight:700;color:#16309e;">物管通</p>
+</section>
+<section role="body" data-page-restart="1">
+  <h2 style="font-size:16pt;font-family:微软雅黑;font-weight:700;color:#16309e;margin-top:14pt;margin-bottom:6pt;">一、测试章节</h2>
+  <p style="font-size:var(--fs-body);color:var(--color-text);">正文一段。</p>
+  <p style="border-left:3pt solid var(--color-warn);background-color:var(--color-warnbg);padding-left:8pt;font-size:var(--fs-body);color:#703f06;">&nbsp;&nbsp;<strong>注意：</strong>左边框段落测试。</p>
+  <figure style="text-align:center;margin-top:10pt;margin-bottom:6pt;">
+    <img src="images/home.png" width="575" alt="测试图">
+    <figcaption style="text-align:center;font-size:var(--fs-cap);color:#6b7280;">图 1-1　figure 图注测试</figcaption>
+  </figure>
+  <table style="border-collapse:collapse;width:100%;">
+    <thead>
+      <tr>
+        <th style="background-color:#eef2ff;color:#16309e;font-weight:700;border:1px solid #d6dbe8;text-align:left;">列一</th>
+        <th style="background-color:#eef2ff;color:#16309e;font-weight:700;border:1px solid #d6dbe8;text-align:left;">列二</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #d6dbe8;">甲</td>
+        <td style="border:1px solid #d6dbe8;">乙</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="text-align:center;font-size:9pt;color:#9ca3af;margin-top:10pt;">图片直排 + 图注段落（备用写法）</p>
+  <p style="text-align:center;margin-top:6pt;"><img src="images/home.png" width="500" alt="测试图2"></p>
+  <p style="text-align:center;font-size:9pt;color:#6b7280;">图 1-2　备用写法图注</p>
+</section>
+</body>
+</html>

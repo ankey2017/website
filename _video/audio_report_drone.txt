@@ -1,0 +1,6 @@
+@+18% speech(s1+s2+s3)=53.21s budget=53.20s
+target rate=+18%
+@+18% speech=53.21s
+retry @+20% speech=52.30s
+total=61.35s
+wav E:\vscode\zhouji\webHome\_video\master_drone.wav

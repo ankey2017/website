@@ -94,6 +94,8 @@ def build_broll():
         return build_broll_stock()
     if P.BROLL == "code":
         return build_broll_code()
+    if P.BROLL == "drone":
+        return build_broll_drone()
     return build_broll_ad()
 
 
@@ -368,6 +370,41 @@ def build_broll_code():
     return shots
 
 
+def build_broll_drone():
+    """无人机租赁三组画面：纸质合同 / Excel 排期撞车 / 电池与验机单
+    安全区：裁切窗口 x∈[160,1240]、y∈[210,2130]，标签条在 y≈300，道具从 y≥400 开始摆"""
+    W2, H2 = 1400, 2400
+    shots = []
+
+    # A：纸质合同 + 手写登记本 + 便签
+    a = build_desk(W2, H2)
+    ct = make_contract(203, 760, 1040).rotate(-6, expand=True, resample=Image.Resampling.BICUBIC)
+    a.alpha_composite(dof(ct, 0.35), (200, 430))
+    nb = make_notebook(207, 400, 520, "租机登记", (56, 88, 132)).rotate(11, expand=True, resample=Image.Resampling.BICUBIC)
+    a.alpha_composite(dof(nb, 0.9), (610, 1490))
+    a.alpha_composite(make_sticky(["承租方", "没签字"], 300, 240, seed=211), (850, 470))
+    shots.append(a)
+
+    # B：Excel 排期撞车
+    b = build_desk(W2, H2)
+    ex = make_drone_schedule(201, 980, 740).rotate(-3, expand=True, resample=Image.Resampling.BICUBIC)
+    b.alpha_composite(dof(ex, 0.2), (215, 610))
+    nb2 = make_notebook(213, 400, 480, "出库照片?", (120, 78, 46)).rotate(-9, expand=True, resample=Image.Resampling.BICUBIC)
+    b.alpha_composite(dof(nb2, 1.25), (620, 1600))
+    b.alpha_composite(make_sticky(["同一台机", "撞了两单"], 300, 250, seed=215), (880, 1250))
+    shots.append(b)
+
+    # C：电池标签 + 验机记录单
+    c = build_desk(W2, H2)
+    bt = make_battery_tags(205, 780, 620).rotate(-7, expand=True, resample=Image.Resampling.BICUBIC)
+    c.alpha_composite(dof(bt, 0.3), (220, 430))
+    ct2 = make_contract(217, 680, 920, "验机记录单").rotate(9, expand=True, resample=Image.Resampling.BICUBIC)
+    c.alpha_composite(dof(ct2, 1.0), (250, 1030))
+    c.alpha_composite(make_sticky(["少了 2 支桨", "谁认？"], 300, 240, seed=219), (860, 1100))
+    shots.append(c)
+    return shots
+
+
 def init_assets():
     global BG, BASE, BROLL, S3BG
     load_timeline()
@@ -416,18 +453,24 @@ def draw_topbar(img, t, label, idx=None, total=None):
 
 
 def draw_subtitles(img, t):
+    # 相邻字幕的时间区间有小幅重叠（衔接留的余量），取开始时间最晚的那条，
+    # 否则上一屏的字幕会拖进下一屏，出现「画面已是第 4 屏、字幕还是第 3 屏」。
+    hit = None
     for s, e, txt in SUBS:
         if s <= t < e:
-            p = clamp((t - s) / 0.24)
-            layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            draw_rich(layer, txt, 1650 + int(16 * (1 - ease_out(p))), 45, max_w=950,
-                      color=WHITE, hl_color=BLUE_L, weight="b", line_gap=1.32,
-                      shadow=(0, 3, (2, 8, 18, 200)))
-            if p < 1:
-                a = layer.split()[3].point(lambda v: int(v * ease_out(p)))
-                layer.putalpha(a)
-            img.alpha_composite(layer)
-            break
+            hit = (s, e, txt)
+    if hit is None:
+        return
+    s, e, txt = hit
+    p = clamp((t - s) / 0.24)
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_rich(layer, txt, 1650 + int(16 * (1 - ease_out(p))), 45, max_w=950,
+              color=WHITE, hl_color=BLUE_L, weight="b", line_gap=1.32,
+              shadow=(0, 3, (2, 8, 18, 200)))
+    if p < 1:
+        a = layer.split()[3].point(lambda v: int(v * ease_out(p)))
+        layer.putalpha(a)
+    img.alpha_composite(layer)
 
 
 # ---------------- 场景 1 ----------------
@@ -649,30 +692,43 @@ def scene_poster_xhs(img, t):
         sl -= 1
     d.text((W / 2, 690), P.SLOGAN, font=font(sl, "b"), fill=WHITE + (a,), anchor="mm")
 
-    # 互动提问卡
+    # 互动提问卡（文案按项目覆盖，默认沿用资管易口径）
+    ask1 = getattr(P, "END_ASK1", "你们单位的资产台账")
+    ask2 = getattr(P, "END_ASK2", "现在是怎么管的？")
+    ask3 = getattr(P, "END_ASK3", "评论区聊聊，我看到都会回")
     p2 = clamp((t - T3 - 0.9) / 0.7)
     if p2 > 0:
         a2 = int(255 * ease_out(p2))
-        cw, chh = 890, 300
+        cw, chh = 920, 300
         cx, cy = (W - cw) / 2, 830
         d.rounded_rectangle([cx, cy, cx + cw, cy + chh], radius=24,
                             fill=(255, 255, 255, int(20 * ease_out(p2))),
                             outline=(120, 170, 240, int(120 * ease_out(p2))), width=2)
-        d.text((W / 2, cy + 62), "你们单位的资产台账", font=font(38, "r"),
+        f1 = 38
+        while text_w(ask1, f1, "r") > cw - 70 and f1 > 24:
+            f1 -= 1
+        d.text((W / 2, cy + 62), ask1, font=font(f1, "r"),
                fill=(206, 220, 240) + (a2,), anchor="mm")
-        d.text((W / 2, cy + 126), "现在是怎么管的？", font=font(48, "b"),
+        f2 = 48
+        while text_w(ask2, f2, "b") > cw - 60 and f2 > 28:
+            f2 -= 1
+        d.text((W / 2, cy + 126), ask2, font=font(f2, "b"),
                fill=WHITE + (a2,), anchor="mm")
-        d.text((W / 2, cy + 210), "评论区聊聊，我看到都会回", font=font(30, "r"),
+        d.text((W / 2, cy + 210), ask3, font=font(30, "r"),
                fill=BLUE_L + (a2,), anchor="mm")
-        # 抖动的小手指向下
-        dy = int(6 * math.sin((t - T3) * 4.2))
-        d.text((W / 2, cy + 258 + dy), "👇", font=font(40), fill=(255, 214, 102) + (a2,), anchor="mm")
+        # 手绘下箭头（emoji 在部分字体下会变成方块，不用 emoji）
+        dy = int(5 * math.sin((t - T3) * 4.2))
+        ax, ay = W / 2, cy + 246 + dy
+        col = (255, 214, 102, a2)
+        d.line([ax, ay, ax, ay + 30], fill=col, width=5)
+        d.line([ax - 13, ay + 20, ax, ay + 36], fill=col, width=5)
+        d.line([ax + 13, ay + 20, ax, ay + 36], fill=col, width=5)
 
     # 卖点三条
     p3 = clamp((t - T3 - 1.8) / 0.6)
     if p3 > 0:
         a3 = int(255 * ease_out(p3))
-        chips = ["一套台账", "断网也能用", "一次付费"]
+        chips = getattr(P, "END_CHIPS", ["一套台账", "断网也能用", "一次付费"])
         cw2, gap = 268, 14
         start = (W - (len(chips) * cw2 + (len(chips) - 1) * gap)) / 2
         for i, c in enumerate(chips):
@@ -686,7 +742,7 @@ def scene_poster_xhs(img, t):
     p4 = clamp((t - T3 - 2.6) / 0.6)
     if p4 > 0:
         a4 = int(255 * ease_out(p4))
-        d.text((W / 2, 1380), "关注我 · 看更多管理实操", font=font(32, "b"),
+        d.text((W / 2, 1452), "关注我 · 看更多管理实操", font=font(32, "b"),
                fill=(255, 255, 255, a4), anchor="mm")
 
     d.text((W / 2, 1742), P.SUB_SLOGAN, font=font(26, "r"), fill=DIM + (a,), anchor="mm")

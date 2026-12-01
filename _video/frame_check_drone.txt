@@ -1,0 +1,48 @@
+== preview_drone_002.5.png mean=99.7
+   top      : mean= 74.0 bright%= 2.45 std= 55.4
+   card     : mean=118.8 bright%= 0.30 std= 32.1
+   below    : mean=116.1 bright%= 0.00 std= 46.9
+   subtitle : mean= 84.4 bright%= 1.93 std= 60.7
+   footer   : mean= 33.9 bright%= 0.00 std= 38.4
+== preview_drone_008.5.png mean=77.6
+   top      : mean= 37.2 bright%= 2.28 std= 40.5
+   card     : mean= 76.9 bright%= 0.31 std= 51.7
+   below    : mean= 95.6 bright%= 0.00 std= 57.7
+   subtitle : mean= 93.4 bright%= 1.92 std= 63.5
+   footer   : mean= 85.2 bright%= 0.00 std= 60.8
+== preview_drone_013.5.png mean=79.2
+   top      : mean= 42.5 bright%= 2.13 std= 43.4
+   card     : mean= 77.4 bright%= 0.31 std= 51.6
+   below    : mean= 96.5 bright%= 0.00 std= 57.3
+   subtitle : mean= 93.4 bright%= 0.08 std= 59.8
+   footer   : mean= 88.9 bright%= 0.00 std= 60.6
+== preview_drone_026.0.png mean=94.7
+   top      : mean= 47.0 bright%= 3.15 std= 38.6
+   card     : mean=189.7 bright%=70.92 std= 95.1
+   below    : mean= 31.6 bright%= 0.00 std= 18.0
+   subtitle : mean= 34.5 bright%= 2.70 std= 39.0
+   footer   : mean= 20.1 bright%= 0.00 std=  1.4
+== preview_drone_044.0.png mean=68.5
+   top      : mean= 72.4 bright%= 2.29 std= 29.5
+   card     : mean= 67.4 bright%= 0.47 std= 13.7
+   below    : mean= 66.6 bright%= 0.00 std=  1.2
+   subtitle : mean= 71.7 bright%= 0.68 std= 27.1
+   footer   : mean= 65.6 bright%= 0.00 std=  1.5
+== preview_drone_050.0.png mean=62.0
+   top      : mean= 72.1 bright%= 2.11 std= 28.5
+   card     : mean= 59.4 bright%= 0.51 std= 21.1
+   below    : mean= 48.3 bright%= 0.53 std= 22.0
+   subtitle : mean= 70.0 bright%= 0.56 std= 23.4
+   footer   : mean= 65.6 bright%= 0.00 std=  1.5
+== preview_drone_056.0.png mean=38.4
+   top      : mean= 39.8 bright%= 3.17 std= 41.1
+   card     : mean= 50.3 bright%= 5.15 std= 47.9
+   below    : mean= 32.3 bright%= 0.64 std= 20.8
+   subtitle : mean= 24.9 bright%= 0.00 std=  9.2
+   footer   : mean= 24.0 bright%= 0.00 std=  0.0
+== preview_drone_060.0.png mean=39.0
+   top      : mean= 39.9 bright%= 3.17 std= 41.2
+   card     : mean= 50.3 bright%= 5.15 std= 47.9
+   below    : mean= 35.8 bright%= 2.00 std= 33.4
+   subtitle : mean= 24.9 bright%= 0.00 std=  9.2
+   footer   : mean= 24.0 bright%= 0.00 std=  0.0

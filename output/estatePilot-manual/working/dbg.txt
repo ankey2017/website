@@ -1,0 +1,5 @@
+﻿begin
+com ok
+open ok
+pages=33
+ERR: 使用“0”个参数调用“Quit”时发生异常:“远程过程调用失败。 (异常来自 HRESULT:0x800706BE)”
