@@ -161,6 +161,12 @@ BGM_PRESETS = {
         bpm=92, pad_amp=0.074, harm=0.20, pad_atk=1.3,
         pluck=(0.048, 0.030), decay=7.6, kick=0.066, air=0.013, bell=0.020,
     ),
+    # g：温和明亮，Cmaj7-Em7-Am7-Fmaj7，速度不赶，铃音层多，适合教育/服务类
+    "g": dict(
+        chords=[[48, 52, 55, 59], [52, 55, 59, 62], [45, 48, 52, 55], [41, 45, 48, 52]],
+        bpm=84, pad_amp=0.076, harm=0.13, pad_atk=1.5,
+        pluck=(0.042, 0.027), decay=6.2, kick=0.040, air=0.016, bell=0.024,
+    ),
 }
 
 

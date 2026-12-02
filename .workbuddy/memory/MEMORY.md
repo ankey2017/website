@@ -6,15 +6,15 @@
 
 ## 产品排序约定（重要）
 - **新产品一律排最前**（用户 2026-11-28 明确要求）。首页 `product-grid` 的卡片顺序与全站导航中的产品顺序保持一致，均按「新 → 旧」。
-- 当前顺序（11 款）：飞租通 droneRent → 播销通 liveSell → 物管通 estatePilot → 资管易 assetKeeper → 客销管家 autoCRM → 广告工程管家 adProManager → 仓管通 stockKeeper → 码小匠 codeCraft → 租管通 rentKeeper → 货物销售管理系统 saleSystem → 企档通 qidantong。
-- 新增产品时：① 建 `products/<slug>/index.html`；② 在 `index.html` 的 `product-grid` **最前面**插入 pcard，并把后续卡片注释序号 +1；③ 用统一脚本重建所有页面 `<nav>`（产品页前缀 `../`，about.html 前缀 `products/`）。
+- 当前顺序（12 款）：幼管通 kindyPilot → 飞租通 droneRent → 播销通 liveSell → 物管通 estatePilot → 资管易 assetKeeper → 客销管家 autoCRM → 广告工程管家 adProManager → 仓管通 stockKeeper → 码小匠 codeCraft → 租管通 rentKeeper → 货物销售管理系统 saleSystem → 企档通 qidantong。
+- 新增产品时：① 建 `products/<slug>/index.html`；② 在 `index.html` 的 `product-grid` **最前面**插入 pcard，并把后续卡片注释序号 +1；③ 重建所有页面 `<nav>`（产品页前缀 `../`，about.html / about-us.html 前缀 `products/`）。**注意 about-us.html 的 nav 常被漏掉**，它用 `class="current"` 标记当前页。
 - 首页 `pick-grid`（怎么选）同样把新产品放在最前。
 
 ## 硬性口径
 - **购买渠道：只用爱发电**（商品链接 `https://ifdian.net/item/...`，主页 `https://ifdian.net/a/lin1030`）。禁止出现「极速卖码」等第三方发卡平台表述。
 - **联系方式：18929748802**（林子，微信同号）。新增页面如需电话，必须与之一致；JSON-LD 内为 `+86-18929748802`。
 - 授权模式统一表述为「买断制、一机一码、本地离线校验、1 次免费换机补发」。
-- 未激活状态的表述差异：飞租通/播销通/客销管家/物管通只能「查看界面」，资管易可试录 10 项，其余为「试用版限额」。按钮文案随之区分「下载 Windows 版」与「下载 Windows 试用版」。
+- 未激活状态的表述差异：飞租通/播销通/客销管家/物管通/幼管通只能「查看界面」，资管易可试录 10 项，其余为「试用版限额」。按钮文案随之区分「下载 Windows 版」与「下载 Windows 试用版」。
 
 ## 注意
 - 产品页购买按钮若仍是 `【替换成...】` 占位，说明该商品链接未填写，属待补项。
@@ -22,10 +22,14 @@
 
 ## 宣传视频
 - 已有脚本化出片流程：`_video/build_audio.py`（TTS+混音→timeline.json）→ `_video/vrender.py`（PIL 逐帧→ffmpeg）。
-- 配置驱动：每个产品一个 `_video/project_<slug>.py`，用环境变量 `VP` 选择，产物为 `promo_<slug>.mp4` + `关键帧_<slug>/`。已有 estate / crm / ad / asset / assetxhs / livesell / stock / code，另有 `_video/vrender_story.py` 走小红书经验分享风（adstory）。
+- 配置驱动：每个产品一个 `_video/project_<slug>.py`，用环境变量 `VP` 选择，产物为 `promo_<slug>.mp4` + `关键帧_<slug>/`。已有 estate / crm / ad / asset / assetxhs / livesell / stock / code / drone / kindy60，另有 `_video/vrender_story.py` 走小红书经验分享风（adstory）。
+- **同一产品出多版必须用不同 slug**（如幼管通纪实版走 `vrender_kindy.py` 占 `kindy`，60s 商务版是 `project_kindy60.py`），否则 `master_<slug>.wav` 会互相覆盖。
 - 功能段屏数不固定：`vrender.py` 已改成读 `len(SCREENS)`，要几屏给几屏（截图少的产品就给 5~7 屏）。
-- BGM 预设见 `build_audio.py` 的 `BGM_PRESETS`：a=90BPM 明快、b=78BPM 暖、c=102BPM 轻快、d=86BPM 朴实、e=96BPM 轻巧；项目里写 `BGM="e"` 切换。
+- BGM 预设见 `build_audio.py` 的 `BGM_PRESETS`：a=90BPM 明快、b=78BPM 暖、c=102BPM 轻快、d=86BPM 朴实、e=96BPM 轻巧、f=92BPM 科技、g=84BPM 温和明亮（教育类）；项目里写 `BGM="g"` 切换。
+- 痛点段 B-roll 的 `TAGS` 顺序必须与 `build_broll_*()` 里镜头的顺序一一对应，否则标签文案和画面内容对不上。
 - 改片长/改分镜只改项目配置或 `timeline`，无需重做画面；成片统一 9:16 / 30fps / H.264 / 60~62s。
 - 出片前用 `_video/check_proj.py`、`widths_proj.py` 自检；edge-tts 需绕过沙箱代理（`dangerouslyDisableSandbox`）才能连通。
 - 发小红书要用 `POSTER_MODE="xhs"` 的专版（片尾去掉官网/电话，换评论区引导），参考 `project_assetxhs.py`。
+- **纪实风另有独立流水线**：`_video/vrender_kindy.py` + `_video/build_audio_kindy.py`（不走 project_/VP 机制）。4K 2160×3840、写实照片 + 缓运镜、奶油底截图卡片、时间点写死的旁白、女声 Xiaoxiao。新增同类片复制这两个文件改常量即可。
+- 出 4K 成片时 `-crf` 用 22~23（颗粒会让 crf18 飙到 700MB+），并同时出一版 1080p 供上传。
 

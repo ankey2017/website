@@ -421,6 +421,125 @@ def make_notebook(seed=3, w=380, h=520, label="报修记录本", color=(38, 78, 
     return im
 
 
+def make_check_book(seed=221, w=940, h=1180):
+    """手写晨检记录本：姓名 / 体温 / 手 / 口 / 精神 / 异常处理"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=8, fill=(248, 246, 238, 255))
+    # 装订孔
+    for i in range(7):
+        cy = 90 + i * 150
+        d.ellipse([18, cy, 40, cy + 22], fill=(232, 228, 216, 255), outline=(206, 200, 186, 255))
+    d.text((w / 2 + 14, 56), "晨 检 记 录", font=font(42, "b"), fill=(48, 58, 76, 255), anchor="mm")
+    d.text((w - 96, 96), "小一班", font=font(24), fill=(120, 112, 100, 255))
+    d.line([46, 120, w - 34, 120], fill=(140, 148, 162, 255), width=2)
+
+    cols = [46, 226, 400, 512, 620, 730, w - 34]
+    heads = ["姓名", "体温", "手", "口", "精神", "处理"]
+    top = 132
+    d.rectangle([46, top, w - 34, top + 56], fill=(228, 232, 226, 255))
+    for i, hd in enumerate(heads):
+        d.text(((cols[i] + cols[i + 1]) / 2, top + 28), hd, font=font(24, "b"),
+               fill=(58, 70, 88, 255), anchor="mm")
+
+    rows = int((h - top - 90) / 74)
+    for i in range(rows + 1):
+        y = top + 56 + i * 74
+        d.line([46, y, w - 34, y], fill=(176, 186, 198, 255), width=1)
+    for cx in cols:
+        d.line([cx, top, cx, top + 56 + rows * 74], fill=(176, 186, 198, 255), width=1)
+
+    y0 = top + 56
+    for i in range(rows):
+        y = y0 + i * 74
+        # 姓名（手写）
+        _scribble(d, 62, y + 38, rng.randint(80, 130), rng, color=(58, 64, 80, 225), thick=3, gap_prob=0.12)
+        # 体温：多数正常，两处偏高
+        if i in (2, 6):
+            d.text((412, y + 18), rng.choice(["37.6", "37.8", "37.5"]), font=font(28, "b"),
+                   fill=(198, 44, 44, 235))
+        else:
+            d.text((428, y + 20), "36." + str(rng.randint(2, 8)), font=font(26),
+                   fill=(60, 72, 90, 225))
+        # 勾选
+        for cx in (462, 572, 682):
+            if rng.random() < 0.86:
+                d.text((cx, y + 20), "√", font=font(28, "b"), fill=(52, 110, 68, 220))
+        # 处理方式：偏高的那两行空着
+        if i not in (2, 6) and rng.random() < 0.3:
+            _scribble(d, 744, y + 40, rng.randint(60, 110), rng, color=(150, 108, 60, 210), thick=3, gap_prob=0.2)
+
+    # 红笔批注（圈住体温偏高的那两行，圈到「处理」列为止，表示处理方式是空的）
+    d.text((60, h - 74), "这两行没写怎么处理的", font=font(24, "b"), fill=(198, 50, 50, 230))
+    for ri in (2, 6):
+        ry = top + 56 + 74 * ri
+        d.ellipse([cols[1] + 96, ry + 6, w - 30, ry + 68],
+                  outline=(206, 54, 54, 175), width=3)
+    return im
+
+
+def make_fee_excel_kindy(seed=223, w=1120, h=780):
+    """幼儿园收费 Excel：应缴 / 已缴 / 差额，公式一错全错"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w - 1, h - 1], fill=(255, 255, 255, 255))
+    d.rectangle([0, 0, w - 1, 46], fill=(33, 115, 70, 255))
+    d.text((16, 8), "秋季收费(9月-11月)改3.xlsx", font=font(26, "b"), fill=(255, 255, 255, 255))
+
+    cols = ["班级", "幼儿", "应缴", "已缴", "差额", "备注"]
+    base = [150, 220, 190, 190, 200, 170]
+    k = w / float(sum(base))
+    colw = [int(v * k) for v in base]
+    colw[-1] = w - sum(colw[:-1])
+
+    y = 46
+    d.rectangle([0, y, w - 1, y + 44], fill=(235, 241, 246, 255))
+    x = 0
+    for c, cw in zip(cols, colw):
+        d.text((x + 12, y + 10), c, font=font(23, "b"), fill=(54, 68, 86, 255))
+        d.line([x, y, x, h], fill=(210, 216, 224, 255), width=1)
+        x += cw
+
+    rows = [
+        ("小一班", "陈○○", "2,400", "2,400", "0", ""),
+        ("小一班", "李○○", "2,400", "1,200", "?", "转了半年"),
+        ("小一班", "王○○", "2,400", "", "手改 2,400", "说交过"),
+        ("小二班", "张○○", "2,400", "2,400", "#REF!", ""),
+        ("小二班", "刘○○", "2,600", "2,600", "0", "含餐费"),
+        ("中一班", "赵○○", "2,200", "?", "#REF!", "现金"),
+        ("中一班", "孙○○", "2,200", "2,200", "0", ""),
+        ("大一班", "周○○", "2,800", "2,800", "0", "校车另计"),
+        ("大一班", "吴○○", "2,800", "", "?", ""),
+    ]
+    y += 44
+    rowh = 60
+    for i, r in enumerate(rows):
+        d.rectangle([0, y, w - 1, y + rowh],
+                    fill=(247, 250, 252, 255) if i % 2 == 0 else (255, 255, 255, 255))
+        d.line([0, y, w, y], fill=(214, 220, 228, 255), width=1)
+        x = 0
+        for j, (val, cw) in enumerate(zip(r, colw)):
+            col = (34, 46, 60, 255)
+            fw = "r"
+            if val in ("#REF!", "?", "手改 2,400"):
+                col = (198, 42, 42, 255)
+                fw = "b"
+            elif j >= 2:
+                fw = "r"
+                col = (52, 66, 86, 255)
+            d.text((x + 12, y + 14), val or "—", font=font(23, fw), fill=col)
+            x += cw
+        y += rowh
+
+    ny = 46 + 44 + 60 * len(rows) + 26
+    d.line([24, ny + 4, 24, ny + 46], fill=(205, 50, 50, 220), width=5)
+    d.text((44, ny), "拖公式拖到底，差一列就全是错", font=font(28, "b"), fill=(198, 42, 42, 240))
+    d.text((44, ny + 42), "月底还得挨个给家长打电话核", font=font(22), fill=(150, 96, 92, 235))
+    return im
+
+
 def make_sticky(text_lines, w=260, h=260, color=(255, 232, 128), seed=9):
     rng = random.Random(seed)
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))

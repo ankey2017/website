@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幼管通 KindyPilot - 幼儿园管理单机软件｜林子软件工具库</title>
+    <meta name="description" content="幼管通 KindyPilot，面向私立幼儿园与托育机构的园务管理单机软件：幼儿档案、班级管理、晨检录入与异常台账、接送签到签退与代接登记、通知公告、收费登记与欠费查询、操作日志。Windows 单机版，数据本地 SQLite 存储，一机一码永久授权。">
+    <meta name="keywords" content="幼管通,KindyPilot,幼儿园管理软件,幼儿园管理系统,晨检记录软件,接送考勤管理,幼儿园收费登记,幼儿档案管理,单机版幼儿园软件,买断制软件">
+    <meta property="og:title" content="幼管通 KindyPilot - 晨检、接送、收费，园里每天要留痕的事">
+    <meta property="og:description" content="Windows 单机版园务管理：幼儿档案、班级、晨检异常台账、接送代接登记、通知台账、收费与欠费，数据留在自己电脑。">
+    <meta property="og:type" content="product">
+    <meta property="og:image" content="../../assets/img/kindyPilot/home.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", system-ui, -apple-system, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #303133;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            color: inherit;
+        }
+
+        /* ---------- 头部 ---------- */
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: #fff;
+            padding: 56px 16px 64px;
+            text-align: center;
+            position: relative;
+        }
+        header .badge-top {
+            display: inline-block;
+            font-size: 13px;
+            letter-spacing: .5px;
+            background: rgba(255, 255, 255, .16);
+            border: 1px solid rgba(255, 255, 255, .3);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        header h1 {
+            font-size: 36px;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        header .en {
+            font-size: 15px;
+            letter-spacing: 3px;
+            color: #dbeafe;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        header .sub {
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 500;
+            letter-spacing: .3px;
+            text-shadow: 0 1px 3px rgba(15, 23, 42, .22);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header .kv {
+            display: flex;
+            justify-content: center;
+            gap: 10px 26px;
+            flex-wrap: wrap;
+            margin-top: 26px;
+            font-size: 15px;
+            opacity: .95;
+        }
+        header .kv span::before {
+            content: "✓";
+            color: #6ee7b7;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+        .hero-cta {
+            margin-top: 32px;
+        }
+        nav {
+            background-color: #1e40af;
+            padding: 12px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(30, 64, 175, .25);
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 8px;
+            font-size: 14.5px;
+            white-space: nowrap;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- 布局 ---------- */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .wrap {
+            padding-bottom: 40px;
+        }
+        .section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 36px 36px 32px;
+            margin: 26px 0;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, .05);
+        }
+        h2 {
+            color: #0b4bb3;
+            font-size: 25px;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+        .h2-sub {
+            color: #606266;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+        h3 {
+            color: #1f2d3d;
+            font-size: 20px;
+            margin: 36px 0 6px;
+            padding-left: 12px;
+            border-left: 4px solid #1677ff;
+        }
+        h3:first-of-type {
+            margin-top: 8px;
+        }
+        p {
+            color: #4b5563;
+        }
+        .desc-text {
+            color: #606266;
+            margin: 12px 0 0;
+            font-size: 15.5px;
+        }
+        .vlist {
+            list-style: none;
+            margin: 14px 0 0;
+        }
+        .vlist li {
+            position: relative;
+            padding: 6px 0 6px 26px;
+            font-size: 15.5px;
+            color: #4b5563;
+        }
+        .vlist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            color: #52c41a;
+            font-weight: bold;
+        }
+        .vlist li b {
+            color: #1f2d3d;
+        }
+
+        /* ---------- 按钮 ---------- */
+        .btn {
+            display: inline-block;
+            padding: 14px 34px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            margin: 8px 6px;
+            transition: transform .15s, box-shadow .15s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+        }
+        .btn-download {
+            background: #52c41a;
+            color: #fff;
+        }
+        .btn-buy {
+            background: #ff4d4f;
+            color: #fff;
+        }
+        .btn-ghost {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .55);
+        }
+        .center {
+            text-align: center;
+        }
+
+        /* ---------- 价值卡片 ---------- */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+        .value-card {
+            background: #f7f9fc;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 22px 20px;
+        }
+        .value-card .ico {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .value-card h4 {
+            font-size: 17px;
+            color: #0b4bb3;
+            margin-bottom: 6px;
+        }
+        .value-card p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        /* ---------- 流程条 ---------- */
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 0 4px;
+            padding: 16px 18px;
+            background: #f0f7ff;
+            border: 1px dashed #b8d8ff;
+            border-radius: 10px;
+        }
+        .flow span.node {
+            font-size: 14.5px;
+            color: #0b4bb3;
+            background: #fff;
+            border: 1px solid #b8d8ff;
+            border-radius: 999px;
+            padding: 4px 14px;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .flow span.arrow {
+            color: #91caff;
+            font-size: 14px;
+        }
+
+        /* ---------- 截图 ---------- */
+        .shot {
+            margin: 18px 0 0;
+            background: #f1f5f9;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 8px;
+            cursor: zoom-in;
+            transition: border-color .15s;
+        }
+        .shot:hover {
+            border-color: #91caff;
+        }
+        .shot img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        .shot-cap {
+            font-size: 13px;
+            color: #606266;
+            text-align: center;
+            padding: 8px 0 2px;
+        }
+        .shot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .shot-grid .shot {
+            margin: 0;
+        }
+        .shot-grid.three {
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        }
+        .shot-note {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        /* ---------- 提示框 ---------- */
+        .tip-box {
+            background: #fffbe6;
+            border-left: 4px solid #faad14;
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 15px;
+            color: #8a6100;
+        }
+        .tip-box strong {
+            color: #7a5600;
+        }
+
+        /* ---------- 对比表 ---------- */
+        .cmp-wrap {
+            overflow-x: auto;
+            margin-top: 22px;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+        }
+        table.cmp {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+            font-size: 15px;
+        }
+        table.cmp th,
+        table.cmp td {
+            padding: 13px 14px;
+            text-align: center;
+            border-bottom: 1px solid #eef2f7;
+        }
+        table.cmp thead th {
+            background: #fafafa;
+            color: #303133;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        table.cmp tbody th {
+            text-align: left;
+            font-weight: 500;
+            color: #303133;
+            background: #fafbfc;
+            white-space: nowrap;
+        }
+        table.cmp td.self {
+            background: #f0f7ff;
+            color: #0b4bb3;
+            font-weight: 600;
+        }
+        table.cmp .no {
+            color: #94a3b8;
+        }
+        table.cmp .yes {
+            color: #52c41a;
+            font-weight: 600;
+        }
+        table.cmp td small {
+            display: block;
+            color: #94a3b8;
+            font-size: 12.5px;
+            font-weight: 400;
+        }
+
+        /* ---------- 适用行业 ---------- */
+        .who-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .who-card {
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 18px 20px;
+            background: #fff;
+        }
+        .who-card h4 {
+            font-size: 16px;
+            color: #0b4bb3;
+            margin-bottom: 4px;
+        }
+        .who-card p {
+            font-size: 14px;
+            color: #606266;
+        }
+        .who-card .role-tag {
+            display: inline-block;
+            font-size: 12px;
+            background: #e8f2ff;
+            color: #0b4bb3;
+            border-radius: 4px;
+            padding: 1px 8px;
+            margin-bottom: 8px;
+        }
+
+        /* ---------- 步骤 ---------- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .step {
+            position: relative;
+            background: #f7f9fc;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 20px 18px;
+        }
+        .step .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #1677ff;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .step p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        /* ---------- FAQ ---------- */
+        .faq-item {
+            padding: 16px 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-item strong {
+            display: block;
+            color: #0b4bb3;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        .faq-item p {
+            color: #4b5563;
+            font-size: 15px;
+        }
+
+        /* ---------- 底部 CTA ---------- */
+        .final-cta {
+            background: linear-gradient(135deg, #0b4bb3 0%, #1677ff 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 44px 32px;
+            text-align: center;
+            margin: 26px 0;
+        }
+        .final-cta h2 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .final-cta p {
+            color: rgba(255, 255, 255, .92);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .final-cta .small {
+            font-size: 13px;
+            opacity: .85;
+            margin-top: 14px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 16px 40px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        footer a {
+            color: #1677ff;
+            text-decoration: none;
+        }
+        footer .footer-logo {
+            height: 46px;
+            width: auto;
+            margin: 0 auto 14px;
+            opacity: .92;
+        }
+        footer .footer-afdian {
+            margin-bottom: 8px;
+        }
+
+        /* ---------- 图片放大 ---------- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .92);
+            z-index: 999;
+            padding: 28px;
+            overflow: auto;
+            cursor: zoom-out;
+        }
+        .lightbox.on {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .lightbox img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+        .lightbox .close {
+            position: fixed;
+            top: 14px;
+            right: 22px;
+            color: #fff;
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            opacity: .8;
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 40px 16px 44px;
+            }
+            header h1 {
+                font-size: 26px;
+            }
+            header .sub {
+                font-size: 15.5px;
+            }
+            .section {
+                padding: 24px 18px;
+                border-radius: 10px;
+            }
+            h2 {
+                font-size: 21px;
+            }
+            h3 {
+                font-size: 18px;
+                margin-top: 28px;
+            }
+            .btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 320px;
+                font-size: 16px;
+            }
+            nav a {
+                margin: 0 5px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="badge-top">Windows 单机版 · 买断制</div>
+        <h1>幼管通</h1>
+        <div class="en">KindyPilot</div>
+        <p class="sub">今天来了几个孩子、晨检有没有异常、谁还没被接走、这个月钱收齐了没——<br>九个菜单，把园里每天都必须留痕的几件事管起来。</p>
+        <div class="kv">
+            <span>数据存本机，不上云</span>
+            <span>一次买断，无年费</span>
+            <span>断网也能登记</span>
+            <span>一机一码，离线激活</span>
+        </div>
+        <div class="hero-cta">
+            <a class="btn btn-download" href="http://14.215.237.133:1030/KindyPilot.zip" target="_blank">📥 下载 Windows 版</a>
+            <a class="btn btn-ghost" href="#feature">先看看功能界面</a>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="../../index.html">首页</a>
+    <a href="../kindyPilot/index.html">幼管通</a>
+    <a href="../droneRent/index.html">飞租通</a>
+    <a href="../liveSell/index.html">播销通</a>
+    <a href="../estatePilot/index.html">物管通</a>
+    <a href="../assetKeeper/index.html">资管易</a>
+    <a href="../autoCRM/index.html">客销管家</a>
+    <a href="../adProManager/index.html">广告工程管家</a>
+    <a href="../stockKeeper/index.html">仓管通</a>
+    <a href="../codeCraft/index.html">码小匠</a>
+    <a href="../rentKeeper/index.html">租管通</a>
+    <a href="../saleSystem/index.html">货物销售管理系统</a>
+    <a href="../qidantong/index.html">企档通</a>
+    <a href="../../about.html">售后与授权</a>
+</nav>
+
+<div class="container wrap">
+
+    <!-- 一、痛点与价值 -->
+    <div class="section">
+        <h2>园里最怕的不是事多，是出了事说不清</h2>
+        <p class="h2-sub">晨检记在本子上、接送靠老师认人、收费另开一张 Excel、通知发没发没人核——这些事平时不起眼，一旦出事全是责任问题。</p>
+
+        <p>幼管通把园所的一天拆成几个固定动作：早上按花名册晨检、入园签到、离园签退、按月登记缴费。每个动作都写进同一个本地数据库——谁在几点做了什么、那个孩子当时是什么状态，翻记录就能还原。老师账号只看得到本班，园长看全园。</p>
+
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="ico">🌡️</div>
+                <h4>晨检不是走过场</h4>
+                <p>按花名册逐人录入，默认"正常"，只点异常项；体温到 37.3℃ 自动标红，必须选处理方式才能保存。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">🚸</div>
+                <h4>谁接走的，记录里写着</h4>
+                <p>离园签退校验接送人是否在档案名单内；不在名单必须登记代接人、关系与委托人，操作人确认后写日志。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">💴</div>
+                <h4>收了多少、谁还欠着</h4>
+                <p>缴费一笔一登记，欠费按班汇总自动算差额，台账按月份或班级导出 Excel，对账不用再拉公式。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">🔒</div>
+                <h4>老师只看得到本班</h4>
+                <p>班级条件是后台强制附加的，不是前端藏个按钮；老师改不了收费、删不了档案、也管不了账号。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二、功能详解 -->
+    <div class="section" id="feature">
+        <h2>功能详解：跟着园里的一天走一遍</h2>
+        <p class="h2-sub">下面都是软件里的真实界面（数据为演示数据）。开学建档分班 → 每天早上晨检签到 → 白天发通知 → 下午离园签退 → 月底收费对账，就是完整的一圈。</p>
+
+        <div class="flow">
+            <span class="node">幼儿建档</span><span class="arrow">→</span>
+            <span class="node">分班</span><span class="arrow">→</span>
+            <span class="node">晨检</span><span class="arrow">→</span>
+            <span class="node">入园签到</span><span class="arrow">→</span>
+            <span class="node">离园签退</span><span class="arrow">→</span>
+            <span class="node">收费登记</span>
+        </div>
+
+        <h3>1. 工作台：今天园里什么情况，一屏看完</h3>
+        <p class="desc-text">登录第一屏只有四张看板：班级数、在园幼儿、今日考勤（已签到 / 应到，附出勤率）、晨检异常。每张都能点，点进去就是筛选好的对应列表。下面「今日记录」按时间倒序列出当天晨检、签到、缴费三类各最近 5 条，老师账号只看到本班的。</p>
+        <div class="shot">
+            <img src="../../assets/img/kindyPilot/home.png" alt="幼管通工作台界面" loading="lazy">
+            <div class="shot-cap">工作台：班级数、在园幼儿、今日考勤、晨检异常 + 今日记录</div>
+        </div>
+        <ul class="vlist">
+            <li><b>数值实时算，不做缓存：</b>看板和列表页同一个口径，不会出现两个地方数字对不上。</li>
+            <li><b>数字能点进去：</b>「晨检异常」那格点开就是筛好的异常名单，不用自己再筛一遍。</li>
+            <li><b>老师看到的是本班：</b>同一张工作台，老师账号进去只统计自己班的孩子。</li>
+        </ul>
+
+        <h3>2. 幼儿档案：必填只七项，老师才愿意录</h3>
+        <p class="desc-text">必填是姓名、性别、出生日期、班级、入园日期、家长姓名、联系电话七项，其余选填：与幼儿关系、过敏史、既往病史、接送人、备注。过敏史在列表上用红色标签标出来，晨检和带班时一眼能看到。</p>
+        <div class="shot-grid">
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/youerda.png" alt="幼儿档案列表界面" loading="lazy">
+                <div class="shot-cap">幼儿档案：按班级、状态、姓名或电话筛选，可导出 Excel</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/youerda2.png" alt="新增幼儿档案界面" loading="lazy">
+                <div class="shot-cap">新增幼儿：必填七项，过敏史与接送人单独留栏</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>接送人名单就在这里：</b>档案里登记的联系人和接送人，就是离园签退校验的依据——名单不填全，签退时就得走代接流程。</li>
+            <li><b>有记录的孩子删不掉：</b>已经产生晨检或接送记录的档案只能改成「离园」，不能删除，历史留得住。</li>
+            <li><b>复制上一条：</b>不做 Excel 批量导入，改用逐条录入 + 复制上一条，省掉维护导入模板的麻烦，也避免脏数据。</li>
+        </ul>
+
+        <h3>3. 班级管理：分班是后面所有统计的组织单位</h3>
+        <p class="desc-text">班级记名称、班型（托班 / 小班 / 中班 / 大班 / 混龄班）、带班老师、额定人数、状态。列表直接显示在园人数与额定人数，超员标黄提示但不硬拦。删班级之前会检查是否还有在园幼儿，有就提示先转班。</p>
+        <div class="shot-grid">
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/classgl.png" alt="班级管理列表界面" loading="lazy">
+                <div class="shot-cap">班级管理：在园人数 / 额定人数一栏看清，超员标黄</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/classgl2.png" alt="新增班级界面" loading="lazy">
+                <div class="shot-cap">新增班级：班型、带班老师、额定人数</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>带班老师绑在班上：</b>老师账号的可见范围就是从这儿来的，不用单独配权限。</li>
+            <li><b>超员只提示不拦截：</b>新来的孩子临时多一个很正常，先提醒，别把业务卡死。</li>
+            <li><b>班级停用不删除：</b>毕业班停用之后，历史晨检、考勤、缴费记录照样查得到。</li>
+        </ul>
+
+        <h3>4. 晨检管理：一个班三十个孩子，十分钟录完</h3>
+        <p class="desc-text">选班级和日期，加载当天花名册，默认全园"正常"，只对异常的孩子点选。录入项是体温、精神状态、皮肤、口腔咽部、异常备注。体温 ≥37.3℃ 自动标记异常并弹窗，要求填写处理方式——家长接回、留观、就医，三选一。</p>
+        <div class="shot-grid three">
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/qengjgl1.png" alt="晨检录入界面" loading="lazy">
+                <div class="shot-cap">晨检录入：花名册逐人，一键全部正常后只改异常</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/qengjgl2.png" alt="晨检异常标记界面" loading="lazy">
+                <div class="shot-cap">体温 ≥37.3℃ 自动异常，处理方式必填</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/qengjgl3.png" alt="晨检异常台账界面" loading="lazy">
+                <div class="shot-cap">异常台账：按日期与班级筛选，带处理方式与跟进人</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>一键全正常：</b>绝大多数孩子没问题，先全打正常再改个别，比逐个点快得多。</li>
+            <li><b>37.3℃ 是硬线：</b>到了就判异常，不靠老师目测和手感。</li>
+            <li><b>处理方式必填：</b>家长接回 / 留观 / 就医，事后要追的时候有依据。</li>
+            <li><b>当日记录锁定：</b>保存之后锁定，要改得园长权限，改了什么留在日志里。</li>
+            <li><b>未检名单标红：</b>每日汇总给出应检、已检、异常数，谁漏检了一眼就能看到。</li>
+        </ul>
+
+        <h3>5. 接送考勤：安全责任，唯一的书面依据</h3>
+        <p class="desc-text">签到和签退分开登记，界面就是班级花名册，点孩子即完成打卡并记录时间。离园时校验接送人是否在档案登记的联系人或接送人名单内；不在名单里的，必须填写代接人姓名、与幼儿关系、委托人，由操作人确认，确认记录写进日志。</p>
+        <div class="shot-grid three">
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/jierkq1.png" alt="入园签到界面" loading="lazy">
+                <div class="shot-cap">入园签到：按班点选，记录时间与操作人</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/jierkq2.png" alt="离园签退界面" loading="lazy">
+                <div class="shot-cap">离园签退：校验接送人，非名单人员走代接登记</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/jierkq3.png" alt="接送记录与考勤汇总界面" loading="lazy">
+                <div class="shot-cap">接送记录与考勤汇总：出勤天数、请假天数可导 Excel</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>重复签到以第一次为准：</b>手滑点两下不会多出一条记录。</li>
+            <li><b>代接必须留痕：</b>代接人是谁、什么关系、谁委托的、谁确认的，四样都记下来。</li>
+            <li><b>请假不做审批流：</b>老师直接在汇总里把当天标成"请假"并选病假 / 事假——够用就行，不必再走一道审批。</li>
+            <li><b>月度出勤直接导：</b>当月出勤天数、请假天数随列表导出，家长问就有数。</li>
+        </ul>
+
+        <h3>6. 通知公告：发没发、告没告知家长，都查得到</h3>
+        <p class="desc-text">园长发布通知时填标题、正文、接收范围（全园或指定班级），发布后生成记录。老师在本班查看已发布通知，并手工回填"已告知家长人数"。通知支持置顶与作废，作废不删除记录。</p>
+        <div class="shot">
+            <img src="../../assets/img/kindyPilot/tonggg.png" alt="通知公告界面" loading="lazy">
+            <div class="shot-cap">通知公告：接收范围、发布人、已告知家长人数一栏记录</div>
+        </div>
+        <ul class="vlist">
+            <li><b>这是园内台账，不是家长 App：</b>不做消息推送，替代的是墙上那张纸质通知登记表。</li>
+            <li><b>作废留痕：</b>发错了可以作废，但记录还在——谁发的、什么时候发的，一清二楚。</li>
+            <li><b>已告知人数要回填：</b>纸质通知最难证明的就是这一步，现在有个具体数字。</li>
+        </ul>
+
+        <h3>7. 收费登记：记一笔，欠费自动算出来</h3>
+        <p class="desc-text">内置五个收费项目：保育费、伙食费、校车费、兴趣班、代收代付，名称和默认金额都能改。选幼儿 → 收费项目 → 费用期间 → 金额 → 收款方式 → 收款日期，保存即生成一条缴费记录，并自动算出这个孩子本期的欠费。收款方式五种：现金、微信、支付宝、银行转账、POS。</p>
+        <div class="shot-grid three">
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/shoufdj.png" alt="收费登记界面" loading="lazy">
+                <div class="shot-cap">收费登记：园所 / 班级 / 项目 / 期间 / 金额 / 收款方式</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/shoufdj2.png" alt="缴费记录与欠费查询界面" loading="lazy">
+                <div class="shot-cap">缴费记录与欠费查询：按班汇总应缴、已缴与差额</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/shoufdj3.png" alt="收费台账导出界面" loading="lazy">
+                <div class="shot-cap">台账导出：按月份或班级导出缴费明细 Excel</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>欠费不用自己拉公式：</b>应缴（项目标准）减已缴，差额就是欠费，按班级汇总。</li>
+            <li><b>录错只能作废：</b>不支持直接改金额，作废要填原因并留痕——账不能悄悄改。</li>
+            <li><b>项目名和金额自己定：</b>兴趣班收多少、校车费几档，园里说了算。</li>
+            <li><b>这版不打收据：</b>台账导 Excel 用现有票据手工填；套打放在后面的版本。</li>
+        </ul>
+
+        <h3>8. 系统设置与操作日志：数据归园里自己管</h3>
+        <p class="desc-text">系统设置三个页签：园所信息（名称、电话、地址、收据抬头）、账号管理（新增、重置密码、启停用）、备份恢复（立即备份、从备份恢复、打开备份目录）。密码用 bcrypt 哈希存储，连续 5 次登录失败锁定 15 分钟。操作日志记登录、退出、新增、修改、删除、导出、授权激活七类动作。</p>
+        <div class="shot-grid">
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/yonfgl.png" alt="系统设置界面" loading="lazy">
+                <div class="shot-cap">系统设置：园所信息、账号管理、备份恢复三个页签</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/kindyPilot/caozrj.png" alt="操作日志界面" loading="lazy">
+                <div class="shot-cap">操作日志：时间、账号、模块、动作、对象与变更摘要</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>每天自动备份：</b>当天首次启动备份一次，保留最近 30 份，存在本机。</li>
+            <li><b>日志只读、删不掉：</b>这是底线——谁改了什么，翻得到。</li>
+            <li><b>数据就在一个文件里：</b>%APPDATA%\KindyPilot\data\kindypilot.db，复制走就是完整备份。</li>
+        </ul>
+
+        <p class="shot-note">以上截图为软件实际界面，图中园所名称、幼儿姓名与金额均为演示数据。</p>
+    </div>
+
+    <!-- 三、角色 -->
+    <div class="section">
+        <h2>两个角色，各看各的</h2>
+        <p class="h2-sub">MVP 只做园长和老师两个账号——园所九成的日常分工就是这两类，再细的权限留到后面的版本，先把好用的两个做扎实。</p>
+        <div class="who-grid">
+            <div class="who-card">
+                <span class="role-tag">园长</span>
+                <h4>举办者、园长</h4>
+                <p>全部模块的查看与操作、账号管理、授权激活、各类导出。看的是全园数据：几个班、多少孩子、今天出勤多少、晨检有没有异常、这个月收了多少还欠多少。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">老师</span>
+                <h4>主班、配班教师</h4>
+                <p>本班幼儿档案的录入与修改、晨检登记、接送登记、查看本班通知。做的是一天里的具体动作，看不到别的班。</p>
+            </div>
+        </div>
+        <div class="tip-box">
+            <strong>老师账号明确不能做的四件事：</strong>不能跨班查看、不能删除幼儿档案、不能改收费记录、不能管理账号。这几条不是靠界面藏按钮，是在服务端统一拦截——前端也绕不过去。
+        </div>
+    </div>
+
+    <!-- 四、适用人群 -->
+    <div class="section">
+        <h2>适合哪些人用</h2>
+        <p class="h2-sub">一个园、一台电脑、一两个人在电脑前管台账的园所最合适。班多、孩子多不是问题，人多、点多才需要另一套东西。</p>
+        <div class="who-grid">
+            <div class="who-card">
+                <h4>私立幼儿园</h4>
+                <p>园长本人就是决策者，最烦的是晨检记录和月底收费对账这两件事。</p>
+            </div>
+            <div class="who-card">
+                <h4>托育机构 / 托班</h4>
+                <p>孩子小、接送人多，代接登记和异常留痕是实打实的刚需。</p>
+            </div>
+            <div class="who-card">
+                <h4>幼儿园分园 / 独立园区</h4>
+                <p>单个园区自己管自己的账，一个园一个库，不需要总部汇总。</p>
+            </div>
+            <div class="who-card">
+                <h4>刚上系统的小园</h4>
+                <p>两三个班、几十个孩子，用不上复杂的家园 App，也不想按年交订阅费。</p>
+            </div>
+        </div>
+        <div class="tip-box">
+            <strong>说清楚不合适的情况：</strong>单机版是一个园一个库，不支持多园区汇总、不支持多台电脑同时连同一个数据库、不做家长端和手机 App、不做消息推送、不做在线缴费、不做自动计费规则与批量开单、不接门禁闸机与监控。需要家长在手机上看孩子在园情况、多园区统一管理的，属于网络版范畴。幼管通的定位是<strong>一个幼儿园、一台电脑，把每天必须留痕的几件事管清楚</strong>。
+        </div>
+
+        <div class="tip-box" style="background:#f0f7ff;border-left-color:#1677ff;color:#0b4bb3;">
+            <strong style="color:#0b4bb3;">上面这些"不合适"，有一部分是能改的。</strong>如果这款软件和你园里的流程差一两步——多一个字段、换一套单据格式、加一道审批、多一条业务线——都可以做<b>定制修改开发</b>，不必为了一个环节换掉整套工具。<a href="../../about.html#custom" style="color:#1677ff;font-weight:600;">看看能定制什么 →</a>
+            <br>🌐 <b>需要家长端、手机操作、多园区统一看数？</b>这几款软件的网络版会陆续上线，进度和方案可以直接<a href="../../about.html#contact" style="color:#1677ff;font-weight:600;">联系开发者</a>。
+        </div>
+    </div>
+
+    <!-- 五、对比 -->
+    <div class="section">
+        <h2>跟纸质本、Excel、家园共育 App 比，差在哪</h2>
+        <p class="h2-sub">家园 App 的重点是"给家长看"，幼管通的重点是"园里自己留痕"——两件事，别混着比。</p>
+        <div class="cmp-wrap">
+            <table class="cmp">
+                <thead>
+                    <tr>
+                        <th>对比项</th>
+                        <th>纸质本 + Excel</th>
+                        <th>家园共育 App</th>
+                        <th>幼管通</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>晨检记录</th>
+                        <td class="no">纸质本，事后翻不到</td>
+                        <td>重在给家长看，园内台账较弱</td>
+                        <td class="self">花名册逐人录，≥37.3℃ 自动标红</td>
+                    </tr>
+                    <tr>
+                        <th>接送留痕</th>
+                        <td class="no">靠老师认人</td>
+                        <td>有打卡，代接未必强制登记</td>
+                        <td class="self">名单校验 + 代接登记 + 写日志</td>
+                    </tr>
+                    <tr>
+                        <th>收费与欠费</th>
+                        <td class="no">另开一张表，公式容易错</td>
+                        <td class="no">通常要另配收费模块</td>
+                        <td class="self">缴费一笔一登记，欠费按班自动算</td>
+                    </tr>
+                    <tr>
+                        <th>老师权限</th>
+                        <td class="no">没有这一说</td>
+                        <td>有，但班与数据常混在一起</td>
+                        <td class="self">按班强制隔离，改不了收费</td>
+                    </tr>
+                    <tr>
+                        <th>数据在哪</th>
+                        <td>纸本 / 自己电脑</td>
+                        <td class="no">厂商服务器</td>
+                        <td class="self">自己电脑，一个 .db 文件</td>
+                    </tr>
+                    <tr>
+                        <th>断网能用吗</th>
+                        <td>能</td>
+                        <td class="no">不能</td>
+                        <td class="self">能，全程离线</td>
+                    </tr>
+                    <tr>
+                        <th>费用</th>
+                        <td>便宜</td>
+                        <td class="no">按年订阅</td>
+                        <td class="self">一次买断</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 六、安装与激活 -->
+    <div class="section">
+        <h2>安装与激活：装好就能开始录</h2>
+        <p>Windows 桌面程序，单一安装包，不需要另装运行库。首次启动读取本机机器码，在授权页粘贴授权码完成离线验签，之后不再需要联网。</p>
+        <div class="center">
+            <a class="btn btn-download" href="http://14.215.237.133:1030/KindyPilot.zip" target="_blank">📥 下载 Windows 版</a>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="num">1</div>
+                <p>下载安装，双击运行</p>
+            </div>
+            <div class="step">
+                <div class="num">2</div>
+                <p>进「授权激活」页，点复制机器码（5 组 4 位带横杠，别改格式）</p>
+            </div>
+            <div class="step">
+                <div class="num">3</div>
+                <p>把机器码发出来，换取授权码</p>
+            </div>
+            <div class="step">
+                <div class="num">4</div>
+                <p>粘贴授权码点激活，验签通过后全部功能解锁</p>
+            </div>
+        </div>
+        <p style="color:#94a3b8; font-size:13.5px; margin-top:14px;">激活全程离线，不联网、不上报机器码。这款没有试用期：未激活时可以登录浏览界面，但新增、修改、删除、导出这些写操作都会被拦住，并提示去激活。</p>
+    </div>
+
+    <!-- 七、购买 -->
+    <div class="section">
+        <h2>购买授权：一次付费，永久使用</h2>
+        <p>买断制永久授权，一机一码，绑定本机机器码，不设到期时间、不按年收费。换电脑需要重新取机器码申请授权，数据用备份文件迁移。</p>
+        <div class="center">
+            <a class="btn btn-buy" href="【替换成幼管通的购买链接】" target="_blank">💰 前往购买授权</a>
+        </div>
+        <p class="center" style="color:#6b7280; font-size:14px; margin-top:6px;">付款后按机器码发放授权码 · 离线验签，不联网校验</p>
+        <p class="center" style="color:#94a3b8; font-size:13.5px; margin-top:10px;">具体价格与活动以下单页面为准；换机流程：旧机备份 → 新机装机取机器码 → 重新签发授权 → 新机恢复数据。</p>
+    </div>
+
+    <!-- 八、FAQ -->
+    <div class="section">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+            <strong>Q：能先装上看看再决定吗？</strong>
+            <p>A：能打开、能登录、能浏览所有界面，但新增、修改、删除、导出这些写操作要激活后才开放。这款不做试用期，正式用之前需要完成激活。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：老师能看到别的班的孩子吗？</strong>
+            <p>A：看不到。老师的查询在后台自动附加本班条件，前端也绕不过去；老师同时改不了收费记录、删不了幼儿档案、管不了账号。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：一个班三十个孩子，晨检要录多久？</strong>
+            <p>A：先「一键全部正常」，再逐个改异常的那几个，单个孩子 10 秒内能录完。软件按 30 人一批 30 秒内录完设计，实际还快一些。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：多少度算发烧，系统会拦吗？</strong>
+            <p>A：体温 ≥37.3℃ 自动标记异常并弹窗，必须填写处理方式——家长接回、留观、就医，三选一才能保存。这一天这条记录就带着处理结论了。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：家长临时让别人来接，怎么办？</strong>
+            <p>A：走代接登记：填代接人姓名、与幼儿关系、委托人，操作人确认后写入日志。名单内的人点一下就能签退，名单外的必须走这四步，跳不过去。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：能按每个孩子不同的标准自动算费吗？</strong>
+            <p>A：这版是「记一笔」的登记式台账，不做自动计费规则和批量开单。收费项目、默认金额可以自己改，欠费按项目标准与已缴自动算差额。规则化计费、减免退费、批量开单在后续版本。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：收据能直接打印吗？</strong>
+            <p>A：这版不打收据，台账可以导出 Excel，用园里现有票据手工填。套打（专用打印机直接出票）放在后面的版本。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：孩子转班或毕业了，以前的记录还在吗？</strong>
+            <p>A：都在。档案是软删除，产生过晨检或接送记录的孩子不能删，只能把状态改成「离园」或「毕业」；晨检、考勤、缴费记录都跟着这个孩子走，翻得到。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：电脑坏了数据会丢吗？</strong>
+            <p>A：软件每天首次启动自动备份一次，保留最近 30 份，放在本机。但只要还是同一台电脑，硬盘坏了备份也一起没了——建议定期把备份文件拷到 U 盘或另一台机器，这一步谁也替不了。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：园里几千个孩子会不会卡？</strong>
+            <p>A：列表明细按 5000 条幼儿规模设计，首屏 1 秒内出。一般单个园几百个孩子，跑起来很轻。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：换电脑了怎么办？</strong>
+            <p>A：授权绑定机器码，换机要重新申请。步骤：旧机备份 → 备份文件拷到新机 → 新机装软件取新机器码 → 重新签发授权 → 激活后恢复数据。</p>
+        </div>
+    </div>
+
+    <!-- 九、结尾 CTA -->
+    <div class="final-cta">
+        <h2>开学前把台账立起来，比事后补记录省事</h2>
+        <p>把两个班的孩子录进去，走一遍晨检、接送、记一笔收费，看看是不是比本子顺手——半天就能判断。</p>
+        <a class="btn btn-download" href="http://14.215.237.133:1030/KindyPilot.zip" target="_blank">📥 下载 Windows 版</a>
+        <a class="btn btn-buy" href="【替换成幼管通的购买链接】" target="_blank">💰 购买买断授权</a>
+        <div class="small">Windows 10 / 11（64 位）｜ 单机版，无需服务器 ｜ 一次买断，永久使用 ｜ 支持定制修改开发</div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="container">
+        <img class="footer-logo" src="../../assets/img/linzi-logo-horizontal.png" alt="林子软件" width="134" height="46">
+        <p class="footer-contact" style="margin-bottom:8px; color:#4b5563;">联系方式：<a href="tel:18929748802" style="color:#111827;font-weight:700;text-decoration:none;">18929748802</a>（微信同号）</p>
+        <p class="footer-afdian">林子软件已入驻爱发电：<a href="https://ifdian.net/a/lin1030" target="_blank" rel="noopener noreferrer">https://ifdian.net/a/lin1030</a></p>
+        <p>© 2026 林子软件工具库 ｜ 单机工具均为买断授权模式 ｜ <a href="../../about.html">售后与授权说明</a></p>
+        <p style="font-size:13px; margin-top:6px; color:#9ca3af;">站内截图为软件真实界面，演示数据仅作示例。</p>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <span class="close" id="lbClose">&times;</span>
+    <img src="" alt="放大查看" id="lbImg">
+</div>
+
+<script>
+    (function () {
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lbImg');
+        var closeBtn = document.getElementById('lbClose');
+
+        document.querySelectorAll('.shot img').forEach(function (img) {
+            img.addEventListener('click', function () {
+                lbImg.src = img.currentSrc || img.src;
+                lbImg.alt = img.alt || '软件界面放大查看';
+                lb.classList.add('on');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLb() {
+            lb.classList.remove('on');
+            lbImg.src = '';
+            document.body.style.overflow = '';
+        }
+        lb.addEventListener('click', closeLb);
+        closeBtn.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+        });
+    })();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->

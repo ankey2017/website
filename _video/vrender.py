@@ -96,6 +96,8 @@ def build_broll():
         return build_broll_code()
     if P.BROLL == "drone":
         return build_broll_drone()
+    if P.BROLL == "kindy":
+        return build_broll_kindy()
     return build_broll_ad()
 
 
@@ -401,6 +403,47 @@ def build_broll_drone():
     ct2 = make_contract(217, 680, 920, "验机记录单").rotate(9, expand=True, resample=Image.Resampling.BICUBIC)
     c.alpha_composite(dof(ct2, 1.0), (250, 1030))
     c.alpha_composite(make_sticky(["少了 2 支桨", "谁认？"], 300, 240, seed=219), (860, 1100))
+    shots.append(c)
+    return shots
+
+
+def build_broll_kindy():
+    """幼儿园三组画面（与仓管通同款：桌面道具，不用真人照片）
+    A 手写晨检本  B 收费 Excel  C 代接登记条子"""
+    W2, H2 = 1400, 2400
+    shots = []
+
+    # A：手写晨检本铺桌 + 便签
+    a = build_desk(W2, H2)
+    cb = make_check_book(221, 900, 1130).rotate(-8, expand=True, resample=Image.Resampling.BICUBIC)
+    s1 = 900 / float(cb.width)
+    cb = cb.resize((int(cb.width * s1), int(cb.height * s1)), Image.Resampling.LANCZOS)
+    a.alpha_composite(dof(cb, 0.22), (150, 560))
+    nbx = make_notebook(233, 380, 500, "缺勤登记", (58, 96, 132)).rotate(10, expand=True, resample=Image.Resampling.BICUBIC)
+    a.alpha_composite(dof(nbx, 0.85), (95, 1660))
+    a.alpha_composite(make_sticky(["手写登记", "翻不到"], 300, 240, seed=225), (830, 380))
+    shots.append(a)
+
+    # B：收费 Excel 满屏 #REF!
+    b = build_desk(W2, H2)
+    ex = make_fee_excel_kindy(223, 1100, 760).rotate(-2, expand=True, resample=Image.Resampling.BICUBIC)
+    s2 = 1010 / float(ex.width)
+    ex = ex.resize((int(ex.width * s2), int(ex.height * s2)), Image.Resampling.LANCZOS)
+    b.alpha_composite(dof(ex, 0.14), (200, 620))
+    nb2 = make_notebook(235, 420, 560, "缴费收据", (120, 82, 48)).rotate(-9, expand=True, resample=Image.Resampling.BICUBIC)
+    b.alpha_composite(dof(nb2, 0.55), (680, 1780))
+    b.alpha_composite(make_sticky(["公式又错了"], 300, 240, seed=227), (840, 350))
+    shots.append(b)
+
+    # C：代接登记条子一叠 + 便签
+    c = build_desk(W2, H2)
+    sn = make_shipping_note(229, 820, 1020, "代接登记").rotate(-7, expand=True, resample=Image.Resampling.BICUBIC)
+    s3 = 900 / float(sn.width)
+    sn = sn.resize((int(sn.width * s3), int(sn.height * s3)), Image.Resampling.LANCZOS)
+    c.alpha_composite(dof(sn, 0.24), (150, 520))
+    nbx3 = make_notebook(239, 380, 500, "接送名单", (56, 92, 128)).rotate(11, expand=True, resample=Image.Resampling.BICUBIC)
+    c.alpha_composite(dof(nbx3, 0.9), (90, 1620))
+    c.alpha_composite(make_sticky(["谁接走的？"], 300, 240, seed=231), (850, 1520))
     shots.append(c)
     return shots
 
