@@ -737,6 +737,210 @@ def make_pond_log(seed=253, w=900, h=1160, title="巡塘记录"):
     return im
 
 
+def make_order_excel_dp(seed=261, w=1120, h=1000):
+    """门店要货"表"：从微信群一条条抄下来的，数量有涂改、有漏行"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w - 1, h - 1], fill=(255, 255, 255, 255))
+    d.rectangle([0, 0, w - 1, 46], fill=(33, 115, 70, 255))
+    d.text((16, 8), "门店要货(群里抄的) 12月.xlsx", font=font(26, "b"), fill=(255, 255, 255, 255))
+
+    cols = ["门店", "商品", "要货数", "抄单?", "备注"]
+    base = [300, 340, 150, 150, 200]
+    k = w / float(sum(base))
+    colw = [int(v * k) for v in base]
+    colw[-1] = w - sum(colw[:-1])
+
+    y = 46
+    d.rectangle([0, y, w - 1, y + 44], fill=(235, 241, 246, 255))
+    x = 0
+    for c, cw in zip(cols, colw):
+        d.text((x + 12, y + 10), c, font=font(23, "b"), fill=(54, 68, 86, 255))
+        x += cw
+
+    rows = [
+        ("城东店", "纯牛奶 250ml×24", "20", "", ""),
+        ("城东店", "鸡蛋 30 枚", "12", "", ""),
+        ("城东店", "青菜", "?", "", "群里没说清"),
+        ("城西店", "纯牛奶 250ml×24", "15", "改 18", "又改回来了"),
+        ("城西店", "面包 (临期)", "8", "", ""),
+        ("城南店", "冷冻水饺", "30", "", "这个要冷冻"),
+        ("城南店", "食用油 5L", "6", "?", "谁记的"),
+        ("城北店", "纯牛奶 250ml×24", "", "", "漏了？"),
+        ("城北店", "抽纸", "24", "", ""),
+        ("县域 07 店", "大米 25kg", "10", "", "电话改单"),
+        ("县域 07 店", "食用油 5L", "4", "改 6", "电话里说的"),
+    ]
+    y += 44
+    rowh = 58
+    for i, r in enumerate(rows):
+        d.rectangle([0, y, w - 1, y + rowh],
+                    fill=(247, 250, 252, 255) if i % 2 == 0 else (255, 255, 255, 255))
+        d.line([0, y, w, y], fill=(214, 220, 228, 255), width=1)
+        x = 0
+        for j, (val, cw) in enumerate(zip(r, colw)):
+            col = (34, 46, 60, 255)
+            fw = "r"
+            if val in ("?", "改 18", "改 6") or val in ("群里没说清", "谁记的", "漏了？"):
+                col = (198, 42, 42, 255)
+                fw = "b"
+            d.text((x + 12, y + 14), val or "—", font=font(23, fw), fill=col)
+            x += cw
+        y += rowh
+    # 列竖线只画到内容底部，避免裁剪后残留空白格子
+    xx = 0
+    for cw in colw:
+        d.line([xx, 46, xx, y], fill=(210, 216, 224, 255), width=1)
+        xx += cw
+    d.line([w - 1, 46, w - 1, y], fill=(210, 216, 224, 255), width=1)
+
+    ny = y + 78
+    d.line([24, ny + 2, 24, ny + 40], fill=(205, 50, 50, 220), width=5)
+    d.text((44, ny), "16:00 之后还有人在群里补数量", font=font(26, "b"), fill=(198, 42, 42, 240))
+    d.text((44, ny + 40), "改了几遍，谁也不知道哪版对", font=font(21), fill=(150, 96, 92, 235))
+    return im.crop((0, 0, w, min(h, ny + 82)))
+
+
+def make_dispatch_excel(seed=263, w=1120, h=980):
+    """排车表：凭经验排，空驶和超载同时存在"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w - 1, h - 1], fill=(255, 255, 255, 255))
+    d.rectangle([0, 0, w - 1, 46], fill=(33, 115, 70, 255))
+    d.text((16, 8), "排车表 12-05(老张排的).xlsx", font=font(26, "b"), fill=(255, 255, 255, 255))
+
+    cols = ["车牌", "线路", "门店", "件数", "装载率"]
+    base = [240, 250, 130, 150, 200]
+    k = w / float(sum(base))
+    colw = [int(v * k) for v in base]
+    colw[-1] = w - sum(colw[:-1])
+
+    y = 46
+    d.rectangle([0, y, w - 1, y + 44], fill=(235, 241, 246, 255))
+    x = 0
+    for c, cw in zip(cols, colw):
+        d.text((x + 12, y + 10), c, font=font(23, "b"), fill=(54, 68, 86, 255))
+        x += cw
+
+    rows = [
+        ("粤K·F2076", "城区 A1 线", "12", "86", "128%"),
+        ("粤K·F2077", "城区 A2 线", "9", "52", "61%"),
+        ("粤K·F2078", "城区 A3 线", "11", "74", "112%"),
+        ("粤K·F3311", "县域 B1 线", "6", "40", "48%"),
+        ("粤K·F3312", "县域 B2 线", "7", "33", "39%"),
+        ("粤K·F3313", "县域 B3 线", "5", "58", "95%"),
+        ("粤K·F5520", "城区 A1 线", "4", "22", "26%"),
+        ("粤K·F5521", "城区 A2 线", "8", "61", "104%"),
+        ("粤K·F5522", "县域 B1 线", "3", "18", "21%"),
+    ]
+    y += 44
+    rowh = 60
+    for i, r in enumerate(rows):
+        d.rectangle([0, y, w - 1, y + rowh],
+                    fill=(247, 250, 252, 255) if i % 2 == 0 else (255, 255, 255, 255))
+        d.line([0, y, w, y], fill=(214, 220, 228, 255), width=1)
+        x = 0
+        for j, (val, cw) in enumerate(zip(r, colw)):
+            col = (34, 46, 60, 255)
+            fw = "r"
+            if val.endswith("%"):
+                pct = int(val[:-1])
+                if pct > 100:
+                    col = (198, 42, 42, 255)
+                    fw = "b"
+                elif pct < 40:
+                    col = (188, 122, 40, 255)
+                    fw = "b"
+            d.text((x + 12, y + 15), val, font=font(23, fw), fill=col)
+            x += cw
+        y += rowh
+    # 列竖线只画到内容底部
+    xx = 0
+    for cw in colw:
+        d.line([xx, 46, xx, y], fill=(210, 216, 224, 255), width=1)
+        xx += cw
+    d.line([w - 1, 46, w - 1, y], fill=(210, 216, 224, 255), width=1)
+
+    ny = y + 78
+    d.line([24, ny + 2, 24, ny + 40], fill=(205, 50, 50, 220), width=5)
+    d.text((44, ny), "三台车超载、三台车跑空，谁也没提前发现", font=font(26, "b"), fill=(198, 42, 42, 240))
+    d.text((44, ny + 40), "车装不下现场才拆，门店等车等到中午", font=font(21), fill=(150, 96, 92, 235))
+    return im.crop((0, 0, w, min(h, ny + 82)))
+
+
+def make_sign_sheet(seed=265, w=900, h=1120, title="门店签收单"):
+    """纸质签收单：应到 / 实收 / 少货 / 破损，一堆空白和争议"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=8, fill=(250, 248, 241, 255))
+    for i in range(6):
+        cy = 100 + i * 176
+        d.ellipse([16, cy, 36, cy + 20], fill=(234, 230, 217, 255), outline=(206, 200, 186, 255))
+    d.text((w / 2 + 10, 54), title, font=font(40, "b"), fill=(46, 56, 72, 255), anchor="mm")
+    d.line([42, 112, w - 30, 112], fill=(140, 148, 162, 255), width=2)
+
+    cols = [42, 176, 320, 452, 574, w - 30]
+    heads = ["门店", "应到", "实收", "少货", "签收人"]
+    top = 124
+    d.rectangle([42, top, w - 30, top + 54], fill=(228, 231, 224, 255))
+    cxc = [(cols[i] + cols[i + 1]) / 2 for i in range(len(heads))]
+    for i, hd in enumerate(heads):
+        fs = 22
+        while font(fs, "b").getlength(hd) > (cols[i + 1] - cols[i]) - 14 and fs > 15:
+            fs -= 1
+        d.text((cxc[i], top + 27), hd, font=font(fs, "b"), fill=(56, 68, 86, 255), anchor="mm")
+
+    rows = int((h - top - 120) / 72)
+    for i in range(rows + 1):
+        y = top + 54 + i * 72
+        d.line([42, y, w - 30, y], fill=(176, 186, 198, 255), width=1)
+    for cx in cols:
+        d.line([cx, top, cx, top + 54 + rows * 72], fill=(176, 186, 198, 255), width=1)
+
+    y0 = top + 54
+    stores = ["城东", "城东", "城西", "城西", "城南", "城南", "城北", "城北",
+              "县07", "县07", "县08", "县08"]
+    for i in range(rows):
+        y = y0 + i * 72 + 36
+        d.text((cxc[0], y), stores[i % len(stores)], font=font(22), fill=(60, 72, 90, 225), anchor="mm")
+        # 应到
+        plan = rng.choice([20, 24, 30, 36, 40])
+        d.text((cxc[1], y), str(plan), font=font(22), fill=(60, 72, 90, 225), anchor="mm")
+        # 实收：有的打问号、有的被涂改、其余与应到一致
+        short = 0
+        if i in (3, 8):
+            d.text((cxc[2], y), "?", font=font(24, "b"), fill=(196, 48, 48, 230), anchor="mm")
+            short = None
+        elif i in (5, 10):
+            short = rng.randint(1, 3)
+            d.text((cxc[2] - 12, y), str(plan - short), font=font(22), fill=(64, 74, 92, 230), anchor="mm")
+            d.line([cxc[2] - 42, y + 14, cxc[2] + 20, y - 16], fill=(190, 60, 60, 215), width=3)
+        else:
+            d.text((cxc[2], y), str(plan), font=font(22), fill=(60, 72, 90, 225), anchor="mm")
+        # 少货：实收对不上的才有数，打问号的写「?」
+        if short is None:
+            d.text((cxc[3], y), "?", font=font(23, "b"), fill=(198, 42, 42, 230), anchor="mm")
+        elif short:
+            d.text((cxc[3], y), str(short), font=font(22, "b"),
+                   fill=(198, 42, 42, 230), anchor="mm")
+        # 签收人：多数空着
+        if rng.random() < 0.45:
+            _scribble(d, cols[4] + 20, y + 6, rng.randint(50, 80), rng,
+                      color=(58, 64, 80, 210), thick=3, gap_prob=0.2)
+
+    d.text((54, h - 74), "少的那几件，谁签的、为什么少，现在找不出来", font=font(23, "b"),
+           fill=(198, 50, 50, 230))
+    # 红圈只框住「实收 / 少货」两列，不要圈整行
+    for ri in (3, 8):
+        ry = y0 + ri * 72
+        d.ellipse([cols[2] - 8, ry + 8, cols[4] - 6, ry + 64],
+                  outline=(206, 54, 54, 170), width=3)
+    return im
+
+
 def make_sticky(text_lines, w=260, h=260, color=(255, 232, 128), seed=9, real=False):
     """便利贴。real=False 时画成手写涂鸦（远景氛围用）；
     real=True 时写字形清晰的深棕文字（近景要让观众读出来）"""

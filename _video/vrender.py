@@ -100,6 +100,8 @@ def build_broll():
         return build_broll_kindy()
     if P.BROLL == "aqua":
         return build_broll_aqua()
+    if P.BROLL == "deliver":
+        return build_broll_deliver()
     return build_broll_ad()
 
 
@@ -491,6 +493,45 @@ def build_broll_aqua():
     return shots
 
 
+def build_broll_deliver():
+    """配送三组画面（与仓管通同款：桌面道具）
+    A 群里抄的要货表  B 老张排的排车表  C 纸质门店签收单"""
+    W2, H2 = 1400, 2400
+    shots = []
+
+    # A：门店要货表（红字一列「?」和「漏了？」）
+    a = build_desk(W2, H2)
+    od = make_order_excel_dp(261, 1120, 1000).rotate(-2, expand=True, resample=Image.Resampling.BICUBIC)
+    s1 = 880 / float(od.width)
+    od = od.resize((int(od.width * s1), int(od.height * s1)), Image.Resampling.LANCZOS)
+    a.alpha_composite(dof(od, 0.14), (265, 830))
+    nbx = make_notebook(271, 250, 330, "改单记录", (46, 92, 110)).rotate(10, expand=True, resample=Image.Resampling.BICUBIC)
+    a.alpha_composite(dof(nbx, 0.85), (30, 1690))
+    shots.append(a)
+
+    # B：排车表（128% / 112% / 104% 超载，26% / 21% 跑空）
+    b = build_desk(W2, H2)
+    dp = make_dispatch_excel(263, 1120, 980).rotate(-2, expand=True, resample=Image.Resampling.BICUBIC)
+    s2 = 960 / float(dp.width)
+    dp = dp.resize((int(dp.width * s2), int(dp.height * s2)), Image.Resampling.LANCZOS)
+    b.alpha_composite(dof(dp, 0.14), (215, 800))
+    nb2 = make_notebook(273, 250, 330, "出车单", (118, 84, 48)).rotate(-9, expand=True, resample=Image.Resampling.BICUBIC)
+    b.alpha_composite(dof(nb2, 0.85), (30, 1700))
+    shots.append(b)
+
+    # C：纸质门店签收单（实收打问号、涂改、少货）
+    c = build_desk(W2, H2)
+    sg = make_sign_sheet(265, 900, 1120).rotate(-6, expand=True, resample=Image.Resampling.BICUBIC)
+    s3 = 770 / float(sg.width)
+    sg = sg.resize((int(sg.width * s3), int(sg.height * s3)), Image.Resampling.LANCZOS)
+    c.alpha_composite(dof(sg, 0.22), (200, 730))
+    nbx3 = make_notebook(275, 250, 330, "周转箱", (96, 76, 120)).rotate(11, expand=True, resample=Image.Resampling.BICUBIC)
+    c.alpha_composite(dof(nbx3, 0.85), (40, 1720))
+    c.alpha_composite(make_sticky(["少的那件", "谁签的？"], 320, 300, seed=277, real=True), (830, 1180))
+    shots.append(c)
+    return shots
+
+
 def init_assets():
     global BG, BASE, BROLL, S3BG
     load_timeline()
@@ -697,8 +738,11 @@ def scene_suit(img, t):
     draw_text(img, (56, 250), "谁在用", 52, WHITE, "b")
 
     fade_chips = clamp((span * 0.50 - lt) / 0.5, 0, 1)
+    # 入场节奏按段长自适应：默认 0.62s 一个，段短时压缩，保证所有 chip 都能出场
+    n_chip = max(1, len(CHIPS))
+    chip_step = min(0.62, max(0.30, (span * 0.38) / n_chip))
     for i, c in enumerate(CHIPS):
-        p = clamp((lt - (0.45 + i * 0.62)) / 0.42)
+        p = clamp((lt - (0.45 + i * chip_step)) / 0.38)
         if p <= 0:
             continue
         bw, bh = 470, 96

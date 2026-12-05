@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>配送通 DeliverPilot - 连锁超市配送管理单机软件｜林子软件工具库</title>
+    <meta name="description" content="配送通 DeliverPilot，面向连锁超市配送中心的单机版管理软件：门店与线路、门店要货与波次、拣货分播、装车复核与发车温度、在途打卡与准点率、签收差异、退货与周转箱押金、库存效期、车辆与司机排班、运费计费与月度对账。Windows 单机版，数据本地存储，一机一码永久授权。">
+    <meta name="keywords" content="配送通,DeliverPilot,超市配送管理软件,配送中心管理系统,门店要货,波次拣货,装车发车,冷链温度记录,签收差异,周转箱台账,运费对账,单机版配送软件,买断制软件">
+    <meta property="og:title" content="配送通 DeliverPilot - 要货、拣货、发车、签收、对账，一条线到底">
+    <meta property="og:description" content="Windows 单机版超市配送管理：波次组车、扫码复核、发车温度、在途打卡、签收差异、周转箱与运费对账，数据留在配送中心。">
+    <meta property="og:type" content="product">
+    <meta property="og:image" content="../../assets/img/deliverPilot/home.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", system-ui, -apple-system, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #303133;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            color: inherit;
+        }
+
+        /* ---------- 头部 ---------- */
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: #fff;
+            padding: 56px 16px 64px;
+            text-align: center;
+            position: relative;
+        }
+        header .badge-top {
+            display: inline-block;
+            font-size: 13px;
+            letter-spacing: .5px;
+            background: rgba(255, 255, 255, .16);
+            border: 1px solid rgba(255, 255, 255, .3);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        header h1 {
+            font-size: 36px;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        header .en {
+            font-size: 15px;
+            letter-spacing: 3px;
+            color: #dbeafe;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        header .sub {
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 500;
+            letter-spacing: .3px;
+            text-shadow: 0 1px 3px rgba(15, 23, 42, .22);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header .kv {
+            display: flex;
+            justify-content: center;
+            gap: 10px 26px;
+            flex-wrap: wrap;
+            margin-top: 26px;
+            font-size: 15px;
+            opacity: .95;
+        }
+        header .kv span::before {
+            content: "✓";
+            color: #6ee7b7;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+        .hero-cta {
+            margin-top: 32px;
+        }
+        nav {
+            background-color: #1e40af;
+            padding: 12px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(30, 64, 175, .25);
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 6px;
+            font-size: 13.5px;
+            white-space: nowrap;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- 布局 ---------- */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .wrap {
+            padding-bottom: 40px;
+        }
+        .section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 36px 36px 32px;
+            margin: 26px 0;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, .05);
+        }
+        h2 {
+            color: #0b4bb3;
+            font-size: 25px;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+        .h2-sub {
+            color: #606266;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+        h3 {
+            color: #1f2d3d;
+            font-size: 20px;
+            margin: 36px 0 6px;
+            padding-left: 12px;
+            border-left: 4px solid #1677ff;
+        }
+        h3:first-of-type {
+            margin-top: 8px;
+        }
+        p {
+            color: #4b5563;
+        }
+        .desc-text {
+            color: #606266;
+            margin: 12px 0 0;
+            font-size: 15.5px;
+        }
+        .vlist {
+            list-style: none;
+            margin: 14px 0 0;
+        }
+        .vlist li {
+            position: relative;
+            padding: 6px 0 6px 26px;
+            font-size: 15.5px;
+            color: #4b5563;
+        }
+        .vlist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            color: #52c41a;
+            font-weight: bold;
+        }
+        .vlist li b {
+            color: #1f2d3d;
+        }
+
+        /* ---------- 按钮 ---------- */
+        .btn {
+            display: inline-block;
+            padding: 14px 34px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            margin: 8px 6px;
+            transition: transform .15s, box-shadow .15s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+        }
+        .btn-download {
+            background: #52c41a;
+            color: #fff;
+        }
+        .btn-buy {
+            background: #ff4d4f;
+            color: #fff;
+        }
+        .btn-ghost {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .55);
+        }
+        .center {
+            text-align: center;
+        }
+
+        /* ---------- 价值卡片 ---------- */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+        .value-card {
+            background: #f7f9fc;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 22px 20px;
+        }
+        .value-card .ico {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .value-card h4 {
+            font-size: 17px;
+            color: #0b4bb3;
+            margin-bottom: 6px;
+        }
+        .value-card p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        /* ---------- 流程条 ---------- */
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 0 4px;
+            padding: 16px 18px;
+            background: #f0f7ff;
+            border: 1px dashed #b8d8ff;
+            border-radius: 10px;
+        }
+        .flow span.node {
+            font-size: 14.5px;
+            color: #0b4bb3;
+            background: #fff;
+            border: 1px solid #b8d8ff;
+            border-radius: 999px;
+            padding: 4px 14px;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .flow span.arrow {
+            color: #91caff;
+            font-size: 14px;
+        }
+
+        /* ---------- 截图 ---------- */
+        .shot {
+            margin: 18px 0 0;
+            background: #f1f5f9;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 8px;
+            cursor: zoom-in;
+            transition: border-color .15s;
+        }
+        .shot:hover {
+            border-color: #91caff;
+        }
+        .shot img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        .shot-cap {
+            font-size: 13px;
+            color: #606266;
+            text-align: center;
+            padding: 8px 0 2px;
+        }
+        .shot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .shot-grid .shot {
+            margin: 0;
+        }
+        .shot-grid.two {
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        }
+        .shot-grid.three {
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        }
+        .shot-note {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        /* ---------- 提示框 ---------- */
+        .tip-box {
+            background: #fffbe6;
+            border-left: 4px solid #faad14;
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 15px;
+            color: #8a6100;
+        }
+        .tip-box strong {
+            color: #7a5600;
+        }
+
+        /* ---------- 对比表 ---------- */
+        .cmp-wrap {
+            overflow-x: auto;
+            margin-top: 22px;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+        }
+        table.cmp {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+            font-size: 15px;
+        }
+        table.cmp th,
+        table.cmp td {
+            padding: 13px 14px;
+            text-align: center;
+            border-bottom: 1px solid #eef2f7;
+        }
+        table.cmp thead th {
+            background: #fafafa;
+            color: #303133;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        table.cmp tbody th {
+            text-align: left;
+            font-weight: 500;
+            color: #303133;
+            background: #fafbfc;
+            white-space: nowrap;
+        }
+        table.cmp td.self {
+            background: #f0f7ff;
+            color: #0b4bb3;
+            font-weight: 600;
+        }
+        table.cmp td.no {
+            color: #94a3b8;
+        }
+        table.cmp .yes {
+            color: #52c41a;
+            font-weight: 600;
+        }
+        table.cmp td small {
+            display: block;
+            color: #94a3b8;
+            font-size: 12.5px;
+            font-weight: 400;
+        }
+        table.cmp.fee td:first-child,
+        table.cmp.fee th:first-child {
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        /* ---------- 适用行业 ---------- */
+        .who-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .who-card {
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 18px 20px;
+            background: #fff;
+        }
+        .who-card h4 {
+            font-size: 16px;
+            color: #0b4bb3;
+            margin-bottom: 4px;
+        }
+        .who-card p {
+            font-size: 14px;
+            color: #606266;
+        }
+        .who-card .role-tag {
+            display: inline-block;
+            font-size: 12px;
+            background: #e8f2ff;
+            color: #0b4bb3;
+            border-radius: 4px;
+            padding: 1px 8px;
+            margin-bottom: 8px;
+        }
+
+        /* ---------- 步骤 ---------- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .step {
+            position: relative;
+            background: #f7f9fc;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 20px 18px;
+        }
+        .step .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #1677ff;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .step p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        /* ---------- FAQ ---------- */
+        .faq-item {
+            padding: 16px 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-item strong {
+            display: block;
+            color: #0b4bb3;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        .faq-item p {
+            color: #4b5563;
+            font-size: 15px;
+        }
+
+        /* ---------- 底部 CTA ---------- */
+        .final-cta {
+            background: linear-gradient(135deg, #0b4bb3 0%, #1677ff 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 44px 32px;
+            text-align: center;
+            margin: 26px 0;
+        }
+        .final-cta h2 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .final-cta p {
+            color: rgba(255, 255, 255, .92);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .final-cta .small {
+            font-size: 13px;
+            opacity: .85;
+            margin-top: 14px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 16px 40px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        footer a {
+            color: #1677ff;
+            text-decoration: none;
+        }
+        footer .footer-logo {
+            height: 46px;
+            width: auto;
+            margin: 0 auto 14px;
+            opacity: .92;
+        }
+        footer .footer-afdian {
+            margin-bottom: 8px;
+        }
+
+        /* ---------- 图片放大 ---------- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .92);
+            z-index: 999;
+            padding: 28px;
+            overflow: auto;
+            cursor: zoom-out;
+        }
+        .lightbox.on {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .lightbox img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+        .lightbox .close {
+            position: fixed;
+            top: 14px;
+            right: 22px;
+            color: #fff;
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            opacity: .8;
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 40px 16px 44px;
+            }
+            header h1 {
+                font-size: 26px;
+            }
+            header .sub {
+                font-size: 15.5px;
+            }
+            .section {
+                padding: 24px 18px;
+                border-radius: 10px;
+            }
+            h2 {
+                font-size: 21px;
+            }
+            h3 {
+                font-size: 18px;
+                margin-top: 28px;
+            }
+            .btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 320px;
+                font-size: 16px;
+            }
+            nav a {
+                margin: 0 5px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="badge-top">Windows 单机版 · 买断制</div>
+        <h1>配送通</h1>
+        <div class="en">DeliverPilot</div>
+        <p class="sub">哪家店要了多少、哪车还没发、冷链有没有断、到店早到晚到、签收差了几件、这个月运费怎么算——<br>从要货单到月度对账单，一条线走到底。</p>
+        <div class="kv">
+            <span>数据存配送中心，不上云</span>
+            <span>一次买断，无年费</span>
+            <span>断网也能发车签收</span>
+            <span>一机一码，离线激活</span>
+        </div>
+        <div class="hero-cta">
+            <a class="btn btn-download" href="http://14.215.237.133:1030/DeliverPilot.zip" target="_blank">📥 下载 Windows 版</a>
+            <a class="btn btn-ghost" href="#feature">先看看功能界面</a>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="../../index.html">首页</a>
+    <a href="../deliverPilot/index.html">配送通</a>
+    <a href="../aquaPilot/index.html">渔管通</a>
+    <a href="../kindyPilot/index.html">幼管通</a>
+    <a href="../droneRent/index.html">飞租通</a>
+    <a href="../liveSell/index.html">播销通</a>
+    <a href="../estatePilot/index.html">物管通</a>
+    <a href="../assetKeeper/index.html">资管易</a>
+    <a href="../autoCRM/index.html">客销管家</a>
+    <a href="../adProManager/index.html">广告工程管家</a>
+    <a href="../stockKeeper/index.html">仓管通</a>
+    <a href="../codeCraft/index.html">码小匠</a>
+    <a href="../rentKeeper/index.html">租管通</a>
+    <a href="../saleSystem/index.html">货物销售管理系统</a>
+    <a href="../qidantong/index.html">企档通</a>
+    <a href="../../about.html">售后与授权</a>
+</nav>
+
+<div class="container wrap">
+
+    <!-- 一、痛点与价值 -->
+    <div class="section">
+        <h2>配送环节的账，最容易断在几张纸上</h2>
+        <p class="h2-sub">门店要货靠群消息、改单靠打电话、拣货单打印出来手抄、排车凭老师傅经验、签收差异事后说不清、运费按月拍脑袋——每个环节单看都能转，一连起来就断。</p>
+
+        <p>配送通把配送中心的一天串成一条主线：门店在截止时间前提交要货 → 调度审核并合并成波次 → 仓库按波次拣货分播 → 装车复核并记录发车温度 → 车辆按线路配送、到店打卡 → 门店签收并登记差异 → 差异与退货回流 → 月末按运费规则对账。任何一个环节出问题，都会在主线上留记录并推到待办里。</p>
+
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="ico">📋</div>
+                <h4>要货从群消息变成单据</h4>
+                <p>门店按建议量提交，16:00 截止后自动锁定进波次；改单必须走调整单并写原因，调度不用再对着聊天记录数数量。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">🚚</div>
+                <h4>排车从经验变成校验</h4>
+                <p>按线路、班次、温层自动组单；装载率超 95% 提示拆单、超 100% 直接拦；冷链货装到常温车上，装不进去。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">🌡️</div>
+                <h4>冷链断没断，有温度记录</h4>
+                <p>发车厢温、途中、到店三次记录；冷藏 0—4℃、冷冻 ≤−18℃，超区间既发不了车，也会自动生成异常单。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">💰</div>
+                <h4>运费按规则算，不靠印象</h4>
+                <p>线路基价＋里程＋件数＋冷链附加＋过路费自动计费，每月 3 日出上月对账单，差异超 1% 才需要逐条复核。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二、功能详解 -->
+    <div class="section" id="feature">
+        <h2>功能详解：跟着一天配送走一遍</h2>
+        <p class="h2-sub">下面都是软件里的真实界面（数据为演示数据）。门店要货 → 组波次排车 → 拣货分播 → 装车发车 → 在途签收 → 对账，就是完整的配送中心一天。</p>
+
+        <div class="flow">
+            <span class="node">门店要货</span><span class="arrow">→</span>
+            <span class="node">波次组车</span><span class="arrow">→</span>
+            <span class="node">拣货分播</span><span class="arrow">→</span>
+            <span class="node">装车复核</span><span class="arrow">→</span>
+            <span class="node">发车</span><span class="arrow">→</span>
+            <span class="node">在途打卡</span><span class="arrow">→</span>
+            <span class="node">门店签收</span><span class="arrow">→</span>
+            <span class="node">月度对账</span>
+        </div>
+
+        <h3>1. 工作台：今天多少货要走，卡在哪个环节</h3>
+        <p class="desc-text">登录第一屏是八张指标卡：在营门店（附城区 / 县域拆分）、今日要货件数、配送任务（已发车 / 待发）、准点率、在途车辆（冷链 / 常温拆分）、库存预警、今日签收差异（少货 / 破损拆分）、周转箱在租。下面还有待办、快捷入口、准点率趋势、运力结构和作业动态。</p>
+        <div class="shot">
+            <img src="../../assets/img/deliverPilot/home.png" alt="配送通工作台界面" loading="lazy">
+            <div class="shot-cap">工作台：八张指标卡 + 待办提醒 + 准点率趋势 + 运力结构</div>
+        </div>
+        <ul class="vlist">
+            <li><b>准点率的算法是明确的：</b>按时到店门店数 ÷ 应到门店数，正负 30 分钟容差，不靠人估。</li>
+            <li><b>待办自动生成：</b>冷链温度异常、门店要货逾期、拣货缺品、签收差异待登记、周转箱差额超限、车辆保养到期、司机驾照临期、运费对账差异。</li>
+            <li><b>指标卡能点：</b>「在途车辆」点开就是没完成的任务清单，冷链和常温分开看。</li>
+        </ul>
+
+        <h3>2. 门店与线路：线路是配送的骨架</h3>
+        <p class="desc-text">门店档案记编号、名称、类型（直营 / 加盟）、地址、所属线路、收货时间窗、冷链设备、日均要货量、收货人与电话。线路档案记编号、名称、覆盖门店、里程、途经顺序与标准车次。<b>没有配线路的门店，提交不了要货单</b>——这是硬性前置条件。</p>
+        <div class="shot">
+            <img src="../../assets/img/deliverPilot/mendyh.png" alt="门店与线路界面" loading="lazy">
+            <div class="shot-cap">门店与线路：门店档案、收货时间窗、冷链设备与线路归属</div>
+        </div>
+        <ul class="vlist">
+            <li><b>时间窗跨度不超过 4 小时：</b>写得太宽等于没有时间窗，排车时没法算首店出发时间。</li>
+            <li><b>顺序有可行性校验：</b>后一家门店的时间窗早于前一家，系统会提示——这能挡掉不少"排出来就跑不完"的线路。</li>
+            <li><b>线路停用前要转店：</b>不转就停用，门店会变成"无线路可要货"，第二天早上才发现就晚了。</li>
+            <li><b>日均要货量自动回填：</b>按近 4 周实际数据算，用来做装载与运力测算。</li>
+        </ul>
+
+        <h3>3. 门店要货与波次：把一串要货单变成一车货</h3>
+        <p class="desc-text">系统按商品近 4 周销量、门店现有库存与安全库存算出<b>建议量</b>（日均销量 × 覆盖天数 + 安全库存 − 现有库存，冷链商品覆盖天数默认 1 天），门店在此基础上调整提交。每日 16:00 截止，逾期提交自动进后一天的波次并在门店档案上打标记。审核时校验商品是否在配送范围、起订量、冷链条件；<b>超过建议量 150% 要走经理审批</b>。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/bocydd.png" alt="波次调度界面" loading="lazy">
+                <div class="shot-cap">波次调度：按线路、班次、温层把当日要货合并成波次</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/bocydd2.png" alt="配送任务界面" loading="lazy">
+                <div class="shot-cap">配送任务：排车排班、装载率与冷链校验</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>波次按三个维度合并：</b>线路 + 班次（早班 / 午班）+ 温层。同一家店的常温与冷藏分开成单，但装同一台车。</li>
+            <li><b>装载率双口径：</b>重量和体积各算一个百分比，同时显示。超 95% 提示拆单，超 100% 直接阻断——不是警告，是装不进去。</li>
+            <li><b>冷链校验是硬的：</b>冷藏 / 冷冻商品只能进冷藏车或冷藏厢，装到常温车上会被拦住并提示改派。</li>
+            <li><b>任务状态一条线：</b>待拣货 → 拣货中 → 待装车 → 待发车 → 配送中 → 已完成 / 异常。发车后不可回退。</li>
+            <li><b>三张单能直接打：</b>配送任务单（含门店顺序、件数、周转箱数）、拣货单、装车单。</li>
+        </ul>
+
+        <h3>4. 拣货作业：路径按储位排，不走回头路</h3>
+        <p class="desc-text">按波次生成拣货单，按储位编码从近到远、单向不回头排好路径，支持按温区分段：常温区 → 冷藏区 → 冷冻区。同一储位的货合并拣出来，再分播到各门店的周转箱，扫箱码或商品码完成分播，分播数量与拣货数量实时核对。</p>
+        <div class="shot">
+            <img src="../../assets/img/deliverPilot/jianhgl.png" alt="拣货作业界面" loading="lazy">
+            <div class="shot-cap">拣货作业：按波次生成拣货单，储位、应拣、已拣、缺品一栏看清</div>
+        </div>
+        <ul class="vlist">
+            <li><b>缺品当场登记：</b>库存不足就填缺品数量，自动写进差异单并通知门店与调度，不用等到签收才发现少货。</li>
+            <li><b>冷链有时长限制：</b>冷藏商品从拣出到进冷藏暂存区超过 20 分钟就预警——断链往往就断在这段路上。</li>
+            <li><b>拣货准确率可统计：</b>分播正确件数 ÷ 应拣件数，按拣货员和日期汇总，月底考核不用凭印象。</li>
+            <li><b>确认后数量锁定：</b>拣货单确认后要改，只能开差异调整单并由调度审批。</li>
+        </ul>
+
+        <h3>5. 装车与发车：最后一道数量关，冷链责任的起点</h3>
+        <p class="desc-text">按任务逐单扫码复核，界面同时显示应装件数、已装件数与差异，复核人用账号确认。装载率按重量与体积双口径显示。<b>件数和拣货单不一致，不允许发车</b>；冷链车必须录入发车厢温，超温不允许发车。封条号、随车人员、发车时间、里程表读数一并记录。</p>
+        <div class="shot">
+            <img src="../../assets/img/deliverPilot/zuancfc.png" alt="装车与发车界面" loading="lazy">
+            <div class="shot-cap">装车与发车：扫码复核、装载率、发车温度与封条号</div>
+        </div>
+        <ul class="vlist">
+            <li><b>发车温度有明确区间：</b>冷藏 0—4℃、冷冻 ≤ −18℃，超出区间既阻断发车，也会自动生成温度异常单。</li>
+            <li><b>出发时间会倒推：</b>按门店首个收货时间窗算建议出发时间，晚于建议时间 15 分钟就提示晚发风险。</li>
+            <li><b>发车后不能回退：</b>只能登记在途异常，或整单作废（作废要经理审批）。避免"车都出去了系统里还是待发车"。</li>
+            <li><b>装车复核只有仓管能做：</b>仓管负责复核，发车按钮在司机 / 调度手里，两个动作分开。</li>
+        </ul>
+
+        <h3>6. 在途与签收：早到晚到算得清，少几件写明原因</h3>
+        <p class="desc-text">这版不接 GPS，<b>在途数据由司机打卡和温度录入产生</b>，也支持导入车载终端导出的文件。跟踪的目标不是"看车在哪"，而是"能不能按时到、冷链有没有断"。到店后门店收货员逐项核对，应到、实收、少货、破损、拒收五个数必须自洽。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/peisqs.png" alt="签收登记界面" loading="lazy">
+                <div class="shot-cap">签收登记：应到 / 实收 / 少货 / 破损 / 拒收五项核对</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/peisqs2.png" alt="差异登记界面" loading="lazy">
+                <div class="shot-cap">差异登记：原因逐项选择，自动生成差异单</div>
+            </div>
+        </div>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/peisqs3.png" alt="在途跟踪界面" loading="lazy">
+                <div class="shot-cap">在途跟踪：到店离店打卡、厢温记录与早到晚到判定</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/peisqs4.png" alt="回单回收界面" loading="lazy">
+                <div class="shot-cap">回单与异常：回单回收登记、异常单闭环</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>准点判定有标准：</b>比时间窗早 30 分钟以上记"早到"，晚 30 分钟以上记"晚到"，都计入准点率。</li>
+            <li><b>差异原因必须选：</b>少配、破损、拒收（质量 / 临期 / 错发）、门店未订，逐项选，不能只写"有问题"。</li>
+            <li><b>差异去向是定好的：</b>少货次班补发、破损走月度理赔、拒收退回待检——不会因为原因没说清就一直挂着。</li>
+            <li><b>回单要回收：</b>纸质回单签字盖章后 3 个工作日内登记回收，超期进待办提醒。</li>
+            <li><b>异常单要闭环：</b>堵车、故障、门店无人收货这些登记后，得调度确认闭环；没闭环的车不参与次日排班。</li>
+        </ul>
+
+        <h3>7. 退货、周转箱与库存效期：逆向才是月末对不上的地方</h3>
+        <p class="desc-text">超市配送的逆向业务有两类：商品退货（临期、滞销、破损、拒收）和周转箱往返。前者影响库存与门店应收，后者影响资产与押金。库存按「SKU + 批次 + 效期」管理，出库遵循先进先出，拣货时系统推荐最早效期的批次。</p>
+        <div class="shot-grid three">
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/shanpkc.png" alt="库存与效期界面" loading="lazy">
+                <div class="shot-cap">库存与效期：批次、临期预警与可用数量</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/shanpkc2.png" alt="退货单界面" loading="lazy">
+                <div class="shot-cap">退货单：退货原因与质检结论（可售 / 报损 / 退供）</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/shanpkc3.png" alt="周转箱台账界面" loading="lazy">
+                <div class="shot-cap">周转箱台账：借出、归还、差额与押金</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>退货要有质检结论：</b>可再销售 / 报损 / 退回供应商，三种结论决定是否冲减门店应收——没有结论就不冲。</li>
+            <li><b>周转箱按店记借还：</b>随配送单自动生成借出数，门店归还时登记，差额一目了然。</li>
+            <li><b>押金能追回来：</b>每店设押金标准（如 20 元/个），差额超过 5 个自动生成催还任务；破损箱单独登记，按成本价扣款并计入月度对账单。</li>
+            <li><b>效期三级处理：</b>距效期 7 天标红并优先分配、15 天标黄、过期直接禁止出库。</li>
+        </ul>
+
+        <h3>8. 车辆与司机：证照过期就别排班</h3>
+        <p class="desc-text">车辆分自有与外协两类。自有车管保养、油耗与维修；外协车管承运协议、保险有效期与结算单价，<b>证照过期不允许排班</b>。司机这边管两件事：证照合规与工时合规。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/chezy.png" alt="车辆档案界面" loading="lazy">
+                <div class="shot-cap">车辆档案：车牌、温层、载重容积与可用状态</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/chezy2.png" alt="保养维修界面" loading="lazy">
+                <div class="shot-cap">保养与维修：里程 / 时间双条件提醒、维修费用</div>
+            </div>
+        </div>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/chezy3.png" alt="司机档案界面" loading="lazy">
+                <div class="shot-cap">司机档案：驾照类型与有效期、常跑线路</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/chezy4.png" alt="排班与出车记录界面" loading="lazy">
+                <div class="shot-cap">排班与出车记录：工时校验、准点率与异常次数</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>保养双条件提醒：</b>每 10,000 km 或每 6 个月，先到哪个算哪个；制冷机组单独按季度保养。</li>
+            <li><b>排班有硬线：</b>连续驾驶不超过 4 小时，两班之间休息不少于 10 小时，超时排班直接阻断。</li>
+            <li><b>驾照到期前 60 天提醒：</b>到期没更新就排不进班，这条比扣分罚款有用。</li>
+            <li><b>绩效有数据：</b>出车天数、配送件数、准点率、异常次数，工资按「出车天数 × 日工资 + 件数提成 + 全勤奖 − 异常扣款」出明细。</li>
+        </ul>
+
+        <h3>9. 运费与对账：算得清，才敢发账单</h3>
+        <p class="desc-text">运费按「线路基价 + 里程费 + 件数费 + 冷链附加 + 过路费」计算，参数在系统设置里维护。每月 3 日生成上月对账单，门店确认后 7 日内结算，差异超过 1% 需要附明细复核。</p>
+        <div class="shot">
+            <img src="../../assets/img/deliverPilot/yunfjs.png" alt="运费与对账界面" loading="lazy">
+            <div class="shot-cap">运费与对账：计费明细、月度对账单、差异复核与回款</div>
+        </div>
+        <div class="cmp-wrap">
+            <table class="cmp fee">
+                <thead>
+                    <tr>
+                        <th>计费项</th>
+                        <th>规则</th>
+                        <th>系统默认参数</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>线路基价</th>
+                        <td>按线路等级固定收取</td>
+                        <td class="self">城区 80 元/店/月，县域 160 元/店/月</td>
+                    </tr>
+                    <tr>
+                        <th>里程费</th>
+                        <td>线路里程 × 单价</td>
+                        <td class="self">2.4 元/km</td>
+                    </tr>
+                    <tr>
+                        <th>件数费</th>
+                        <td>配送件数 × 单价</td>
+                        <td class="self">0.35 元/件</td>
+                    </tr>
+                    <tr>
+                        <th>冷链附加</th>
+                        <td>基于基价与里程费合计加收</td>
+                        <td class="self">冷藏 +15%，冷冻 +25%</td>
+                    </tr>
+                    <tr>
+                        <th>过路费</th>
+                        <td>按实际发生实报实销</td>
+                        <td class="self">需附票据号</td>
+                    </tr>
+                    <tr>
+                        <th>减免</th>
+                        <td>停业、装修、服务质量扣减</td>
+                        <td class="self">经理审批并记录原因</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <ul class="vlist">
+            <li><b>参数都能改：</b>上面是本版默认值，实际单价在「系统设置 → 计费参数」里按自己的报价改。</li>
+            <li><b>减免必须审批：</b>未审批的单子标"待审批"，不参与结算——先斩后奏的减免进不了账。</li>
+            <li><b>对账误差有标准：</b>系统核算与手工核算的误差按 0.5% 验收，超过就是数据有问题，不是"差不多"。</li>
+        </ul>
+
+        <h3>10. 统计报表：配送质量变成数字</h3>
+        <p class="desc-text">八张固定报表，按人分：经理看任务与准点率，财务看运费与回款，仓管看效期与周转。所有报表支持时间范围与门店 / 线路筛选，能导出 Excel。</p>
+        <div class="shot">
+            <img src="../../assets/img/deliverPilot/tongjbb.png" alt="统计报表界面" loading="lazy">
+            <div class="shot-cap">统计报表：任务汇总、签收差异、拣货效率、库存效期、周转箱、车辆、运费、绩效</div>
+        </div>
+        <ul class="vlist">
+            <li><b>准点率、差异率、拣货准确率、装载率、周转箱回收率五个指标：</b>五个数每月固定输出，门店投诉时能拿得出证据。</li>
+            <li><b>司机绩效有依据：</b>出车天数、件数、准点率、异常次数，从执行数据直接汇总，不用另外做表。</li>
+            <li><b>导出格式统一：</b>Excel，给总部、给财务、给门店都能直接用。</li>
+        </ul>
+
+        <h3>11. 系统设置与操作日志：数据归配送中心自己管</h3>
+        <p class="desc-text">系统设置六个页签：配送中心信息（名称、信用代码、仓库面积、负责人与电话）、账号与权限（角色分配、线路与门店绑定、启停用）、计费参数、业务参数（截止时间、温度区间、准点容差、周转箱押金）、打印模板（配送单、拣货单、装车单、对账单）、备份恢复。</p>
+        <div class="shot-grid three">
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/xitongxj1.png" alt="系统设置界面一" loading="lazy">
+                <div class="shot-cap">配送中心信息与基础资料</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/xitongxj2.png" alt="系统设置界面二" loading="lazy">
+                <div class="shot-cap">账号与权限：角色分配、线路与门店绑定</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/deliverPilot/xitongxj3.png" alt="系统设置界面三" loading="lazy">
+                <div class="shot-cap">计费参数、业务参数与打印模板</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>日志记九类动作：</b>登录、退出、新增、修改、删除、审核、发车、导出、授权激活，只读、留 24 个月。</li>
+            <li><b>改前改后的值都留着：</b>金额、数量、状态这三类字段必须记前后值，运费争议和货损追溯才说得清。</li>
+            <li><b>每天自动备份：</b>当日首次启动备份一次，保留最近 30 份，恢复前校验哈希，也能导出到 U 盘。</li>
+            <li><b>数据就在一个文件里：</b>%APPDATA%\DeliverPilot\data\deliverpilot.db，拷走就是完整备份。</li>
+        </ul>
+
+        <p class="shot-note">以上截图为软件实际界面，图中门店、单号、数量与金额均为演示数据。</p>
+    </div>
+
+    <!-- 三、角色 -->
+    <div class="section">
+        <h2>九个岗位，各看各的，一个账号可以兼几个</h2>
+        <p class="h2-sub">配送中心的岗位按"订单—仓库—运输—门店—结算"五段划分。小企业常一人多岗，所以一个账号可以授多个角色——只开管理员、仓管、司机三个账号也能跑起来。</p>
+        <div class="who-grid">
+            <div class="who-card">
+                <span class="role-tag">配送经理 / 管理员</span>
+                <h4>配送中心负责人</h4>
+                <p>全部模块，审批要货调整与运费减免，改计费参数，管账号。唯一能恢复备份、清空数据的角色。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">调度员</span>
+                <h4>调度、计划员</h4>
+                <p>审核要货、生成波次与任务、排车排班、处理在途异常。不能改商品价格、不能改计费参数。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">仓管员</span>
+                <h4>收货、上架、库存</h4>
+                <p>入库、库存与效期、盘点、调拨、装车复核、周转箱出入。能复核但不能发车。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">拣货员</span>
+                <h4>拣货、分播</h4>
+                <p>只看自己那一波的拣货单，做拣货确认、缺品上报、分播扫码。看不到售价与客户信息。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">配送司机</span>
+                <h4>自有 / 外协司机</h4>
+                <p>本线路任务、装车核对、发车确认、到店打卡、厢温录入、异常上报、签收拍照。不能跨线路看，不能改数量金额。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">门店收货员</span>
+                <h4>店长、收货员</h4>
+                <p>本店要货提交与查询、签收确认、差异登记、周转箱归还、看本店对账单。只看本店数据。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">财务 / 结算</span>
+                <h4>会计、出纳</h4>
+                <p>运费对账、差异复核、回款登记、成本报表。不能改配送执行数据（拣货、签收）。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">商品 / 采购</span>
+                <h4>商品部、采购</h4>
+                <p>商品档案、温层与保质期、配送价与零售价、要货建议参数。看不到司机与车辆信息。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">外聘审计</span>
+                <h4>第三方审计、总部巡检</h4>
+                <p>只读看报表与日志，可导出（带水印）。全部写操作禁用。</p>
+            </div>
+        </div>
+        <div class="tip-box">
+            <strong>两条容易踩的锁定规则：</strong>① <b>拣货单确认后数量锁定</b>——后面要改只能开差异调整单，且需调度审批；② <b>发车后任务不可回退</b>——只能登记在途异常，或整单作废（要经理审批）。这两条都是为了别让"系统里的数"和"车上的货"对不上。
+        </div>
+    </div>
+
+    <!-- 四、适用人群 -->
+    <div class="section">
+        <h2>适合哪些人用</h2>
+        <p class="h2-sub">10—80 家门店、1 个配送中心、5—15 台车，配送还靠微信群和 Excel 排车的连锁超市，最对症。</p>
+        <div class="who-grid">
+            <div class="who-card">
+                <h4>区域连锁超市</h4>
+                <p>20—60 家店，日均两万件。门店要货靠群消息、改单频繁、拣货单打印出来手抄。</p>
+            </div>
+            <div class="who-card">
+                <h4>生鲜加强型超市</h4>
+                <p>10—30 家店，冷链占四成。冷链断没断没人记，到店温度说不清，一旦出事就是全批货。</p>
+            </div>
+            <div class="who-card">
+                <h4>县域连锁超市</h4>
+                <p>15—40 家店，线路长、里程远。排车靠经验，空驶和超载同时存在。</p>
+            </div>
+            <div class="who-card">
+                <h4>超市第三方配送商</h4>
+                <p>服务 3—8 家超市客户、8—20 台车。运费按月估算，一到对账就扯皮。</p>
+            </div>
+            <div class="who-card">
+                <h4>社区生鲜前置仓</h4>
+                <p>30—80 个点，小批量高频。周转箱丢失严重，押金算不清，一个月能丢出一个员工工资。</p>
+            </div>
+        </div>
+        <div class="tip-box">
+            <strong>说清楚不合适的情况：</strong>这版只做<b>超市这一个行业</b>，不做通用 TMS——快递和零担考核的是时效与分拨，和超市"整箱为主 + 固定时间窗 + 周转箱往返"的逻辑差别很大。另外不接 GPS 车载终端与温控硬件（在途位置与温度靠司机打卡或导入）、不做电子签收（签收在系统内登记，纸质回单线下回收）、不对接门店 POS 与 ERP（用 Excel 交换数据）、不做路径优化算法（线路人工维护）、不做应付账款与总账凭证。单机版是一台电脑一个库，不支持多台电脑同时连同一个数据库。
+        </div>
+
+        <div class="tip-box" style="background:#f0f7ff;border-left-color:#1677ff;color:#0b4bb3;">
+            <strong style="color:#0b4bb3;">上面这些"不合适"，有一部分是能改的。</strong>如果这款软件和你配送中心的流程差一两步——多一个字段、换一套单据格式、加一道审批、多一条业务线——都可以做<b>定制修改开发</b>，不必为了一个环节换掉整套工具。<a href="../../about.html#custom" style="color:#1677ff;font-weight:600;">看看能定制什么 →</a>
+            <br>🌐 <b>需要司机在手机上打卡、多仓统一看数？</b>这几款软件的网络版会陆续上线，进度和方案可以直接<a href="../../about.html#contact" style="color:#1677ff;font-weight:600;">联系开发者</a>。
+        </div>
+    </div>
+
+    <!-- 五、对比 -->
+    <div class="section">
+        <h2>跟微信群 + Excel、通用 TMS 比，差在哪</h2>
+        <p class="h2-sub">通用 TMS 管的是运单和轨迹，配送通管的是"这一车货从哪个储位拣出来、几点到的店、差了几件"。</p>
+        <div class="cmp-wrap">
+            <table class="cmp">
+                <thead>
+                    <tr>
+                        <th>对比项</th>
+                        <th>微信群 + Excel</th>
+                        <th>通用 TMS / SaaS</th>
+                        <th>配送通</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>门店要货</th>
+                        <td class="no">群消息，改单靠吼</td>
+                        <td>有，但要按运单模型改</td>
+                        <td class="self">建议量 + 16:00 截止 + 改单留痕</td>
+                    </tr>
+                    <tr>
+                        <th>波次与装载</th>
+                        <td class="no">凭经验排车</td>
+                        <td class="no">多数不做到波次级</td>
+                        <td class="self">线路 + 班次 + 温层组单，超载阻断</td>
+                    </tr>
+                    <tr>
+                        <th>拣货分播</th>
+                        <td class="no">打印手抄</td>
+                        <td class="no">一般不含仓内作业</td>
+                        <td class="self">储位路径 + 扫码分播 + 缺品上报</td>
+                    </tr>
+                    <tr>
+                        <th>冷链温度</th>
+                        <td class="no">没人记，说不清</td>
+                        <td>靠硬件，不含就空白</td>
+                        <td class="self">发车 / 途中 / 到店三次记录，超温阻断</td>
+                    </tr>
+                    <tr>
+                        <th>签收差异</th>
+                        <td class="no">事后吵，没证据</td>
+                        <td>有签收，差异流程较粗</td>
+                        <td class="self">五项自洽校验 + 原因必选 + 自动去向下派</td>
+                    </tr>
+                    <tr>
+                        <th>周转箱</th>
+                        <td class="no">丢了才知道</td>
+                        <td class="no">基本不涉及</td>
+                        <td class="self">借还台账 + 押金 + 差额催还</td>
+                    </tr>
+                    <tr>
+                        <th>运费对账</th>
+                        <td class="no">按月估算</td>
+                        <td>按里程算，超市规则要定制</td>
+                        <td class="self">基价 + 里程 + 件数 + 冷链附加</td>
+                    </tr>
+                    <tr>
+                        <th>数据在哪</th>
+                        <td>自己电脑</td>
+                        <td class="no">厂商服务器</td>
+                        <td class="self">自己电脑，一个 .db 文件</td>
+                    </tr>
+                    <tr>
+                        <th>费用</th>
+                        <td>便宜</td>
+                        <td class="no">按年订阅</td>
+                        <td class="self">一次买断</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 六、安装与激活 -->
+    <div class="section">
+        <h2>安装与激活：调度室的电脑装好就能用</h2>
+        <p>Windows 桌面程序，单一安装包，不需要另装运行库。首次启动读取本机机器码，在授权页粘贴授权码完成离线验签，之后不再需要联网。支持 A4 激光打印机与 80 mm 便携小票机（拣货单、配送单两种模板）。</p>
+        <div class="center">
+            <a class="btn btn-download" href="http://14.215.237.133:1030/DeliverPilot.zip" target="_blank">📥 下载 Windows 版</a>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="num">1</div>
+                <p>下载安装，双击运行</p>
+            </div>
+            <div class="step">
+                <div class="num">2</div>
+                <p>进「授权激活」页，复制机器码（5 组 4 位带横杠，别改格式）</p>
+            </div>
+            <div class="step">
+                <div class="num">3</div>
+                <p>把机器码和购买凭证发出来，换取授权码</p>
+            </div>
+            <div class="step">
+                <div class="num">4</div>
+                <p>粘贴授权码点激活，验签通过后全部功能解锁</p>
+            </div>
+        </div>
+        <p style="color:#94a3b8; font-size:13.5px; margin-top:14px;">激活全程离线，不联网、不上报机器码。这款没有试用期：未激活时可以登录浏览，但新增、修改、删除、发车、导出、审批都会被拦住。唯一例外是<b>数据备份</b>——没激活也允许备份，免得因为授权问题让在途和库存数据保不住。</p>
+    </div>
+
+    <!-- 七、购买 -->
+    <div class="section">
+        <h2>购买授权：一次付费，永久使用</h2>
+        <p>买断制永久授权，一机一码，绑定本机机器码，不设到期时间、不按年收费。换电脑需要重新取机器码申请授权，数据用备份文件迁移。</p>
+        <div class="center">
+            <a class="btn btn-buy" href="https://ifdian.net/item/a4505366f08611f1aba4525400c8052f" target="_blank">💰 前往购买授权</a>
+        </div>
+        <p class="center" style="color:#6b7280; font-size:14px; margin-top:6px;">付款后按机器码发放授权码 · 离线验签，不联网校验</p>
+        <p class="center" style="color:#94a3b8; font-size:13.5px; margin-top:10px;">具体价格与活动以下单页面为准；换机流程：旧机备份 → 新机装机取机器码 → 重新签发授权 → 新机恢复数据。</p>
+    </div>
+
+    <!-- 八、FAQ -->
+    <div class="section">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+            <strong>Q：没激活能先看看吗？</strong>
+            <p>A：能登录、能浏览全部页面，但新增、修改、删除、发车、导出、审批都不行。这款不做试用期，正式用之前要激活。有一处特意留了口子：<b>未激活也能备份数据</b>，避免授权问题影响在途与库存数据保全。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：门店在微信群里要货，能直接导进来吗？</strong>
+            <p>A：不能直接读微信群。做法是把门店要货整理成 Excel，按模板导入；或者在系统里给门店收货员开账号，让他们自己提交——后者才是这版的重点，建议按这个方向推。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：过了 16:00 还能改单吗？</strong>
+            <p>A：截止后要货单锁定并进入波次，改单必须生成调整单并说明原因；超量调整（超过建议量 150%）还要经理审批。逾期提交的单子自动排到后一天的波次，并在门店档案上标记逾期。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：车装不下会怎样？</strong>
+            <p>A：装载率按重量和体积各算一个，超过 95% 提示拆单，超过 100% 直接阻断，装不进去。冷链商品装到常温车上同样会被拦，并提示改派车辆。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：不装 GPS 怎么知道车到没到？</strong>
+            <p>A：司机在门店打卡（或门店收货员确认到店），记录到店和离店时间；厢温每车次至少记发车、途中、到店三次。也支持导入车载终端导出的文件。<b>这版的目标是判断"能不能按时到、冷链有没有断"，不是实时看车在哪</b>。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：发车温度超了会怎么样？</strong>
+            <p>A：冷藏超过 4℃、冷冻高于 −18℃，系统<b>不允许发车</b>，同时生成温度异常单，要处理并留下记录。这条是硬拦，不能"先发了再说"。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：门店签收少了几件，怎么处理？</strong>
+            <p>A：签收时把应到、实收、少货、破损、拒收五个数填齐，差额必须自洽，然后选原因。系统自动生成差异单：少货次班补发、破损走月度理赔、拒收退回待检。差异件数 ÷ 应到件数就是差异率，按门店和线路统计。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：周转箱老是丢，能管住吗？</strong>
+            <p>A：按门店记借出、归还与差额，借出数随配送单自动生成。每店设押金标准（如 20 元/个），差额超过 5 个自动生成催还任务；破损箱单独登记，按成本价扣款并计入月度对账单。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：运费每个客户都不一样，能配吗？</strong>
+            <p>A：能。线路基价、里程单价、件数单价、冷链加收比例、减免规则都在「系统设置 → 计费参数」里改，按自己的报价配。减免需要经理审批，未审批的单子不参与结算。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：跟超市 ERP 能对接吗？</strong>
+            <p>A：这版不做实时对接，用 Excel 导入导出交换商品、库存与要货数据。ERP 直连在后续版本规划里。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：八十家店、一天三万件会卡吗？</strong>
+            <p>A：按 80 家门店、日均 3 万件、5 年约 300 万条明细设计：列表首屏 1.5 秒内，波次生成 500 单 8 秒内，对账单生成 5 秒内，冷启动 5 秒内。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：电脑坏了数据会丢吗？</strong>
+            <p>A：软件每天首次启动自动备份，保留最近 30 份，恢复前校验哈希，也能导出到 U 盘。但备份和数据库在同一台机器上——硬盘坏了会一起丢，建议每月导一次到 U 盘或另一台电脑。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：换电脑了怎么办？</strong>
+            <p>A：授权绑定机器码，换机要重新申请。步骤：旧机备份并导出 → 新机装软件取新机器码 → 重新签发授权 → 激活后恢复数据。升级装新版本不会丢数据，也不会丢授权。</p>
+        </div>
+    </div>
+
+    <!-- 九、结尾 CTA -->
+    <div class="final-cta">
+        <h2>先把一天的配送跑顺，再谈优化</h2>
+        <p>把两条线路、十来家门店和一个班次录进去，走一遍要货、波次、拣货、发车、签收——半天就知道这套东西合不合你的场子。</p>
+        <a class="btn btn-download" href="http://14.215.237.133:1030/DeliverPilot.zip" target="_blank">📥 下载 Windows 版</a>
+        <a class="btn btn-buy" href="https://ifdian.net/item/a4505366f08611f1aba4525400c8052f" target="_blank">💰 购买买断授权</a>
+        <div class="small">Windows 10 / 11（64 位）｜ 单机版，无需服务器 ｜ 一次买断，永久使用 ｜ 支持定制修改开发</div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="container">
+        <img class="footer-logo" src="../../assets/img/linzi-logo-horizontal.png" alt="林子软件" width="134" height="46">
+        <p class="footer-contact" style="margin-bottom:8px; color:#4b5563;">联系方式：<a href="tel:18929748802" style="color:#111827;font-weight:700;text-decoration:none;">18929748802</a>（微信同号）</p>
+        <p class="footer-afdian">林子软件已入驻爱发电：<a href="https://ifdian.net/a/lin1030" target="_blank" rel="noopener noreferrer">https://ifdian.net/a/lin1030</a></p>
+        <p>© 2026 林子软件工具库 ｜ 单机工具均为买断授权模式 ｜ <a href="../../about.html">售后与授权说明</a></p>
+        <p style="font-size:13px; margin-top:6px; color:#9ca3af;">站内截图为软件真实界面，演示数据仅作示例。</p>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <span class="close" id="lbClose">&times;</span>
+    <img src="" alt="放大查看" id="lbImg">
+</div>
+
+<script>
+    (function () {
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lbImg');
+        var closeBtn = document.getElementById('lbClose');
+
+        document.querySelectorAll('.shot img').forEach(function (img) {
+            img.addEventListener('click', function () {
+                lbImg.src = img.currentSrc || img.src;
+                lbImg.alt = img.alt || '软件界面放大查看';
+                lb.classList.add('on');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLb() {
+            lb.classList.remove('on');
+            lbImg.src = '';
+            document.body.style.overflow = '';
+        }
+        lb.addEventListener('click', closeLb);
+        closeBtn.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+        });
+    })();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
