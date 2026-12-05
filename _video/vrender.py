@@ -98,6 +98,8 @@ def build_broll():
         return build_broll_drone()
     if P.BROLL == "kindy":
         return build_broll_kindy()
+    if P.BROLL == "aqua":
+        return build_broll_aqua()
     return build_broll_ad()
 
 
@@ -444,6 +446,47 @@ def build_broll_kindy():
     nbx3 = make_notebook(239, 380, 500, "接送名单", (56, 92, 128)).rotate(11, expand=True, resample=Image.Resampling.BICUBIC)
     c.alpha_composite(dof(nbx3, 0.9), (90, 1620))
     c.alpha_composite(make_sticky(["谁接走的？"], 300, 240, seed=231), (850, 1520))
+    shots.append(c)
+    return shots
+
+
+def build_broll_aqua():
+    """水产养殖三组画面（与仓管通同款：桌面道具）
+    A 手写投喂记录本  B 成本总账 Excel  C 巡塘纸质台账（死鱼数说不清）"""
+    W2, H2 = 1400, 2400
+    shots = []
+
+    # A：手写投喂记录本 + 缺勤?不，是 note 本 + 便签
+    a = build_desk(W2, H2)
+    fb = make_feed_book(241, 900, 1130).rotate(-7, expand=True, resample=Image.Resampling.BICUBIC)
+    s1 = 820 / float(fb.width)
+    fb = fb.resize((int(fb.width * s1), int(fb.height * s1)), Image.Resampling.LANCZOS)
+    a.alpha_composite(dof(fb, 0.22), (160, 640))
+    nbx = make_notebook(245, 340, 450, "巡塘记录", (46, 92, 110)).rotate(10, expand=True, resample=Image.Resampling.BICUBIC)
+    a.alpha_composite(dof(nbx, 0.9), (60, 1740))
+    # 这一镜不再放便签：顶部标签已写「投喂靠手感，多了浪费少了不长」，重复了
+    shots.append(a)
+
+    # B：成本总账 Excel（分不到塘口）
+    b = build_desk(W2, H2)
+    ex = make_cost_excel_aqua(243, 1120, 1000).rotate(-2, expand=True, resample=Image.Resampling.BICUBIC)
+    s2 = 985 / float(ex.width)
+    ex = ex.resize((int(ex.width * s2), int(ex.height * s2)), Image.Resampling.LANCZOS)
+    b.alpha_composite(dof(ex, 0.14), (205, 660))
+    nb2 = make_notebook(249, 420, 560, "饲料领用", (118, 84, 48)).rotate(-9, expand=True, resample=Image.Resampling.BICUBIC)
+    b.alpha_composite(dof(nb2, 0.55), (55, 1620))
+    # 这一镜也不再放便签：顶部标签已写「成本混在一张总账，分不到塘口」
+    shots.append(b)
+
+    # C：纸质巡塘台账（死鱼数、水质全靠手写）
+    c = build_desk(W2, H2)
+    lg = make_pond_log(253, 900, 1160).rotate(-6, expand=True, resample=Image.Resampling.BICUBIC)
+    s3 = 840 / float(lg.width)
+    lg = lg.resize((int(lg.width * s3), int(lg.height * s3)), Image.Resampling.LANCZOS)
+    c.alpha_composite(dof(lg, 0.22), (185, 560))
+    nbx3 = make_notebook(255, 380, 500, "用药登记", (96, 76, 120)).rotate(11, expand=True, resample=Image.Resampling.BICUBIC)
+    c.alpha_composite(dof(nbx3, 0.85), (95, 1640))
+    c.alpha_composite(make_sticky(["死了多少？", "为什么？"], 320, 300, seed=257, real=True), (830, 1560))
     shots.append(c)
     return shots
 

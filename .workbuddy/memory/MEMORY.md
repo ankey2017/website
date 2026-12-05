@@ -6,7 +6,7 @@
 
 ## 产品排序约定（重要）
 - **新产品一律排最前**（用户 2026-11-28 明确要求）。首页 `product-grid` 的卡片顺序与全站导航中的产品顺序保持一致，均按「新 → 旧」。
-- 当前顺序（12 款）：幼管通 kindyPilot → 飞租通 droneRent → 播销通 liveSell → 物管通 estatePilot → 资管易 assetKeeper → 客销管家 autoCRM → 广告工程管家 adProManager → 仓管通 stockKeeper → 码小匠 codeCraft → 租管通 rentKeeper → 货物销售管理系统 saleSystem → 企档通 qidantong。
+- 当前顺序（13 款）：渔管通 aquaPilot → 幼管通 kindyPilot → 飞租通 droneRent → 播销通 liveSell → 物管通 estatePilot → 资管易 assetKeeper → 客销管家 autoCRM → 广告工程管家 adProManager → 仓管通 stockKeeper → 码小匠 codeCraft → 租管通 rentKeeper → 货物销售管理系统 saleSystem → 企档通 qidantong。
 - 新增产品时：① 建 `products/<slug>/index.html`；② 在 `index.html` 的 `product-grid` **最前面**插入 pcard，并把后续卡片注释序号 +1；③ 重建所有页面 `<nav>`（产品页前缀 `../`，about.html / about-us.html 前缀 `products/`）。**注意 about-us.html 的 nav 常被漏掉**，它用 `class="current"` 标记当前页。
 - 首页 `pick-grid`（怎么选）同样把新产品放在最前。
 
@@ -20,13 +20,25 @@
 - 产品页购买按钮若仍是 `【替换成...】` 占位，说明该商品链接未填写，属待补项。
 - 全站通用模块：每个产品页「适合哪些人用」区块内的蓝色提示框（定制开发 + 网络版已上线提醒）、`about.html#custom` 定制节、结尾 CTA 追加「支持定制修改开发」。
 
+## 产品手册（docx）出片流程
+- 结构：`output/<slug>-manual/`，下含 `working/`（模板+构建脚本）、`stage2/images/`（截图与 logo）、`stage3/`（成品 docx/pdf）。参考实现：`output/estatePilot-manual`（物管通）、`output/aquaPilot-manual`（渔管通）。
+- 四步：
+  1. 写 `working/manual_simple.tpl.html`（A4、`--fs-body:10.5pt`、主色 `#0b4bb3`、封面 + `{{TOC}}` + 正文，插图用 `{{FIG:文件名.png|图 N　说明}}`）。
+  2. `python working/build_simple.py -o "../stage2/formatted-xxx.html"` —— 替换 TOC / 内联 base64 图片。
+  3. 转 docx：`cd <tencent-docx>/skills/html-to-docx/scripts && C:/Users/41810/.venv-html-to-docx/Scripts/python.exe -m html_to_docx convert <html> -o <docx>`。
+  4. 两遍编译：先用 Word COM 取各标题页码（PowerShell 脚本 `page_probe.ps1`，按 `标题|Heading` 样式抓 `Range.Information(3)`，**要减 1** 才是显示页码），写入 `page_map.json` 后重跑第 2、3 步。
+- 坑：bash 里调 `powershell -File xxx.ps1` 会失败（中文路径/编码），改用 PowerShell 工具内联执行；Word COM 导出 PDF 用 `$doc.SaveAs([ref]$pdf,[ref]17)`。
+- 成品同时复制到仓库根目录（`.docx` 与 `(预览).pdf`），与物管通手册的存放方式一致。
+
 ## 宣传视频
 - 已有脚本化出片流程：`_video/build_audio.py`（TTS+混音→timeline.json）→ `_video/vrender.py`（PIL 逐帧→ffmpeg）。
-- 配置驱动：每个产品一个 `_video/project_<slug>.py`，用环境变量 `VP` 选择，产物为 `promo_<slug>.mp4` + `关键帧_<slug>/`。已有 estate / crm / ad / asset / assetxhs / livesell / stock / code / drone / kindy60，另有 `_video/vrender_story.py` 走小红书经验分享风（adstory）。
+- 配置驱动：每个产品一个 `_video/project_<slug>.py`，用环境变量 `VP` 选择，产物为 `promo_<slug>.mp4` + `关键帧_<slug>/`。已有 estate / crm / ad / asset / assetxhs / livesell / stock / code / drone / kindy60 / aqua，另有 `_video/vrender_story.py` 走小红书经验分享风（adstory）。
 - **同一产品出多版必须用不同 slug**（如幼管通纪实版走 `vrender_kindy.py` 占 `kindy`，60s 商务版是 `project_kindy60.py`），否则 `master_<slug>.wav` 会互相覆盖。
 - 功能段屏数不固定：`vrender.py` 已改成读 `len(SCREENS)`，要几屏给几屏（截图少的产品就给 5~7 屏）。
-- BGM 预设见 `build_audio.py` 的 `BGM_PRESETS`：a=90BPM 明快、b=78BPM 暖、c=102BPM 轻快、d=86BPM 朴实、e=96BPM 轻巧、f=92BPM 科技、g=84BPM 温和明亮（教育类）；项目里写 `BGM="g"` 切换。
+- BGM 预设见 `build_audio.py` 的 `BGM_PRESETS`：a=90BPM 明快、b=78BPM 暖、c=102BPM 轻快、d=86BPM 朴实、e=96BPM 轻巧、f=92BPM 科技、g=84BPM 温和明亮（教育类）、h=80BPM 开阔（农业/水产）；项目里写 `BGM="h"` 切换。
 - 痛点段 B-roll 的 `TAGS` 顺序必须与 `build_broll_*()` 里镜头的顺序一一对应，否则标签文案和画面内容对不上。
+- 道具图（`vdraw.py` 的 make_*）画完后若下方留白过多，直接 `im.crop(0,0,w,内容底部)` 裁掉，否则在画面里会撑出一大片空白。
+- 竖屏 1080 宽的画面里，横版表格类道具宽度控制在 **950~1010px**（配合旋转后不超 1200）；超过 1050 就会被左右裁掉表头列。位置 y 从 560~700 起最稳，避开顶部标签条（y≈300）。
 - 改片长/改分镜只改项目配置或 `timeline`，无需重做画面；成片统一 9:16 / 30fps / H.264 / 60~62s。
 - 出片前用 `_video/check_proj.py`、`widths_proj.py` 自检；edge-tts 需绕过沙箱代理（`dangerouslyDisableSandbox`）才能连通。
 - 发小红书要用 `POSTER_MODE="xhs"` 的专版（片尾去掉官网/电话，换评论区引导），参考 `project_assetxhs.py`。

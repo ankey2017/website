@@ -540,15 +540,230 @@ def make_fee_excel_kindy(seed=223, w=1120, h=780):
     return im
 
 
-def make_sticky(text_lines, w=260, h=260, color=(255, 232, 128), seed=9):
+def make_feed_book(seed=241, w=940, h=1180):
+    """手写投喂记录本：日期 / 塘口 / 饲料 / 投喂量 / 备注（一堆空格、涂改）"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=8, fill=(249, 247, 238, 255))
+    for i in range(7):
+        cy = 92 + i * 152
+        d.ellipse([18, cy, 40, cy + 22], fill=(234, 230, 217, 255), outline=(206, 200, 186, 255))
+    d.text((w / 2 + 14, 56), "投 喂 记 录", font=font(42, "b"), fill=(48, 58, 76, 255), anchor="mm")
+    d.line([46, 116, w - 34, 116], fill=(140, 148, 162, 255), width=2)
+
+    cols = [46, 220, 400, 560, 720, w - 34]
+    heads = ["日期", "塘口", "饲料", "投喂量", "备注"]
+    top = 132
+    d.rectangle([46, top, w - 34, top + 56], fill=(228, 231, 224, 255))
+    for i, hd in enumerate(heads):
+        d.text(((cols[i] + cols[i + 1]) / 2, top + 28), hd, font=font(24, "b"),
+               fill=(58, 70, 88, 255), anchor="mm")
+
+    rows = int((h - top - 110) / 76)
+    for i in range(rows + 1):
+        y = top + 56 + i * 76
+        d.line([46, y, w - 34, y], fill=(176, 186, 198, 255), width=1)
+    for cx in cols:
+        d.line([cx, top, cx, top + 56 + rows * 76], fill=(176, 186, 198, 255), width=1)
+
+    y0 = top + 56
+    days = ["12-01", "12-02", "12-03", "12-04", "", "12-06", "12-07", "12-08", "", "12-10"]
+    for i in range(rows):
+        y = y0 + i * 76
+        # 日期（有几行空着，那天没记）
+        if i < len(days) and days[i]:
+            d.text((64, y + 22), days[i], font=font(24), fill=(62, 74, 92, 225))
+        # 塘口
+        d.text((232, y + 22), rng.choice(["3 号", "3 号", "5 号", "3 号"]), font=font(24),
+               fill=(62, 74, 92, 225))
+        # 饲料
+        _scribble(d, 412, y + 40, rng.randint(90, 130), rng, color=(58, 64, 80, 220), thick=3, gap_prob=0.12)
+        # 投喂量：有几处涂改
+        if i in (3, 6):
+            d.text((572, y + 20), rng.choice(["85", "120"]), font=font(26, "b"), fill=(60, 72, 90, 230))
+            d.line([566, y + 50, 632, y + 16], fill=(190, 60, 60, 220), width=3)
+            d.text((646, y + 20), "??", font=font(24, "b"), fill=(196, 48, 48, 230))
+        elif rng.random() < 0.8:
+            d.text((576, y + 22), str(rng.choice([55, 60, 65, 70, 75, 80, 90])), font=font(25),
+                   fill=(62, 74, 92, 225))
+        # 备注：多数空着
+        if rng.random() < 0.22:
+            _scribble(d, 734, y + 40, rng.randint(50, 90), rng, color=(150, 108, 60, 205), thick=3, gap_prob=0.2)
+
+    # 红笔批注：三行没记 + 涂改
+    d.text((60, h - 84), "这几行谁记的？数字改过也没人签", font=font(23, "b"), fill=(198, 50, 50, 230))
+    for ri in (4, 8):
+        ry = y0 + ri * 76
+        d.ellipse([52, ry + 6, w - 40, ry + 70], outline=(206, 54, 54, 165), width=3)
+    return im
+
+
+def make_cost_excel_aqua(seed=243, w=1120, h=1000):
+    """成本"总账"：所有塘口混在一起，分不清哪口塘赚哪口塘亏"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w - 1, h - 1], fill=(255, 255, 255, 255))
+    d.rectangle([0, 0, w - 1, 46], fill=(33, 115, 70, 255))
+    d.text((16, 8), "养殖成本(总账) 2026.xlsx", font=font(26, "b"), fill=(255, 255, 255, 255))
+
+    cols = ["日期", "摘要", "金额", "塘口?", "备注"]
+    base = [170, 380, 180, 180, 210]
+    k = w / float(sum(base))
+    colw = [int(v * k) for v in base]
+    colw[-1] = w - sum(colw[:-1])
+
+    y = 46
+    d.rectangle([0, y, w - 1, y + 44], fill=(235, 241, 246, 255))
+    x = 0
+    for c, cw in zip(cols, colw):
+        d.text((x + 12, y + 10), c, font=font(23, "b"), fill=(54, 68, 86, 255))
+        d.line([x, y, x, h], fill=(210, 216, 224, 255), width=1)
+        x += cw
+
+    rows = [
+        ("12-01", "饲料 膨化料 40 包", "18,600", "", ""),
+        ("12-02", "渔药 消毒剂", "1,280", "3 号", ""),
+        ("12-03", "电费（全场）", "6,400", "全场?", "分不了"),
+        ("12-05", "饲料 膨化料 35 包", "16,275", "", ""),
+        ("12-06", "苗种 加州鲈 1.5 万尾", "9,300", "?", ""),
+        ("12-07", "水质改良剂", "2,180", "5 号", ""),
+        ("12-08", "工人工资（3 人）", "24,000", "多塘", "怎么摊"),
+        ("12-10", "饲料 罗非料 30 包", "13,950", "", ""),
+        ("12-11", "增氧机电费", "3,120", "多塘", "怎么摊"),
+        ("12-12", "捕捞 过秤人工", "2,400", "6 号", ""),
+    ]
+    y += 44
+    rowh = 58
+    for i, r in enumerate(rows):
+        d.rectangle([0, y, w - 1, y + rowh],
+                    fill=(247, 250, 252, 255) if i % 2 == 0 else (255, 255, 255, 255))
+        d.line([0, y, w, y], fill=(214, 220, 228, 255), width=1)
+        x = 0
+        for j, (val, cw) in enumerate(zip(r, colw)):
+            col = (34, 46, 60, 255)
+            fw = "r"
+            if val in ("?", "全场?", "多塘") or val in ("分不了", "怎么摊"):
+                col = (198, 42, 42, 255)
+                fw = "b"
+            d.text((x + 12, y + 14), val or "—", font=font(23, fw), fill=col)
+            x += cw
+        y += rowh
+
+    # 合计行
+    d.rectangle([0, y, w - 1, y + 66], fill=(232, 238, 226, 255))
+    d.line([0, y, w, y], fill=(180, 190, 180, 255), width=2)
+    d.text((16, y + 18), "合计", font=font(24, "b"), fill=(40, 56, 40, 255))
+    d.text((colw[0] + colw[1] + 12, y + 18), "97,505", font=font(26, "b"), fill=(30, 60, 40, 255))
+    d.text((colw[0] + colw[1] + colw[2] + 12, y + 20), "分不到塘口", font=font(22, "b"),
+           fill=(198, 42, 42, 255))
+
+    ny = y + 78
+    d.line([24, ny + 2, 24, ny + 40], fill=(205, 50, 50, 220), width=5)
+    d.text((44, ny), "账上都对得上，就是不知道哪口塘赚了", font=font(26, "b"), fill=(198, 42, 42, 240))
+    d.text((44, ny + 40), "年底只能凭印象说“大概还行”", font=font(21), fill=(150, 96, 92, 235))
+    # 按内容裁掉底部空白
+    return im.crop((0, 0, w, min(h, ny + 82)))
+
+
+def make_pond_log(seed=253, w=900, h=1160, title="巡塘记录"):
+    """纸质巡塘台账：日期 / 天气 / 死鱼数 / 吃食 / 水质感觉（全靠手写，数字对不上）"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=8, fill=(250, 248, 241, 255))
+    for i in range(6):
+        cy = 100 + i * 176
+        d.ellipse([16, cy, 36, cy + 20], fill=(234, 230, 217, 255), outline=(206, 200, 186, 255))
+    d.text((w / 2 + 10, 54), title, font=font(40, "b"), fill=(46, 56, 72, 255), anchor="mm")
+    d.line([42, 112, w - 30, 112], fill=(140, 148, 162, 255), width=2)
+
+    cols = [42, 168, 300, 474, 626, w - 30]
+    heads = ["日期", "天气", "死鱼(尾)", "吃食", "水质判断"]
+    top = 124
+    d.rectangle([42, top, w - 30, top + 54], fill=(228, 231, 224, 255))
+    for i, hd in enumerate(heads):
+        cx0, cx1 = cols[i], cols[i + 1]
+        fs = 22
+        while font(fs, "b").getlength(hd) > (cx1 - cx0) - 14 and fs > 15:
+            fs -= 1
+        d.text(((cx0 + cx1) / 2, top + 27), hd, font=font(fs, "b"),
+               fill=(56, 68, 86, 255), anchor="mm")
+
+    rows = int((h - top - 120) / 72)
+    for i in range(rows + 1):
+        y = top + 54 + i * 72
+        d.line([42, y, w - 30, y], fill=(176, 186, 198, 255), width=1)
+    for cx in cols:
+        d.line([cx, top, cx, top + 54 + rows * 72], fill=(176, 186, 198, 255), width=1)
+
+    y0 = top + 54
+    weather = ["晴", "多云", "阴", "晴", "雨", "多云", "晴", "阴", "晴", "多云", "雨", "晴", "阴", "晴"]
+    # 每列的水平中心，所有单元格文字按中心对齐，避免列间串位
+    cxc = [(cols[i] + cols[i + 1]) / 2 for i in range(len(heads))]
+    for i in range(rows):
+        y = y0 + i * 72 + 36
+        # 日期
+        d.text((cxc[0], y), f"11-{i + 1:02d}", font=font(22), fill=(60, 72, 90, 225), anchor="mm")
+        # 天气
+        if i < len(weather):
+            d.text((cxc[1], y), weather[i], font=font(22), fill=(60, 72, 90, 225), anchor="mm")
+        # 死鱼数：多数写个大概，有几行涂改 / 空白
+        if i in (4, 7):
+            d.text((cxc[2] - 18, y), rng.choice(["十几", "一批"]), font=font(23, "b"),
+                   fill=(64, 74, 92, 230), anchor="mm")
+            d.line([cxc[2] - 52, y + 16, cxc[2] + 24, y - 18], fill=(190, 60, 60, 215), width=3)
+            d.text((cxc[2] + 42, y), "?", font=font(24, "b"), fill=(196, 48, 48, 230), anchor="mm")
+        elif i in (2, 9):
+            pass   # 那天没记
+        else:
+            d.text((cxc[2], y), str(rng.choice([3, 5, 8, 12, 20, 35, 60])), font=font(22),
+                   fill=(60, 72, 90, 225), anchor="mm")
+        # 吃食
+        if rng.random() < 0.80:
+            d.text((cxc[3], y), rng.choice(["正常", "偏差", "不吃"]), font=font(21),
+                   fill=(60, 72, 90, 225), anchor="mm")
+        # 水质判断：只偶尔写一句
+        if rng.random() < 0.30:
+            d.text((cxc[4], y), rng.choice(["浑", "发绿", "有沫"]), font=font(20),
+                   fill=(120, 112, 100, 220), anchor="mm")
+
+    d.text((54, h - 82), "死鱼到底多少？那天为什么不吃？没人记得", font=font(23, "b"),
+           fill=(198, 50, 50, 230))
+    for ri in (4, 9):
+        ry = y0 + ri * 72
+        d.ellipse([50, ry + 6, w - 36, ry + 66], outline=(206, 54, 54, 165), width=3)
+    return im
+
+
+def make_sticky(text_lines, w=260, h=260, color=(255, 232, 128), seed=9, real=False):
+    """便利贴。real=False 时画成手写涂鸦（远景氛围用）；
+    real=True 时写字形清晰的深棕文字（近景要让观众读出来）"""
     rng = random.Random(seed)
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, w - 1, h - 1], radius=6, fill=color + (255,))
-    y = 26
-    for line in text_lines:
-        _scribble(d, 24, y, rng.randint(90, w - 60), rng, color=(110, 84, 36, 210))
-        y += 40
+    # 折角
+    d.polygon([(w - 46, 0), (w - 1, 0), (w - 1, 46)], fill=tuple(min(255, int(c * 0.88)) for c in color) + (255,))
+    if real:
+        n = max(1, len(text_lines))
+        fs = 34
+        for line in text_lines:
+            while font(fs, "b").getlength(line) > w - 52 and fs > 16:
+                fs -= 2
+        lh = int(fs * 1.42)
+        total = lh * n
+        y = int((h - total) / 2) + 4
+        for line in text_lines:
+            d.text((w / 2, y + lh / 2), line, font=font(fs, "b"),
+                   fill=(104, 74, 26, 240), anchor="mm")
+            y += lh
+    else:
+        y = 26
+        for line in text_lines:
+            _scribble(d, 24, y, rng.randint(90, w - 60), rng, color=(110, 84, 36, 210))
+            y += 40
     return im.rotate(rng.uniform(-8, 8), expand=True, resample=Image.Resampling.BICUBIC)
 
 

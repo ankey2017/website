@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>渔管通 AquaPilot - 水产养殖场管理单机软件｜林子软件工具库</title>
+    <meta name="description" content="渔管通 AquaPilot，面向水产养殖场的单机版管理软件：塘口档案、养殖批次与存塘估算、投喂记录与饵料系数、水质监测与阈值预警、病害用药与休药期管控、投入品库存、出鱼过秤与分级定价、设备保养、用工工资、按塘口与批次的成本核算。Windows 单机版，数据本地存储，一机一码永久授权。">
+    <meta name="keywords" content="渔管通,AquaPilot,水产养殖管理软件,鱼塘管理软件,虾塘管理系统,投喂记录,饵料系数,水质监测预警,休药期管理,养殖成本核算,单机版养殖软件,买断制软件">
+    <meta property="og:title" content="渔管通 AquaPilot - 这口塘到底赚没赚钱，算得出来">
+    <meta property="og:description" content="Windows 单机版水产养殖管理：塘口、批次、投喂、水质、病害用药、库存、出鱼、设备、用工、成本，一条线管到底，数据留在场里。">
+    <meta property="og:type" content="product">
+    <meta property="og:image" content="../../assets/img/aquaPilot/home.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", system-ui, -apple-system, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #303133;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            color: inherit;
+        }
+
+        /* ---------- 头部 ---------- */
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: #fff;
+            padding: 56px 16px 64px;
+            text-align: center;
+            position: relative;
+        }
+        header .badge-top {
+            display: inline-block;
+            font-size: 13px;
+            letter-spacing: .5px;
+            background: rgba(255, 255, 255, .16);
+            border: 1px solid rgba(255, 255, 255, .3);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        header h1 {
+            font-size: 36px;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        header .en {
+            font-size: 15px;
+            letter-spacing: 3px;
+            color: #dbeafe;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        header .sub {
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 500;
+            letter-spacing: .3px;
+            text-shadow: 0 1px 3px rgba(15, 23, 42, .22);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header .kv {
+            display: flex;
+            justify-content: center;
+            gap: 10px 26px;
+            flex-wrap: wrap;
+            margin-top: 26px;
+            font-size: 15px;
+            opacity: .95;
+        }
+        header .kv span::before {
+            content: "✓";
+            color: #6ee7b7;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+        .hero-cta {
+            margin-top: 32px;
+        }
+        nav {
+            background-color: #1e40af;
+            padding: 12px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(30, 64, 175, .25);
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 8px;
+            font-size: 14.5px;
+            white-space: nowrap;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- 布局 ---------- */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .wrap {
+            padding-bottom: 40px;
+        }
+        .section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 36px 36px 32px;
+            margin: 26px 0;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, .05);
+        }
+        h2 {
+            color: #0b4bb3;
+            font-size: 25px;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+        .h2-sub {
+            color: #606266;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+        h3 {
+            color: #1f2d3d;
+            font-size: 20px;
+            margin: 36px 0 6px;
+            padding-left: 12px;
+            border-left: 4px solid #1677ff;
+        }
+        h3:first-of-type {
+            margin-top: 8px;
+        }
+        p {
+            color: #4b5563;
+        }
+        .desc-text {
+            color: #606266;
+            margin: 12px 0 0;
+            font-size: 15.5px;
+        }
+        .vlist {
+            list-style: none;
+            margin: 14px 0 0;
+        }
+        .vlist li {
+            position: relative;
+            padding: 6px 0 6px 26px;
+            font-size: 15.5px;
+            color: #4b5563;
+        }
+        .vlist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            color: #52c41a;
+            font-weight: bold;
+        }
+        .vlist li b {
+            color: #1f2d3d;
+        }
+
+        /* ---------- 按钮 ---------- */
+        .btn {
+            display: inline-block;
+            padding: 14px 34px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            margin: 8px 6px;
+            transition: transform .15s, box-shadow .15s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+        }
+        .btn-download {
+            background: #52c41a;
+            color: #fff;
+        }
+        .btn-buy {
+            background: #ff4d4f;
+            color: #fff;
+        }
+        .btn-ghost {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .55);
+        }
+        .center {
+            text-align: center;
+        }
+
+        /* ---------- 价值卡片 ---------- */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+        .value-card {
+            background: #f7f9fc;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 22px 20px;
+        }
+        .value-card .ico {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .value-card h4 {
+            font-size: 17px;
+            color: #0b4bb3;
+            margin-bottom: 6px;
+        }
+        .value-card p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        /* ---------- 流程条 ---------- */
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 0 4px;
+            padding: 16px 18px;
+            background: #f0f7ff;
+            border: 1px dashed #b8d8ff;
+            border-radius: 10px;
+        }
+        .flow span.node {
+            font-size: 14.5px;
+            color: #0b4bb3;
+            background: #fff;
+            border: 1px solid #b8d8ff;
+            border-radius: 999px;
+            padding: 4px 14px;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .flow span.arrow {
+            color: #91caff;
+            font-size: 14px;
+        }
+
+        /* ---------- 截图 ---------- */
+        .shot {
+            margin: 18px 0 0;
+            background: #f1f5f9;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 8px;
+            cursor: zoom-in;
+            transition: border-color .15s;
+        }
+        .shot:hover {
+            border-color: #91caff;
+        }
+        .shot img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        .shot-cap {
+            font-size: 13px;
+            color: #606266;
+            text-align: center;
+            padding: 8px 0 2px;
+        }
+        .shot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .shot-grid .shot {
+            margin: 0;
+        }
+        .shot-grid.three {
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        }
+        .shot-note {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        /* ---------- 提示框 ---------- */
+        .tip-box {
+            background: #fffbe6;
+            border-left: 4px solid #faad14;
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 15px;
+            color: #8a6100;
+        }
+        .tip-box strong {
+            color: #7a5600;
+        }
+
+        /* ---------- 对比表 ---------- */
+        .cmp-wrap {
+            overflow-x: auto;
+            margin-top: 22px;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+        }
+        table.cmp {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+            font-size: 15px;
+        }
+        table.cmp th,
+        table.cmp td {
+            padding: 13px 14px;
+            text-align: center;
+            border-bottom: 1px solid #eef2f7;
+        }
+        table.cmp thead th {
+            background: #fafafa;
+            color: #303133;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        table.cmp tbody th {
+            text-align: left;
+            font-weight: 500;
+            color: #303133;
+            background: #fafbfc;
+            white-space: nowrap;
+        }
+        table.cmp td.self {
+            background: #f0f7ff;
+            color: #0b4bb3;
+            font-weight: 600;
+        }
+        table.cmp td.no {
+            color: #94a3b8;
+        }
+        table.cmp .yes {
+            color: #52c41a;
+            font-weight: 600;
+        }
+        table.cmp td small {
+            display: block;
+            color: #94a3b8;
+            font-size: 12.5px;
+            font-weight: 400;
+        }
+        table.cmp.thr td:first-child,
+        table.cmp.thr th:first-child {
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        /* ---------- 适用行业 ---------- */
+        .who-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .who-card {
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 18px 20px;
+            background: #fff;
+        }
+        .who-card h4 {
+            font-size: 16px;
+            color: #0b4bb3;
+            margin-bottom: 4px;
+        }
+        .who-card p {
+            font-size: 14px;
+            color: #606266;
+        }
+        .who-card .role-tag {
+            display: inline-block;
+            font-size: 12px;
+            background: #e8f2ff;
+            color: #0b4bb3;
+            border-radius: 4px;
+            padding: 1px 8px;
+            margin-bottom: 8px;
+        }
+
+        /* ---------- 步骤 ---------- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .step {
+            position: relative;
+            background: #f7f9fc;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 20px 18px;
+        }
+        .step .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #1677ff;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .step p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        /* ---------- FAQ ---------- */
+        .faq-item {
+            padding: 16px 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-item strong {
+            display: block;
+            color: #0b4bb3;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        .faq-item p {
+            color: #4b5563;
+            font-size: 15px;
+        }
+
+        /* ---------- 底部 CTA ---------- */
+        .final-cta {
+            background: linear-gradient(135deg, #0b4bb3 0%, #1677ff 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 44px 32px;
+            text-align: center;
+            margin: 26px 0;
+        }
+        .final-cta h2 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .final-cta p {
+            color: rgba(255, 255, 255, .92);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .final-cta .small {
+            font-size: 13px;
+            opacity: .85;
+            margin-top: 14px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 16px 40px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        footer a {
+            color: #1677ff;
+            text-decoration: none;
+        }
+        footer .footer-logo {
+            height: 46px;
+            width: auto;
+            margin: 0 auto 14px;
+            opacity: .92;
+        }
+        footer .footer-afdian {
+            margin-bottom: 8px;
+        }
+
+        /* ---------- 图片放大 ---------- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .92);
+            z-index: 999;
+            padding: 28px;
+            overflow: auto;
+            cursor: zoom-out;
+        }
+        .lightbox.on {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .lightbox img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+        .lightbox .close {
+            position: fixed;
+            top: 14px;
+            right: 22px;
+            color: #fff;
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            opacity: .8;
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 40px 16px 44px;
+            }
+            header h1 {
+                font-size: 26px;
+            }
+            header .sub {
+                font-size: 15.5px;
+            }
+            .section {
+                padding: 24px 18px;
+                border-radius: 10px;
+            }
+            h2 {
+                font-size: 21px;
+            }
+            h3 {
+                font-size: 18px;
+                margin-top: 28px;
+            }
+            .btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 320px;
+                font-size: 16px;
+            }
+            nav a {
+                margin: 0 5px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="badge-top">Windows 单机版 · 买断制</div>
+        <h1>渔管通</h1>
+        <div class="en">AquaPilot</div>
+        <p class="sub">这口塘投了多少料、水里溶氧够不够、鱼有没有病、休药期过了没、到底赚没赚钱——<br>把手上的经验变成记下来的数，年底算账不用凭印象。</p>
+        <div class="kv">
+            <span>数据存场里，不上云</span>
+            <span>一次买断，无年费</span>
+            <span>断网也能记账</span>
+            <span>一机一码，离线激活</span>
+        </div>
+        <div class="hero-cta">
+            <a class="btn btn-download" href="http://14.215.237.133:1030/AquaPilot.zip" target="_blank">📥 下载 Windows 版</a>
+            <a class="btn btn-ghost" href="#feature">先看看功能界面</a>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="../../index.html">首页</a>
+    <a href="../aquaPilot/index.html">渔管通</a>
+    <a href="../kindyPilot/index.html">幼管通</a>
+    <a href="../droneRent/index.html">飞租通</a>
+    <a href="../liveSell/index.html">播销通</a>
+    <a href="../estatePilot/index.html">物管通</a>
+    <a href="../assetKeeper/index.html">资管易</a>
+    <a href="../autoCRM/index.html">客销管家</a>
+    <a href="../adProManager/index.html">广告工程管家</a>
+    <a href="../stockKeeper/index.html">仓管通</a>
+    <a href="../codeCraft/index.html">码小匠</a>
+    <a href="../rentKeeper/index.html">租管通</a>
+    <a href="../saleSystem/index.html">货物销售管理系统</a>
+    <a href="../qidantong/index.html">企档通</a>
+    <a href="../../about.html">售后与授权</a>
+</nav>
+
+<div class="container wrap">
+
+    <!-- 一、痛点与价值 -->
+    <div class="section">
+        <h2>塘口赚不赚钱，不能等年底凭印象</h2>
+        <p class="h2-sub">投喂靠手感、水质靠经验、死鱼说不清原因、成本全混在一张总账里——养得越久，账越糊涂；出了问题，只能回想。</p>
+
+        <p>渔管通把养殖场的日常动作变成可留痕的记录：每天记一次投喂，每次检测记一组水质，每次用药记下休药期。月末系统自动把苗种、饲料、渔药、水电、人工归到塘口与批次上，单位成本（元/kg）和毛利直接算出来。哪口塘在赚钱、哪口塘在拖后腿，看得见。</p>
+
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="ico">🐟</div>
+                <h4>一口塘一本账</h4>
+                <p>塘口是成本归集的最小单元。苗种、饲料、渔药按领用归集，水电按面积与功率分摊，人工按工日分摊，单位成本和毛利直接出。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">🌊</div>
+                <h4>水质超阈值，当场就提醒</h4>
+                <p>六项常规指标按品种预设阈值，超限即时生成待办、趋势图标红；同一指标连续两次超限，自动转成病害排查。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">💊</div>
+                <h4>休药期没满，鱼开不了单</h4>
+                <p>用药登记时录入休药期，系统自动算可上市日期；休药期内的批次，出鱼单开不出去，并提示还剩几天。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">📉</div>
+                <h4>饵料系数看得见</h4>
+                <p>累计投喂量除以存塘增重，就是饵料系数。超过 1.80 自动预警，提示核查死鱼、水质和饲料质量。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二、功能详解 -->
+    <div class="section" id="feature">
+        <h2>功能详解：跟着一季养殖走一遍</h2>
+        <p class="h2-sub">下面都是软件里的真实界面（数据为演示数据）。放苗建批次 → 每天投喂 → 定期测水 → 有病用药 → 出鱼过秤 → 批次结算，就是完整的一季。</p>
+
+        <div class="flow">
+            <span class="node">放苗建批次</span><span class="arrow">→</span>
+            <span class="node">每日投喂</span><span class="arrow">→</span>
+            <span class="node">水质检测</span><span class="arrow">→</span>
+            <span class="node">病害用药</span><span class="arrow">→</span>
+            <span class="node">出鱼过秤</span><span class="arrow">→</span>
+            <span class="node">成本核算</span>
+        </div>
+
+        <h3>1. 工作台：今天哪口塘要重点看</h3>
+        <p class="desc-text">登录第一屏是八张指标卡：塘口数（附在养与空塘拆分）、养殖水面、存塘量、今日投喂（已录 / 计划）、水质预警、饲料库存与可用天数、本月出鱼、本月销售与回款。下面还有待办提醒、存塘概览、成本结构和业务动态。指标实时计算，与各列表页同一个口径。</p>
+        <div class="shot">
+            <img src="../../assets/img/aquaPilot/home.png" alt="渔管通工作台界面" loading="lazy">
+            <div class="shot-cap">工作台：八张指标卡 + 待办提醒 + 存塘与成本概览 + 业务动态</div>
+        </div>
+        <ul class="vlist">
+            <li><b>待办是按规则自动生成的：</b>水质超阈值、饲料临期或低于安全库存、病害待跟踪、设备到保养周期、休药期将到期、出鱼单超期未回款、当日未录投喂——七类，不用自己记。</li>
+            <li><b>每条待办带建议动作：</b>不是干巴巴一句"该处理了"，而是点进去就跳到对应页面、带好筛选条件。</li>
+            <li><b>指标卡能点：</b>「水质预警」那格点开就是筛好的预警塘口名单。</li>
+        </ul>
+
+        <h3>2. 塘口管理：成本归集的最小单元</h3>
+        <p class="desc-text">塘口档案记编号、名称、面积、平均水深、水源类型（河水 / 水库水 / 井水 / 海水低盐 / 循环水）、塘型（土塘 / 高位池 / 大棚 / 网箱）、增氧配置、当前批次与存塘量、状态。列表按面积与存塘量排序，支持导出和塘口平面图查看。</p>
+        <div class="shot">
+            <img src="../../assets/img/aquaPilot/tangkgl.png" alt="塘口管理界面" loading="lazy">
+            <div class="shot-cap">塘口管理：面积水深、塘型、增氧配置、当前批次与存塘量</div>
+        </div>
+        <ul class="vlist">
+            <li><b>清塘是一个状态流转：</b>出鱼完成 → 待清塘 → 清塘登记（方式、用药、晒塘天数）→ 空塘，不是随手改个状态了事。</li>
+            <li><b>有在养批次的塘删不掉：</b>只能停用，历史投喂、水质、出鱼记录都留得住。</li>
+            <li><b>存塘量不手工维护：</b>由批次估重自动汇总，口径只有一个，不会两处数字打架。</li>
+        </ul>
+
+        <h3>3. 养殖批次：一次放苗到一次出完</h3>
+        <p class="desc-text">批次记品种、放苗日期、数量、规格、苗种来源与单价、预计上市期。放苗登记自动生成批次号并结转苗种成本。之后每周抽样 30—50 尾称重，录入均重与抽样尾数，系统按「放苗数 × 成活率 × 均重」估算存塘量，成活率也能用盘点结果手工覆盖。</p>
+        <div class="shot">
+            <img src="../../assets/img/aquaPilot/yangjpc.png" alt="养殖批次界面" loading="lazy">
+            <div class="shot-cap">养殖批次：规格、数量、成活率、均重跟踪与预计上市</div>
+        </div>
+        <ul class="vlist">
+            <li><b>一口塘一年可以有几个批次：</b>同一塘口多批次分开归集，互不混账。</li>
+            <li><b>转塘并塘留痕：</b>记转出转入塘口、数量和原因，原批次数量相应减少。</li>
+            <li><b>临近上市 30 天提醒：</b>按品种生长曲线与市场价设的上市期，到点进待办。</li>
+            <li><b>批次出完才能结算：</b>结算即锁定成本与产量，生成这张批次利润表。</li>
+        </ul>
+
+        <h3>4. 投喂管理：饲料成本的唯一入口</h3>
+        <p class="desc-text">先按塘口和生长阶段设日投喂率（占体重百分比）与次数，生成当日计划量；实际投喂时记录日期、塘口、饲料型号、投喂量、次数、投喂方式（人工 / 投料机 / 定点）与记录人。保存即扣减饲料库存，库存不足会提示补货，并允许标"负库存"待补录。</p>
+        <div class="shot">
+            <img src="../../assets/img/aquaPilot/touwgl.png" alt="投喂管理界面" loading="lazy">
+            <div class="shot-cap">投喂管理：日投喂计划、实际投喂记录与饵料系数</div>
+        </div>
+        <ul class="vlist">
+            <li><b>剩料会自动减量：</b>记录了"剩料较多"，次日计划量自动下调 10%，不用靠人记得。</li>
+            <li><b>环境联动提示：</b>水温低于 15℃ 或高于 32℃、溶氧低于 4.0 时提示减量，减量原因写进备注——将来回头看得懂当时为什么少喂。</li>
+            <li><b>饵料系数当场算：</b>累计投喂量 ÷ 存塘增重，超过 1.80 预警，提示核查死鱼、水质和饲料质量。</li>
+            <li><b>养殖工录入不超过三次点击：</b>按塘口分片负责，一天点几下就能录完。</li>
+        </ul>
+
+        <h3>5. 水质监测：风险的前置指标</h3>
+        <p class="desc-text">按塘口和时间记录六项常规指标，按品种预设阈值判定。数据既能逐条录入，也能按模板批量导入——用便携式多参数检测仪测完导出，粘进来就成。</p>
+        <div class="shot">
+            <img src="../../assets/img/aquaPilot/shujjk.png" alt="水质监测界面" loading="lazy">
+            <div class="shot-cap">水质监测：六项指标录入、阈值判定与趋势图</div>
+        </div>
+        <div class="cmp-wrap">
+            <table class="cmp thr">
+                <thead>
+                    <tr>
+                        <th>指标</th>
+                        <th>适宜范围（常规鱼类）</th>
+                        <th>超限时系统提示的处理方向</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>水温</th>
+                        <td>18—30 ℃</td>
+                        <td>低于 15℃ 减量投喂，高于 32℃ 加深水位</td>
+                    </tr>
+                    <tr>
+                        <th>pH</th>
+                        <td>7.5—8.5</td>
+                        <td>偏高用有机酸调节，偏低用生石灰</td>
+                    </tr>
+                    <tr>
+                        <th>溶解氧</th>
+                        <td>≥4.0 mg/L（理想 5—8）</td>
+                        <td>立即开增氧机，必要时换水 1/5</td>
+                    </tr>
+                    <tr>
+                        <th>氨氮</th>
+                        <td>≤0.50 mg/L</td>
+                        <td>减量投喂 30%，用芽孢杆菌或换水</td>
+                    </tr>
+                    <tr>
+                        <th>亚硝酸盐</th>
+                        <td>≤0.15 mg/L</td>
+                        <td>加开增氧、用降解剂，次日复测</td>
+                    </tr>
+                    <tr>
+                        <th>透明度</th>
+                        <td>30—45 cm</td>
+                        <td>过低提示藻相过浓，过高提示水瘦需肥水</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <ul class="vlist">
+            <li><b>阈值按品种配，不写死：</b>虾塘的溶氧要求更高、氨氮更敏感，在系统设置里分组配置就行。</li>
+            <li><b>连续两次超标，自动转病害排查：</b>并提示先复核检测方法，别把仪器误差当成病害。</li>
+            <li><b>趋势图能看出走势：</b>单次数值合格不代表没问题，一路往下掉才是要动手的时候。</li>
+        </ul>
+
+        <h3>6. 病害与用药：发现—诊断—用药—休药—疗效</h3>
+        <p class="desc-text">养殖工可以上报病害（症状描述、死鱼数量、发现时间、照片），技术员复核诊断，确诊要有技术员及以上权限。用药方案记药品通用名、含量、用量、方式、疗程与休药期，录入时对照禁用清单校验；执行后自动扣减渔药库存，并按休药期算出可上市日期。</p>
+        <div class="shot">
+            <img src="../../assets/img/aquaPilot/binghyy.png" alt="病害与用药界面" loading="lazy">
+            <div class="shot-cap">病害与用药：上报、诊断、用药方案、休药期与疗效跟踪</div>
+        </div>
+        <ul class="vlist">
+            <li><b>死鱼超过存塘 0.5% 就红闪：</b>单日死鱼量触发红色预警，不用等人觉得"好像死了不少"。</li>
+            <li><b>违禁药进不来：</b>录入时对照禁用清单校验，药残风险挡在前面。</li>
+            <li><b>用药后 3 天、7 天要回访：</b>死鱼变化、摄食恢复、复检指标；没回填的在报表里直接标"疗效不明"，不装作有效。</li>
+            <li><b>休药期直接管住出鱼：</b>这是整个软件里最"硬"的一条规则——休药期没满，出鱼单开不出来。</li>
+        </ul>
+
+        <h3>7. 投入品库存：饲料和渔药要管效期</h3>
+        <p class="desc-text">投入品分四类：饲料、渔药与调水品、苗种、渔机配件。入库记存货、批次、数量、单价、供应商、生产日期、保质期与验收人，饲料和渔药必须填效期。出库分"投喂领用""用药领用""调拨""报废"，领用必须关联塘口与批次，报废要写原因。</p>
+        <div class="shot">
+            <img src="../../assets/img/aquaPilot/kucgl.png" alt="投入品库存界面" loading="lazy">
+            <div class="shot-cap">投入品库存：结存、安全库存、效期预警与最近入库价</div>
+        </div>
+        <ul class="vlist">
+            <li><b>单价按移动加权平均：</b>一批一个价也不怕，账面单价自己滚。</li>
+            <li><b>两级预警：</b>低于安全库存标黄、低于 50% 标红；距效期 30 天标黄、过期标红并禁止出库。</li>
+            <li><b>领用必须落到塘口：</b>这是成本能算到塘口的前提——不关联塘口的领用，系统不让出。</li>
+            <li><b>供应商证照有有效期：</b>过期时在采购入库那一步就提示。</li>
+        </ul>
+
+        <h3>8. 捕捞与销售：过秤—开单—结算—回款</h3>
+        <p class="desc-text">出鱼单记塘口、批次、品种、过秤毛重 / 皮重 / 净重、规格分布、单价、客户、车牌与押运人。分级定价按规格区间设不同单价（比如 500—800 g、800 g 以上），系统按规格分布加权计价。出鱼单必须关联塘口与批次，并受休药期校验。</p>
+        <div class="shot">
+            <img src="../../assets/img/aquaPilot/bulxs.png" alt="捕捞与销售界面" loading="lazy">
+            <div class="shot-cap">捕捞与销售：过秤数据、规格分布、分级单价与回款状态</div>
+        </div>
+        <ul class="vlist">
+            <li><b>毛重皮重净重分开记：</b>过秤单上的三个数都留着，事后核对不用重称。</li>
+            <li><b>分级定价自动加权：</b>不同规格不同价，按实际规格分布算总价，不靠估。</li>
+            <li><b>结算状态三档：</b>已结算、部分回款、待回款；回款登记日期、方式、金额与凭证号。</li>
+            <li><b>应收账龄会提醒：</b>按客户统计未回款金额与账龄，超 30 天进待办。</li>
+        </ul>
+
+        <h3>9. 设备设施：停电和故障才是最大的损失</h3>
+        <p class="desc-text">增氧机、投料机、水泵逐台建档：编号、位置、类型、功率、启用日期、累计运行小时、保养周期与下次保养日期。保养记录记日期、内容、更换备件、执行人与费用；维修记录记故障现象、原因、处理方式、停机时长与费用。</p>
+        <div class="shot">
+            <img src="../../assets/img/aquaPilot/sbgl.png" alt="设备设施界面" loading="lazy">
+            <div class="shot-cap">设备设施：档案、保养周期、下次保养与故障上报</div>
+        </div>
+        <ul class="vlist">
+            <li><b>重点不是资产台账，是两条提醒：</b>保养到期和故障上报——增氧机停一小时，损失比设备本身贵得多。</li>
+            <li><b>故障闭环四步：</b>养殖工上报 → 机修接单 → 处理 → 验收，谁处理的、停了多久都留着。</li>
+            <li><b>台风暴雨季前生成巡检任务：</b>按预设清单全场过一遍，不用临时想起来哪台没查。</li>
+        </ul>
+
+        <h3>10. 用工与工资：日工资 + 产量奖</h3>
+        <p class="desc-text">员工档案记姓名、岗位、负责塘口、日工资、入职日期与联系电话。出勤按日登记（出勤 / 请假 / 加班），月末按「出勤天数 × 日工资 + 加班补贴 + 产量奖 − 扣款」生成工资明细，导出 Excel 交财务发放。产量奖按负责塘口的当月出鱼量计提，标准在场部参数里按岗位配。</p>
+        <div class="shot">
+            <img src="../../assets/img/aquaPilot/youggl.png" alt="用工与工资界面" loading="lazy">
+            <div class="shot-cap">用工与工资：员工档案、出勤登记与月度工资明细</div>
+        </div>
+        <ul class="vlist">
+            <li><b>产量奖有依据：</b>按负责塘口当月的出鱼量算，不是老板拍脑袋定。</li>
+            <li><b>只出明细，不算个税社保：</b>这块留给财务，软件不替谁背政策口径的责任。</li>
+            <li><b>身份证号加密存：</b>库内 AES-GCM 加密，界面默认脱敏，要看完整值得场长权限。</li>
+        </ul>
+
+        <h3>11. 成本核算与统计报表：这口塘到底赚没赚</h3>
+        <p class="desc-text">成本按批次归集，五项来源写死在系统里：苗种按放苗金额一次性计入（多次补苗累加）、饲料按领用量乘移动加权单价、渔药按领用计入、水电按塘口面积与增氧机功率分摊、人工按负责塘口的人员工日分摊。系统输出批次成本明细、单位成本（元/kg）与毛利，并支持按塘口汇总。已出鱼部分按"已售数量 ÷ 总产量"结转销售成本，未售部分保留为存货成本。</p>
+        <div class="shot-grid">
+            <div class="shot">
+                <img src="../../assets/img/aquaPilot/chengbtj.png" alt="成本核算界面" loading="lazy">
+                <div class="shot-cap">成本核算：五项成本归集、单位成本与毛利</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/aquaPilot/tongjbb.png" alt="统计报表界面" loading="lazy">
+                <div class="shot-cap">统计报表：塘口存塘、投喂、水质、病害、库存、销售、成本、用工八类</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>成本口径不会各人各算：</b>五项怎么归集是定死的，口径统一才比得了。</li>
+            <li><b>未结算前标注"截至当前"：</b>数据是动态的，界面直接告诉你算到哪一刻，不假装终值。</li>
+            <li><b>八张报表按人分：</b>场长看经营与风险，技术员看水质与病害，财务看销售与成本；都能筛时间与塘口、导出 Excel、打印。</li>
+        </ul>
+
+        <h3>12. 系统设置：参数、账号、备份都在这里</h3>
+        <p class="desc-text">系统设置分六个页签：养殖场信息（名称、信用代码、养殖证号、水面面积、场长与电话）、账号与权限（新增、重置密码、角色分配、塘口绑定、启停用）、业务参数（水质阈值、饵料系数预警值、安全库存、休药期默认值、产量奖标准）、字典维护（水源、塘型、品种、症状、药品、客户类型）、打印模板（出鱼单、过秤单、工资表）、备份恢复。</p>
+        <div class="shot-grid">
+            <div class="shot">
+                <img src="../../assets/img/aquaPilot/xitongsj1.png" alt="系统设置界面一" loading="lazy">
+                <div class="shot-cap">系统设置：养殖场信息与基础资料</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/aquaPilot/xitongsj2.png" alt="系统设置界面二" loading="lazy">
+                <div class="shot-cap">账号与权限：角色分配、塘口绑定、启停用</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/aquaPilot/xitongsj3.png" alt="系统设置界面三" loading="lazy">
+                <div class="shot-cap">业务参数：水质阈值、饵料系数预警、安全库存</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/aquaPilot/xitongsj4.png" alt="系统设置界面四" loading="lazy">
+                <div class="shot-cap">字典维护与打印模板：品种、药品、出鱼单、过秤单</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/aquaPilot/xitongsj5.png" alt="系统设置界面五" loading="lazy">
+                <div class="shot-cap">备份恢复：立即备份、恢复、导出到 U 盘</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>敏感操作要二次密码：</b>恢复备份、清空数据、批量改价，手滑一次代价太大。</li>
+            <li><b>每天自动备份：</b>当日首次启动备份一次，保留最近 30 份，恢复前校验哈希。</li>
+            <li><b>数据就在一个文件里：</b>%APPDATA%\AquaPilot\data\aquapilot.db，拷走就是完整备份。</li>
+            <li><b>调试夜间模式：</b>塘口巡夜回来录数据，屏幕不至于太刺眼。</li>
+        </ul>
+
+        <p class="shot-note">以上截图为软件实际界面，图中养殖场名称、塘口编号、数量与金额均为演示数据。</p>
+    </div>
+
+    <!-- 三、角色 -->
+    <div class="section">
+        <h2>七个角色，一个账号可以兼几个</h2>
+        <p class="h2-sub">养殖场的岗位比工厂更"扁平"：场长常常既是老板也是决策者，销售和财务往往一个人。所以角色是"可合并、可裁剪"的——小场只开三个账号也能跑。</p>
+        <div class="who-grid">
+            <div class="who-card">
+                <span class="role-tag">场长 / 负责人</span>
+                <h4>老板、场长、理事长</h4>
+                <p>全部模块，审批用药与出鱼，改业务参数，管账号，导出全部报表。唯一能恢复备份、清空数据的角色。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">技术员</span>
+                <h4>养殖技术员、水质管理员</h4>
+                <p>水质录入与趋势、病害诊断、用药方案、调整投喂方案。不能改售价、不能管账号、不能删批次。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">养殖工</span>
+                <h4>塘口负责工人</h4>
+                <p>本塘投喂、巡塘（死鱼数、吃食情况）、水质快检、用药执行确认、设备故障上报。看不到成本和售价，也看不到别的塘。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">仓管</span>
+                <h4>仓库管理员、统计员</h4>
+                <p>投入品出入库、调拨、盘点、库存预警处理、供应商档案。不能改投喂与用药记录，不能看销售金额。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">销售 / 财务</span>
+                <h4>销售员、会计、出纳</h4>
+                <p>出鱼过秤、开单、结算回款、客户档案、成本核算、销售报表。出鱼受休药期校验约束。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">机修 / 电工</span>
+                <h4>设备维修人员</h4>
+                <p>设备档案、保养与维修记录、备件领用、故障上报。看不到生产与财务数据。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">外聘兽医 / 顾问</span>
+                <h4>合作兽医、院校专家</h4>
+                <p>只读查看水质、病害、用药记录，可填诊断与用药建议，需场长确认后生效。看不到成本和客户信息。</p>
+            </div>
+        </div>
+        <div class="tip-box">
+            <strong>两条容易漏的硬规则：</strong>① <b>跨日修改受限</b>——养殖工当天录的投喂和巡塘可以自己改，隔天要技术员或场长，而且改前的值会留着；② <b>用药方案和出鱼单要场长确认</b>——未确认的单据在列表里标"待确认"，不参与成本和库存的最终结转。
+        </div>
+    </div>
+
+    <!-- 四、适用人群 -->
+    <div class="section">
+        <h2>适合哪些人用</h2>
+        <p class="h2-sub">养殖水面 30—500 亩、塘口 5—30 口、常年雇工 3—20 人的场子最合适。这类场子通常已经有电脑和基础 Excel，就是缺一本能对得上的账。</p>
+        <div class="who-grid">
+            <div class="who-card">
+                <h4>精养鱼塘场</h4>
+                <p>50—200 亩，草鱼、罗非鱼、鲫鱼为主。投多了浪费、投少了不长，死鱼说不清原因。</p>
+            </div>
+            <div class="who-card">
+                <h4>虾类养殖场</h4>
+                <p>30—100 亩，南美白对虾为主。水质变化快，溶氧和氨氮一旦失控就是大面积死亡。</p>
+            </div>
+            <div class="who-card">
+                <h4>鱼苗场 / 苗种塘</h4>
+                <p>20—80 亩，水花与寸片培育。苗种批次多，成活率一定要算得清。</p>
+            </div>
+            <div class="who-card">
+                <h4>养殖公司（多塘统管）</h4>
+                <p>200—500 亩，多塘口加雇工。最怕各塘成本混成一锅，考核不了塘口也考核不了班组。</p>
+            </div>
+            <div class="who-card">
+                <h4>家庭农场</h4>
+                <p>30—80 亩，夫妻加少量雇工。记录全靠脑子，出了问题拿不出依据。</p>
+            </div>
+        </div>
+        <div class="tip-box">
+            <strong>说清楚不合适的情况：</strong>这版<b>不接水质在线监测硬件和物联网网关</b>（数据人工录入或批量导入）、不做视频监控与塘口远程控制、不做苗种饲料的采购订单与应付账款（只做出入库台账）、不做财务总账与税务申报、不做多场区集团汇总、不提供产量预测模型。另外单机版是一台电脑一个库，不支持多台电脑同时连同一个数据库。
+        </div>
+
+        <div class="tip-box" style="background:#f0f7ff;border-left-color:#1677ff;color:#0b4bb3;">
+            <strong style="color:#0b4bb3;">上面这些"不合适"，有一部分是能改的。</strong>如果这款软件和你场里的流程差一两步——多一个字段、换一套单据格式、加一道审批、多一条业务线——都可以做<b>定制修改开发</b>，不必为了一个环节换掉整套工具。<a href="../../about.html#custom" style="color:#1677ff;font-weight:600;">看看能定制什么 →</a>
+            <br>🌐 <b>需要手机在塘口录入、多场区统一看数？</b>这几款软件的网络版会陆续上线，进度和方案可以直接<a href="../../about.html#contact" style="color:#1677ff;font-weight:600;">联系开发者</a>。
+        </div>
+    </div>
+
+    <!-- 五、对比 -->
+    <div class="section">
+        <h2>跟纸质本、Excel、通用进销存比，差在哪</h2>
+        <p class="h2-sub">通用的进销存管的是"货进出"，渔管通管的是"这口塘这一季发生了什么"——两件事。</p>
+        <div class="cmp-wrap">
+            <table class="cmp">
+                <thead>
+                    <tr>
+                        <th>对比项</th>
+                        <th>纸质本 + Excel</th>
+                        <th>通用进销存 / SaaS</th>
+                        <th>渔管通</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>塘口与批次</th>
+                        <td class="no">按塘分表，容易串</td>
+                        <td class="no">没有塘口这个概念</td>
+                        <td class="self">塘口建档、批次独立归集</td>
+                    </tr>
+                    <tr>
+                        <th>投喂与饵料系数</th>
+                        <td class="no">记量不记系数</td>
+                        <td class="no">不涉及</td>
+                        <td class="self">日投喂记录 + 饵料系数预警</td>
+                    </tr>
+                    <tr>
+                        <th>水质预警</th>
+                        <td class="no">靠经验看水色</td>
+                        <td class="no">无</td>
+                        <td class="self">六项指标阈值判定 + 趋势</td>
+                    </tr>
+                    <tr>
+                        <th>休药期管控</th>
+                        <td class="no">靠人记日期</td>
+                        <td class="no">无</td>
+                        <td class="self">未满休药期禁止开单</td>
+                    </tr>
+                    <tr>
+                        <th>成本归集</th>
+                        <td class="no">混在总账，算不到塘</td>
+                        <td>有成本，但算不到塘口</td>
+                        <td class="self">五项归集到塘口与批次，出元/kg</td>
+                    </tr>
+                    <tr>
+                        <th>数据在哪</th>
+                        <td>纸本 / 自己电脑</td>
+                        <td class="no">厂商服务器</td>
+                        <td class="self">自己电脑，一个 .db 文件</td>
+                    </tr>
+                    <tr>
+                        <th>断网能用吗</th>
+                        <td>能</td>
+                        <td class="no">不能</td>
+                        <td class="self">能，全程离线</td>
+                    </tr>
+                    <tr>
+                        <th>费用</th>
+                        <td>便宜</td>
+                        <td class="no">按年订阅</td>
+                        <td class="self">一次买断</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 六、安装与激活 -->
+    <div class="section">
+        <h2>安装与激活：场部电脑装好就能录</h2>
+        <p>Windows 桌面程序，单一安装包，不需要另装运行库。首次启动读取本机机器码，在授权页粘贴授权码完成离线验签，之后不再需要联网。</p>
+        <div class="center">
+            <a class="btn btn-download" href="http://14.215.237.133:1030/AquaPilot.zip" target="_blank">📥 下载 Windows 版</a>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="num">1</div>
+                <p>下载安装，双击运行</p>
+            </div>
+            <div class="step">
+                <div class="num">2</div>
+                <p>进「授权激活」页，复制机器码（5 组 4 位带横杠，别改格式）</p>
+            </div>
+            <div class="step">
+                <div class="num">3</div>
+                <p>把机器码和购买凭证发出来，换取授权码</p>
+            </div>
+            <div class="step">
+                <div class="num">4</div>
+                <p>粘贴授权码点激活，验签通过后全部功能解锁</p>
+            </div>
+        </div>
+        <p style="color:#94a3b8; font-size:13.5px; margin-top:14px;">激活全程离线，不联网、不上报机器码。这款没有试用期：未激活时可以登录浏览，但新增、修改、删除、导出、审批都会被拦住并提示去激活。唯一例外是<b>数据备份</b>——没激活也允许备份，免得因为授权问题把生产数据耽误了。</p>
+    </div>
+
+    <!-- 七、购买 -->
+    <div class="section">
+        <h2>购买授权：一次付费，永久使用</h2>
+        <p>买断制永久授权，一机一码，绑定本机机器码，不设到期时间、不按年收费。换电脑需要重新取机器码申请授权，数据用备份文件迁移。</p>
+        <div class="center">
+            <a class="btn btn-buy" href="https://ifdian.net/item/490eb656f05311f192e152540083324c" target="_blank">💰 前往购买授权</a>
+        </div>
+        <p class="center" style="color:#6b7280; font-size:14px; margin-top:6px;">付款后按机器码发放授权码 · 离线验签，不联网校验</p>
+        <p class="center" style="color:#94a3b8; font-size:13.5px; margin-top:10px;">具体价格与活动以下单页面为准；换机流程：旧机备份 → 新机装机取机器码 → 重新签发授权 → 新机恢复数据。</p>
+    </div>
+
+    <!-- 八、FAQ -->
+    <div class="section">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+            <strong>Q：没激活能先用吗？</strong>
+            <p>A：能登录、能浏览所有界面，但新增、修改、删除、导出、审批都不行。这款不做试用期，正式用之前要激活。有一点特意留了口子：未激活状态下<b>备份仍然可以用</b>，避免授权问题影响生产数据保全。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：能对接水质检测仪吗？</strong>
+            <p>A：这版不接硬件和物联网网关。但支持按模板批量导入——便携式多参数检测仪测完导出数据，按模板整理好粘进来就行，200 条导入 3 秒内完成。直接对接探头在后续版本。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：饵料系数是怎么算的？</strong>
+            <p>A：累计投喂量 ÷ 存塘增重。存塘增重来自批次抽样（放苗数 × 成活率 × 均重）的差值。系数超过 1.80 会自动预警，提示核查死鱼、水质和饲料质量——它涨上去一般不是好事。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：休药期怎么卡住的？</strong>
+            <p>A：用药登记时录药名和休药期，系统按用药结束日自动算可上市日期。处于休药期的批次，出鱼单开不出来，并提示还剩几天。这一条是硬拦截，没有"我知道了我就要开"的选项。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：养殖工能看到成本和售价吗？</strong>
+            <p>A：看不到。养殖工只看得到自己负责塘口的投喂、巡塘、水质快检和用药执行，成本与售价对他是隐藏的，也不能跨塘查看。塘口绑定在场长分配账号时设置。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：工人当天录错了能改吗？</strong>
+            <p>A：当天可以自己改；隔天要技术员或场长权限才能改，而且系统保留修改前后的值。这条是为了防"事后改数"，真出纠纷时日志比记忆可靠。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：成本算得准吗？</strong>
+            <p>A：五项归集口径是定死的——苗种按放苗金额计入、饲料按领用量×移动加权单价、渔药按领用、水电按面积与增氧机功率分摊、人工按负责塘口的工日分摊。软件的验收标准是和手工核算误差 ≤1%。算不准的通常不是公式，是领用没关联塘口。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：一口塘一年养两茬，怎么分？</strong>
+            <p>A：按批次分。批次就是"一次放苗到一次出完"，同塘多批次各自归集成本与产量，出完后结算并锁定，生成这张批次的利润表。塘口只是承载批次的地方。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：数据会上传到你们服务器吗？</strong>
+            <p>A：不会。全部数据在本机 SQLite 单文件里（%APPDATA%\AquaPilot\data\aquapilot.db），软件不联网、不上报任何数据。苗种来源、用药记录、客户价格这些属于经营机密，存在场里最踏实。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：一百口塘、养了五年会不会卡？</strong>
+            <p>A：按 100 口塘、5 年约 20 万条记录设计：列表首屏 1 秒内出，报表 3 秒内出，冷启动 4 秒内。日常一个场子几十口塘、几万条记录，跑起来很轻。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：电脑坏了数据会丢吗？</strong>
+            <p>A：软件每天首次启动自动备份一次，保留最近 30 份，恢复前会校验哈希。但备份和数据库在同一台电脑上——硬盘坏了就一起没了。系统设置里有"导出到 U 盘"，建议每月导一次，这一步谁也替不了。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：换电脑了怎么办？</strong>
+            <p>A：授权绑定机器码，换机要重新申请。步骤：旧机备份并导出 → 新机装软件取新机器码 → 重新签发授权 → 激活后恢复数据。升级装新版本不会丢数据，也不会丢授权。</p>
+        </div>
+    </div>
+
+    <!-- 九、结尾 CTA -->
+    <div class="final-cta">
+        <h2>这一季的账，别再靠回忆</h2>
+        <p>把手上几口塘和最近一个月的投喂录进去，月底看一眼单位成本，就知道这套东西值不值——半天就能判断。</p>
+        <a class="btn btn-download" href="http://14.215.237.133:1030/AquaPilot.zip" target="_blank">📥 下载 Windows 版</a>
+        <a class="btn btn-buy" href="https://ifdian.net/item/490eb656f05311f192e152540083324c" target="_blank">💰 购买买断授权</a>
+        <div class="small">Windows 10 / 11（64 位）｜ 单机版，无需服务器 ｜ 一次买断，永久使用 ｜ 支持定制修改开发</div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="container">
+        <img class="footer-logo" src="../../assets/img/linzi-logo-horizontal.png" alt="林子软件" width="134" height="46">
+        <p class="footer-contact" style="margin-bottom:8px; color:#4b5563;">联系方式：<a href="tel:18929748802" style="color:#111827;font-weight:700;text-decoration:none;">18929748802</a>（微信同号）</p>
+        <p class="footer-afdian">林子软件已入驻爱发电：<a href="https://ifdian.net/a/lin1030" target="_blank" rel="noopener noreferrer">https://ifdian.net/a/lin1030</a></p>
+        <p>© 2026 林子软件工具库 ｜ 单机工具均为买断授权模式 ｜ <a href="../../about.html">售后与授权说明</a></p>
+        <p style="font-size:13px; margin-top:6px; color:#9ca3af;">站内截图为软件真实界面，演示数据仅作示例。</p>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <span class="close" id="lbClose">&times;</span>
+    <img src="" alt="放大查看" id="lbImg">
+</div>
+
+<script>
+    (function () {
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lbImg');
+        var closeBtn = document.getElementById('lbClose');
+
+        document.querySelectorAll('.shot img').forEach(function (img) {
+            img.addEventListener('click', function () {
+                lbImg.src = img.currentSrc || img.src;
+                lbImg.alt = img.alt || '软件界面放大查看';
+                lb.classList.add('on');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLb() {
+            lb.classList.remove('on');
+            lbImg.src = '';
+            document.body.style.overflow = '';
+        }
+        lb.addEventListener('click', closeLb);
+        closeBtn.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+        });
+    })();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->

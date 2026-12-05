@@ -5,25 +5,25 @@
   Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 192 kb/s
     Metadata:
       encoder         : Lavc63.1.102 aac
-frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=1.84x elapsed=0:00:00.51    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=0.923x elapsed=0:00:01.03    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=0.616x elapsed=0:00:01.54    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=0.463x elapsed=0:00:02.05    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=0.369x elapsed=0:00:02.58    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=0.308x elapsed=0:00:03.09    frame= 1581 fps=9.5 q=25.0 size=   11264KiB time=00:00:55.03 bitrate=1676.8kbits/s speed=0.331x elapsed=0:02:46.29    frame= 1676 fps= 10 q=25.0 size=   11520KiB time=00:00:58.09 bitrate=1624.4kbits/s speed=0.348x elapsed=0:02:46.81    [mp4 @ 0000018f03e875c0] Starting second pass: moving the moov atom to the beginning of the file
-[out#0/mp4 @ 0000018f03ec7d00] video:10395KiB audio:1470KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.549739%
-frame= 1828 fps= 11 q=-1.0 Lsize=   11930KiB time=00:01:00.96 bitrate=1603.2kbits/s speed=0.364x elapsed=0:02:47.26    
-[libx264 @ 0000018f05b54e40] frame I:8     Avg QP:10.10  size: 75173
-[libx264 @ 0000018f05b54e40] frame P:589   Avg QP:15.63  size: 12286
-[libx264 @ 0000018f05b54e40] frame B:1231  Avg QP:22.48  size:  2280
-[libx264 @ 0000018f05b54e40] consecutive B-frames:  8.4%  4.5%  3.1% 84.0%
-[libx264 @ 0000018f05b54e40] mb I  I16..4: 55.0% 26.7% 18.3%
-[libx264 @ 0000018f05b54e40] mb P  I16..4:  4.2%  3.0%  0.7%  P16..4:  8.6%  2.3%  1.1%  0.0%  0.0%    skip:80.0%
-[libx264 @ 0000018f05b54e40] mb B  I16..4:  0.7%  0.3%  0.0%  B16..8: 10.9%  0.8%  0.1%  direct: 0.7%  skip:86.6%  L0:52.0% L1:43.5% BI: 4.5%
-[libx264 @ 0000018f05b54e40] 8x8 transform intra:34.8% inter:44.3%
-[libx264 @ 0000018f05b54e40] coded y,uvDC,uvAC intra: 8.9% 16.2% 10.5% inter: 1.7% 1.6% 0.6%
-[libx264 @ 0000018f05b54e40] i16 v,h,dc,p: 31% 68%  1%  1%
-[libx264 @ 0000018f05b54e40] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 26% 24% 47%  0%  1%  0%  1%  0%  1%
-[libx264 @ 0000018f05b54e40] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 28% 45% 15%  2%  2%  2%  3%  2%  2%
-[libx264 @ 0000018f05b54e40] i8c dc,h,v,p: 50% 42%  7%  1%
-[libx264 @ 0000018f05b54e40] Weighted P-Frames: Y:3.1% UV:1.4%
-[libx264 @ 0000018f05b54e40] ref P L0: 64.2%  3.9% 17.1% 14.8%  0.1%
-[libx264 @ 0000018f05b54e40] ref B L0: 71.5% 20.1%  8.4%
-[libx264 @ 0000018f05b54e40] ref B L1: 90.6%  9.4%
-[libx264 @ 0000018f05b54e40] kb/s:1397.42
-[aac @ 0000018f05b16a80] Qavg: 453.440
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=1.82x elapsed=0:00:00.52    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=0.928x elapsed=0:00:01.02    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=0.618x elapsed=0:00:01.54    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=0.463x elapsed=0:00:02.05    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=0.37x elapsed=0:00:02.57    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.95 bitrate=   0.4kbits/s speed=0.308x elapsed=0:00:03.09    frame= 1617 fps=7.1 q=25.0 size=   14336KiB time=00:00:56.23 bitrate=2088.3kbits/s speed=0.248x elapsed=0:03:46.40    frame= 1726 fps=7.6 q=25.0 size=   14848KiB time=00:00:59.86 bitrate=2032.0kbits/s speed=0.264x elapsed=0:03:46.92    [mp4 @ 000001f0557e2140] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000001f0557dfd00] video:13575KiB audio:1495KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.441981%
+frame= 1862 fps=8.2 q=-1.0 Lsize=   15137KiB time=00:01:02.09 bitrate=1997.1kbits/s speed=0.273x elapsed=0:03:47.29    
+[libx264 @ 000001f057e0d700] frame I:8     Avg QP:10.06  size: 88095
+[libx264 @ 000001f057e0d700] frame P:576   Avg QP:15.20  size: 16105
+[libx264 @ 000001f057e0d700] frame B:1278  Avg QP:24.25  size:  3066
+[libx264 @ 000001f057e0d700] consecutive B-frames:  6.5%  4.7%  3.7% 85.1%
+[libx264 @ 000001f057e0d700] mb I  I16..4: 57.8% 21.4% 20.8%
+[libx264 @ 000001f057e0d700] mb P  I16..4:  4.3%  2.9%  0.8%  P16..4: 10.3%  3.2%  1.6%  0.0%  0.0%    skip:76.9%
+[libx264 @ 000001f057e0d700] mb B  I16..4:  0.6%  0.2%  0.0%  B16..8: 12.3%  1.1%  0.1%  direct: 1.0%  skip:84.7%  L0:50.8% L1:43.0% BI: 6.2%
+[libx264 @ 000001f057e0d700] 8x8 transform intra:33.1% inter:41.9%
+[libx264 @ 000001f057e0d700] coded y,uvDC,uvAC intra: 10.6% 17.8% 11.7% inter: 2.3% 1.7% 0.6%
+[libx264 @ 000001f057e0d700] i16 v,h,dc,p: 31% 68%  1%  1%
+[libx264 @ 000001f057e0d700] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 21% 25% 50%  0%  1%  0%  1%  0%  1%
+[libx264 @ 000001f057e0d700] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 29% 44% 15%  2%  2%  2%  3%  2%  3%
+[libx264 @ 000001f057e0d700] i8c dc,h,v,p: 47% 44%  8%  1%
+[libx264 @ 000001f057e0d700] Weighted P-Frames: Y:3.0% UV:2.1%
+[libx264 @ 000001f057e0d700] ref P L0: 61.5%  4.5% 16.9% 17.0%  0.1%
+[libx264 @ 000001f057e0d700] ref B L0: 69.7% 21.6%  8.7%
+[libx264 @ 000001f057e0d700] ref B L1: 89.2% 10.8%
+[libx264 @ 000001f057e0d700] kb/s:1791.61
+[aac @ 000001f055808900] Qavg: 452.319
