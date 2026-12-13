@@ -399,6 +399,133 @@ def make_excel(seed=2, w=960, h=660):
     return im, note
 
 
+def make_care_sheet(seed=281, w=940, h=1160, title="护理执行单"):
+    """纸质护理执行单：勾选是下班前统一补的，执行人同一笔迹，确认几乎空白"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=8, fill=(250, 248, 241, 255))
+    for i in range(6):
+        cy = 100 + i * 176
+        d.ellipse([16, cy, 36, cy + 20], fill=(234, 230, 217, 255), outline=(206, 200, 186, 255))
+    d.text((w / 2 + 10, 54), title, font=font(40, "b"), fill=(46, 56, 72, 255), anchor="mm")
+    d.text((w - 150, 40), "302 床", font=font(22), fill=(126, 118, 104, 255))
+    d.line([42, 112, w - 30, 112], fill=(140, 148, 162, 255), width=2)
+
+    cols = [42, 140, 330, 500, 660, 770, w - 30]
+    heads = ["时间", "护理项目", "执行", "观察结果", "执行人", "确认"]
+    top = 124
+    d.rectangle([42, top, w - 30, top + 54], fill=(228, 231, 224, 255))
+    cxc = [(cols[i] + cols[i + 1]) / 2 for i in range(len(heads))]
+    for i, hd in enumerate(heads):
+        fs = 22
+        while font(fs, "b").getlength(hd) > (cols[i + 1] - cols[i]) - 12 and fs > 14:
+            fs -= 1
+        d.text((cxc[i], top + 27), hd, font=font(fs, "b"), fill=(56, 68, 86, 255), anchor="mm")
+
+    rows = int((h - top - 130) / 74)
+    for i in range(rows + 1):
+        y = top + 54 + i * 74
+        d.line([42, y, w - 30, y], fill=(176, 186, 198, 255), width=1)
+    for cx in cols:
+        d.line([cx, top, cx, top + 54 + rows * 74], fill=(176, 186, 198, 255), width=1)
+
+    tasks = [
+        ("07:00", "口腔护理", "√", "口腔黏膜完整"),
+        ("07:30", "协助进食", "√", "进食约 1/2"),
+        ("09:00", "翻身拍背", "", ""),
+        ("10:00", "体征测量", "", ""),
+        ("11:30", "协助进食", "", ""),
+        ("14:00", "血糖监测", "√", "8.6"),
+        ("15:00", "康复活动", "", ""),
+        ("18:00", "协助进食", "", ""),
+        ("20:00", "睡前护理", "", ""),
+        ("22:00", "巡房", "", ""),
+    ]
+    y0 = top + 54
+    for i in range(min(rows, len(tasks))):
+        y = y0 + i * 74 + 37
+        tm, item, done, obs = tasks[i]
+        d.text((cxc[0], y), tm, font=font(21), fill=(60, 72, 90, 225), anchor="mm")
+        d.text((cxc[1], y), item, font=font(22), fill=(60, 72, 90, 225), anchor="mm")
+        if done:
+            d.text((cxc[2], y), "√", font=font(26, "b"), fill=(52, 132, 78, 235), anchor="mm")
+        if obs:
+            d.text((cxc[3], y), obs, font=font(20), fill=(60, 72, 90, 225), anchor="mm")
+        # 执行人：前 8 行都是一个笔迹（下班前统一补的）
+        if i <= 7:
+            _scribble(d, cols[4] + 14, y + 4, rng.randint(40, 66), rng,
+                      color=(58, 64, 80, 210), thick=3, gap_prob=0.2)
+        # 确认：几乎空白
+        if i in (1, 5):
+            _scribble(d, cols[5] + 12, y + 4, rng.randint(34, 56), rng,
+                      color=(150, 108, 60, 215), thick=3, gap_prob=0.25)
+
+    d.text((50, h - 74), "一整天十项，勾是下班前统一补的，谁做的说不清", font=font(23, "b"),
+           fill=(198, 50, 50, 230))
+    # 红圈只圈「执行」列那两个空着的格子
+    for ri in (2, 3):
+        ry = y0 + ri * 74
+        d.ellipse([cols[2] + 22, ry + 12, cols[3] - 18, ry + 64],
+                  outline=(206, 54, 54, 165), width=3)
+    return im
+
+
+def make_incident_form(seed=283, w=880, h=1140, title="跌倒事件登记"):
+    """纸质事件登记：经过含糊、在场人员打问号、原因分析与告知栏空白"""
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=8, fill=(251, 249, 243, 255))
+    for i in range(5):
+        cy = 110 + i * 200
+        d.ellipse([16, cy, 36, cy + 20], fill=(234, 230, 217, 255), outline=(206, 200, 186, 255))
+    d.text((w / 2 + 10, 58), title, font=font(38, "b"), fill=(46, 56, 72, 255), anchor="mm")
+    d.line([40, 114, w - 28, 114], fill=(140, 148, 162, 255), width=2)
+
+    fields = [
+        ("长者姓名", "黄德昌", True),
+        ("床位 / 房号", "302 床", True),
+        ("发生时间", "12-09 23:40", True),
+        ("发生地点", "卫生间门口", True),
+        ("在场人员", "?", False),
+        ("经过简述", "起夜滑倒，右膝疼痛", True),
+        ("伤情", "右膝擦伤，待观察", True),
+        ("事件等级", "Ⅱ 级", True),
+    ]
+    y = 146
+    lh = 72
+    for k, v, ok in fields:
+        d.text((46, y + 14), k, font=font(24, "b"), fill=(88, 98, 112, 255))
+        d.text((248, y + 14), "：", font=font(24), fill=(88, 98, 112, 255))
+        if ok:
+            d.text((270, y + 12), v, font=font(24), fill=(48, 60, 78, 235))
+        else:
+            d.text((270, y + 10), v, font=font(26, "b"), fill=(198, 44, 44, 235))
+        d.line([46, y + lh - 8, w - 28, y + lh - 8], fill=(198, 204, 214, 255), width=1)
+        y += lh
+
+    for label in ("原因分析", "整改措施"):
+        d.text((46, y + 10), label, font=font(24, "b"), fill=(88, 98, 112, 255))
+        d.rectangle([46, y + 44, w - 28, y + 44 + 74], fill=(255, 255, 255, 190),
+                    outline=(198, 204, 214, 255))
+        d.text((w / 2, y + 81), "（空白）", font=font(21), fill=(190, 194, 204, 255), anchor="mm")
+        y += 44 + 74 + 24
+
+    d.text((46, y + 10), "告知监护人", font=font(24, "b"), fill=(88, 98, 112, 255))
+    d.text((258, y + 4), "?", font=font(30, "b"), fill=(198, 44, 44, 235))
+    d.text((296, y + 12), "无签字、无时间", font=font(22), fill=(176, 84, 78, 235))
+    # 红圈：在场人员「?」+ 告知监护人「?」
+    d.ellipse([262, 146 + 72 * 4 + 2, 320, 146 + 72 * 4 + 58],
+              outline=(206, 54, 54, 170), width=3)
+    d.ellipse([250, y - 6, 620, y + 54], outline=(206, 54, 54, 170), width=3)
+
+    # 底部批注放在最下面，不能压行
+    d.text((44, y + 86), "Ⅱ 级事件要 24 小时内告知，可这张单上什么都没有", font=font(22, "b"),
+           fill=(198, 50, 50, 230))
+    return im
+
+
 def make_notebook(seed=3, w=380, h=520, label="报修记录本", color=(38, 78, 140)):
     rng = random.Random(seed)
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))

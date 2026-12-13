@@ -6,8 +6,10 @@
 
 ## 产品排序约定（重要）
 - **新产品一律排最前**（用户 2026-11-28 明确要求）。首页 `product-grid` 的卡片顺序与全站导航中的产品顺序保持一致，均按「新 → 旧」。
-- 当前顺序（14 款）：配送通 deliverPilot → 渔管通 aquaPilot → 幼管通 kindyPilot → 飞租通 droneRent → 播销通 liveSell → 物管通 estatePilot → 资管易 assetKeeper → 客销管家 autoCRM → 广告工程管家 adProManager → 仓管通 stockKeeper → 码小匠 codeCraft → 租管通 rentKeeper → 货物销售管理系统 saleSystem → 企档通 qidantong。
-- 导航已到 16 项：产品页 nav 字号统一 **13.5px / margin 6px**（13 款时是 14.5px/8px），再加产品要继续压或改横向滚动。
+- 当前顺序（15 款，新→旧）：**颐养通 carePilot** → 配送通 deliverPilot → 渔管通 aquaPilot → 幼管通 kindyPilot → 飞租通 droneRent → 播销通 liveSell → 物管通 estatePilot → 资管易 assetKeeper → 客销管家 autoCRM → 广告工程管家 adProManager → 仓管通 stockKeeper → 码小匠 codeCraft → 租管通 rentKeeper → 货物销售管理系统 saleSystem → 企档通 qidantong。
+- 导航已到 18 项（首页 + 15 产品 + 售后与授权）：产品页 nav 字号统一 **13.5px / margin 6px**（13 款时是 14.5px/8px），再加产品要继续压或改横向滚动。
+- 新版产品页模板（carePilot / deliverPilot / aquaPilot 等，2026-11 之后）：`body` 底色 `#f5f7fa`、文字 `#303133`；`h2` 用 `#0b4bb3`、`h3` 左边框 `#1677ff`、正文 `#4b5563`；下载按钮 `#52c41a`、购买按钮 `#ff4d4f`；页头为 渐变 `#2563eb→#1e40af` + `h1`(中文名) + `.en`(英文名) + `.sub` + `.kv` + `.hero-cta`；组件已扩展出 `.flow`(流程条)、`.shot-grid.two/.three`、`table.cmp td small`。老页面（codeCraft/rentKeeper/saleSystem 等）仍是 `#f8fafc` + `#2563eb/#10b981` 一套，新建页请照 `products/deliverPilot/index.html` 抄。
+
 - 新增产品时：① 建 `products/<slug>/index.html`；② 在 `index.html` 的 `product-grid` **最前面**插入 pcard，并把后续卡片注释序号 +1；③ 重建所有页面 `<nav>`（产品页前缀 `../`，about.html / about-us.html 前缀 `products/`）。**注意 about-us.html 的 nav 常被漏掉**，它用 `class="current"` 标记当前页。
 - 首页 `pick-grid`（怎么选）同样把新产品放在最前。
 
@@ -33,7 +35,9 @@
 
 ## 宣传视频
 - 已有脚本化出片流程：`_video/build_audio.py`（TTS+混音→timeline.json）→ `_video/vrender.py`（PIL 逐帧→ffmpeg）。
-- 配置驱动：每个产品一个 `_video/project_<slug>.py`，用环境变量 `VP` 选择，产物为 `promo_<slug>.mp4` + `关键帧_<slug>/`。已有 estate / crm / ad / asset / assetxhs / livesell / stock / code / drone / kindy60 / aqua / deliver，另有 `_video/vrender_story.py` 走小红书经验分享风（adstory）。
+- 配置驱动：每个产品一个 `_video/project_<slug>.py`，用环境变量 `VP` 选择，产物为 `promo_<slug>.mp4` + `关键帧_<slug>/`。已有 estate / crm / ad / asset / assetxhs / livesell / stock / code / drone / kindy60 / aqua / deliver / care，另有 `_video/vrender_story.py` 走小红书经验分享风（adstory）。
+- **新增分支要同时改三处**：① `build_broll()` 里加 `if P.BROLL == "<key>": return build_broll_<key>()`（漏了会静默回退到广告那套道具，画面全错）；② 写 `build_broll_<key>()`；③ `vdraw.py` 加道具。这次颐养通就漏了 ①，渲出来是「广告工程报价单」。
+- **可选第五段（EXTRA）**：项目里定义 `EXTRA = {...}` + `TEXT["s5"]`，`build_audio.py` 的 `_keys()` 会把 s5 插在 s3 与 s4 之间并多算一个 GAP；`vrender.py` 读 timeline 的 `s5` 得到 `T5`，`render_frame` 在适配段之后插 `scene_extra()`。不定义 EXTRA 的项目完全不受影响。
 - **同一产品出多版必须用不同 slug**（如幼管通纪实版走 `vrender_kindy.py` 占 `kindy`，60s 商务版是 `project_kindy60.py`），否则 `master_<slug>.wav` 会互相覆盖。
 - 功能段屏数不固定：`vrender.py` 已改成读 `len(SCREENS)`，要几屏给几屏（截图少的产品就给 5~7 屏）。
 - BGM 预设见 `build_audio.py` 的 `BGM_PRESETS`：a=90BPM 明快、b=78BPM 暖、c=102BPM 轻快、d=86BPM 朴实、e=96BPM 轻巧、f=92BPM 科技、g=84BPM 温和明亮（教育类）、h=80BPM 开阔（农业/水产）；项目里写 `BGM="h"` 切换。
@@ -42,6 +46,8 @@
 - 竖屏 1080 宽的画面里，横版表格类道具宽度控制在 **950~1010px**（配合旋转后不超 1200）；超过 1050 就会被左右裁掉表头列。位置 y 从 560~700 起最稳，避开顶部标签条（y≈300）。
 - **痛点段的表格 y 至少 720 起**，否则顶部绿色标题栏会被上方标签压暗带盖住、表头看不清。
 - `scene_suit` 的适配 chip 入场节奏已按段长自适应（`chip_step = min(0.62, max(0.30, span*0.38/n))`），T3 段短于 12 秒时也能让所有 chip 出场，不用手调。
+- **`scene_suit` 的对比表行入场同样改成自适应**（`row_step = min(0.72, max(0.30, span*0.30/n))`，起点 `span*0.34+0.18`）。原来固定 0.72s 一行，T3 只有 8 秒时第 4 行永远出不来，画面里是空表格。
+- 片尾三枚角标读 `END_CHIPS`（默认「一次付费永久使用 / 本地保存数据 / 断网离线可用」）；若片子里讲了网络版，要把「断网离线可用」换掉，否则自相矛盾。
 - 改片长/改分镜只改项目配置或 `timeline`，无需重做画面；成片统一 9:16 / 30fps / H.264 / 60~62s。
 - 出片前用 `_video/check_proj.py`、`widths_proj.py` 自检；edge-tts 需绕过沙箱代理（`dangerouslyDisableSandbox`）才能连通。
 - 发小红书要用 `POSTER_MODE="xhs"` 的专版（片尾去掉官网/电话，换评论区引导），参考 `project_assetxhs.py`。

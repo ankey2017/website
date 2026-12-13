@@ -44,25 +44,37 @@ async def synth(key, rate, tag):
     return wav, wav_dur(wav)
 
 
+def _keys():
+    """有四段基础旁白；项目若定义了 EXTRA（追加提示段），把 s5 插在 s3 之后。"""
+    return ("s1", "s2", "s3", "s5", "s4") if hasattr(P, "EXTRA") else ("s1", "s2", "s3", "s4")
+
+
 async def measure(rate, tag):
-    keys = ("s1", "s2", "s3", "s4")
+    keys = _keys()
     res = await asyncio.gather(*[synth(k, rate, tag) for k in keys])
     return dict(zip(keys, res))
 
 
 async def pick():
     log = []
+    extra = hasattr(P, "EXTRA")
     d0 = await measure("+18%", "a18")
-    s = d0["s1"][1] + d0["s2"][1] + d0["s3"][1]
+    s = d0["s1"][1] + d0["s2"][1] + d0["s3"][1] + (d0["s5"][1] if extra else 0)
     budget = TARGET_TOTAL_MAX - PAD0 - 2 * GAP - PAD3 - POSTER
-    log.append(f"@+18% speech(s1+s2+s3)={s:.2f}s budget={budget:.2f}s")
+    if extra:
+        budget -= GAP
+    log.append(f"@+18% speech={'+'.join(_keys()[:-1])}={s:.2f}s budget={budget:.2f}s")
     need = 1.18 * s / budget
     r = max(0.05, min(0.45, need - 1))
     r = round(r * 50) / 50
     log.append(f"target rate={r:+.0%}")
     tag = f"r{int(round(r * 100))}"
     chosen = await measure(f"+{int(round(r * 100))}%", tag)
-    s = chosen["s1"][1] + chosen["s2"][1] + chosen["s3"][1]
+
+    def sp(d):
+        return d["s1"][1] + d["s2"][1] + d["s3"][1] + (d["s5"][1] if extra else 0)
+
+    s = sp(chosen)
     log.append(f"@+{int(round(r*100))}% speech={s:.2f}s")
     for _ in range(2):
         if s <= budget:
@@ -70,14 +82,18 @@ async def pick():
         r = round((r + 0.03) * 50) / 50
         tag = f"r{int(round(r * 100))}"
         chosen = await measure(f"+{int(round(r * 100))}%", tag)
-        s = chosen["s1"][1] + chosen["s2"][1] + chosen["s3"][1]
+        s = sp(chosen)
         log.append(f"retry @+{int(round(r*100))}% speech={s:.2f}s")
 
-    d = {k: chosen[k][1] for k in ("s1", "s2", "s3", "s4")}
+    d = {k: chosen[k][1] for k in _keys()}
     t1 = PAD0
     t2 = t1 + d["s1"] + GAP
     t3 = t2 + d["s2"] + GAP
-    t4 = t3 + d["s3"] + PAD3
+    if extra:
+        t5 = t3 + d["s3"] + GAP
+        t4 = t5 + d["s5"] + PAD3
+    else:
+        t4 = t3 + d["s3"] + PAD3
     total = t4 + max(POSTER, d["s4"] + 2.0)
     total = round(total + 0.25, 2)  # 尾部留一点余量
 
@@ -89,6 +105,9 @@ async def pick():
         "s3": {"start": round(t3, 2), "end": round(t3 + d["s3"], 2), "dur": round(d["s3"], 2), "wav": chosen["s3"][0]},
         "s4": {"start": round(t4, 2), "end": round(t4 + d["s4"], 2), "dur": round(d["s4"], 2), "wav": chosen["s4"][0]},
     }
+    if extra:
+        tl["s5"] = {"start": round(t5, 2), "end": round(t5 + d["s5"], 2),
+                    "dur": round(d["s5"], 2), "wav": chosen["s5"][0]}
     log.append("total=%.2fs" % total)
     return tl, log
 
@@ -293,7 +312,7 @@ def build_mix(tl):
     dur = tl["total"]
     n = int(dur * SR)
     nar = np.zeros(n)
-    for k in ("s1", "s2", "s3", "s4"):
+    for k in _keys():
         seg = load_wav(tl[k]["wav"])
         seg = seg / (np.max(np.abs(seg)) + 1e-9) * 0.88
         place(nar, seg, tl[k]["start"])
@@ -305,14 +324,18 @@ def build_mix(tl):
     bgm *= (1.0 - 0.38 * env)
 
     sfx = np.zeros(n)
-    for key in ("s2", "s3", "s4"):
+    for key in _keys()[1:]:
         place(sfx, fx_whoosh(), tl[key]["start"] - 0.42, 0.5)
     s2s, s2d = tl["s2"]["start"], tl["s2"]["dur"]
     for i in range(9):
         at = s2s + i * (s2d / 9) + 0.66
         place(sfx, fx_click(), at, 0.42)
         place(sfx, fx_click(), at + 0.44, 0.28)
-    for at in (tl["s1"]["start"], tl["s3"]["start"], tl["s4"]["start"]):
+    pops = [tl["s1"]["start"], tl["s3"]["start"]]
+    if "s5" in tl:
+        pops.append(tl["s5"]["start"])
+    pops.append(tl["s4"]["start"])
+    for at in pops:
         place(sfx, fx_pop(), at, 0.3)
 
     mix = nar + bgm + sfx

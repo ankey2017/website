@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>颐养通 CarePilot - 敬老院运营养护管理软件｜林子软件工具库</title>
+    <meta name="description" content="颐养通 CarePilot，面向敬老院、养老院、护理院的运营养护管理软件：长者档案、床位楼层、护理等级评估、照护计划、护理执行留痕、医嘱与用药双人核对、体征阈值提醒、膳食康复、家属探视、安全事件四级闭环、员工排班、收费结算与统计报表。桌面版单机安装，支持网络版部署与手机 APP 端，一机一码永久授权。">
+    <meta name="keywords" content="颐养通,CarePilot,养老院管理软件,敬老院管理软件,护理院系统,护理记录,照护计划,护理等级评估,医嘱用药管理,体征监测,不良事件上报,养老机构信息化,养老软件网络版,养老管理手机APP,买断制">
+    <meta property="og:title" content="颐养通 CarePilot - 护了没护、谁护的、当时什么状态，都有记录">
+    <meta property="og:description" content="养老机构运营养护管理：护理按班次留痕、等级与收费对齐、用药双人核对、事件四级闭环；桌面版单机可跑，支持网络版部署与手机 APP 端。">
+    <meta property="og:type" content="product">
+    <meta property="og:image" content="../../assets/img/carePilot/home.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", system-ui, -apple-system, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #303133;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            color: inherit;
+        }
+
+        /* ---------- 头部 ---------- */
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: #fff;
+            padding: 56px 16px 64px;
+            text-align: center;
+            position: relative;
+        }
+        header .badge-top {
+            display: inline-block;
+            font-size: 13px;
+            letter-spacing: .5px;
+            background: rgba(255, 255, 255, .16);
+            border: 1px solid rgba(255, 255, 255, .3);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        header h1 {
+            font-size: 36px;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        header .en {
+            font-size: 15px;
+            letter-spacing: 3px;
+            color: #dbeafe;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        header .sub {
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 500;
+            letter-spacing: .3px;
+            text-shadow: 0 1px 3px rgba(15, 23, 42, .22);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header .kv {
+            display: flex;
+            justify-content: center;
+            gap: 10px 26px;
+            flex-wrap: wrap;
+            margin-top: 26px;
+            font-size: 15px;
+            opacity: .95;
+        }
+        header .kv span::before {
+            content: "✓";
+            color: #6ee7b7;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+        .hero-cta {
+            margin-top: 32px;
+        }
+        nav {
+            background-color: #1e40af;
+            padding: 12px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(30, 64, 175, .25);
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 6px;
+            font-size: 13.5px;
+            white-space: nowrap;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- 布局 ---------- */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .wrap {
+            padding-bottom: 40px;
+        }
+        .section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 36px 36px 32px;
+            margin: 26px 0;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, .05);
+        }
+        h2 {
+            color: #0b4bb3;
+            font-size: 25px;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+        .h2-sub {
+            color: #606266;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+        h3 {
+            color: #1f2d3d;
+            font-size: 20px;
+            margin: 36px 0 6px;
+            padding-left: 12px;
+            border-left: 4px solid #1677ff;
+        }
+        h3:first-of-type {
+            margin-top: 8px;
+        }
+        p {
+            color: #4b5563;
+        }
+        .desc-text {
+            color: #606266;
+            margin: 12px 0 0;
+            font-size: 15.5px;
+        }
+        .vlist {
+            list-style: none;
+            margin: 14px 0 0;
+        }
+        .vlist li {
+            position: relative;
+            padding: 6px 0 6px 26px;
+            font-size: 15.5px;
+            color: #4b5563;
+        }
+        .vlist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            color: #52c41a;
+            font-weight: bold;
+        }
+        .vlist li b {
+            color: #1f2d3d;
+        }
+
+        /* ---------- 按钮 ---------- */
+        .btn {
+            display: inline-block;
+            padding: 14px 34px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            margin: 8px 6px;
+            transition: transform .15s, box-shadow .15s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+        }
+        .btn-download {
+            background: #52c41a;
+            color: #fff;
+        }
+        .btn-buy {
+            background: #ff4d4f;
+            color: #fff;
+        }
+        .btn-ghost {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .55);
+        }
+        .center {
+            text-align: center;
+        }
+
+        /* ---------- 价值卡片 ---------- */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+        .value-card {
+            background: #f7f9fc;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 22px 20px;
+        }
+        .value-card .ico {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .value-card h4 {
+            font-size: 17px;
+            color: #0b4bb3;
+            margin-bottom: 6px;
+        }
+        .value-card p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        /* ---------- 流程条 ---------- */
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 0 4px;
+            padding: 16px 18px;
+            background: #f0f7ff;
+            border: 1px dashed #b8d8ff;
+            border-radius: 10px;
+        }
+        .flow span.node {
+            font-size: 14.5px;
+            color: #0b4bb3;
+            background: #fff;
+            border: 1px solid #b8d8ff;
+            border-radius: 999px;
+            padding: 4px 14px;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .flow span.arrow {
+            color: #91caff;
+            font-size: 14px;
+        }
+
+        /* ---------- 截图 ---------- */
+        .shot {
+            margin: 18px 0 0;
+            background: #f1f5f9;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 8px;
+            cursor: zoom-in;
+            transition: border-color .15s;
+        }
+        .shot:hover {
+            border-color: #91caff;
+        }
+        .shot img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        .shot-cap {
+            font-size: 13px;
+            color: #606266;
+            text-align: center;
+            padding: 8px 0 2px;
+        }
+        .shot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .shot-grid .shot {
+            margin: 0;
+        }
+        .shot-grid.two {
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        }
+        .shot-grid.three {
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        }
+        .shot-note {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        /* ---------- 提示框 ---------- */
+        .tip-box {
+            background: #fffbe6;
+            border-left: 4px solid #faad14;
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 15px;
+            color: #8a6100;
+        }
+        .tip-box strong {
+            color: #7a5600;
+        }
+
+        /* ---------- 对比表 ---------- */
+        .cmp-wrap {
+            overflow-x: auto;
+            margin-top: 22px;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+        }
+        table.cmp {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+            font-size: 15px;
+        }
+        table.cmp th,
+        table.cmp td {
+            padding: 13px 14px;
+            text-align: center;
+            border-bottom: 1px solid #eef2f7;
+        }
+        table.cmp thead th {
+            background: #fafafa;
+            color: #303133;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        table.cmp tbody th {
+            text-align: left;
+            font-weight: 500;
+            color: #303133;
+            background: #fafbfc;
+            white-space: nowrap;
+        }
+        table.cmp td.self {
+            background: #f0f7ff;
+            color: #0b4bb3;
+            font-weight: 600;
+        }
+        table.cmp td.no {
+            color: #94a3b8;
+        }
+        table.cmp .yes {
+            color: #52c41a;
+            font-weight: 600;
+        }
+        table.cmp td small {
+            display: block;
+            color: #94a3b8;
+            font-size: 12.5px;
+            font-weight: 400;
+        }
+
+        /* ---------- 适用行业 ---------- */
+        .who-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .who-card {
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 18px 20px;
+            background: #fff;
+        }
+        .who-card h4 {
+            font-size: 16px;
+            color: #0b4bb3;
+            margin-bottom: 4px;
+        }
+        .who-card p {
+            font-size: 14px;
+            color: #606266;
+        }
+        .who-card .role-tag {
+            display: inline-block;
+            font-size: 12px;
+            background: #e8f2ff;
+            color: #0b4bb3;
+            border-radius: 4px;
+            padding: 1px 8px;
+            margin-bottom: 8px;
+        }
+
+        /* ---------- 步骤 ---------- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .step {
+            position: relative;
+            background: #f7f9fc;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 20px 18px;
+        }
+        .step .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #1677ff;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .step p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        /* ---------- FAQ ---------- */
+        .faq-item {
+            padding: 16px 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-item strong {
+            display: block;
+            color: #0b4bb3;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        .faq-item p {
+            color: #4b5563;
+            font-size: 15px;
+        }
+
+        /* ---------- 底部 CTA ---------- */
+        .final-cta {
+            background: linear-gradient(135deg, #0b4bb3 0%, #1677ff 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 44px 32px;
+            text-align: center;
+            margin: 26px 0;
+        }
+        .final-cta h2 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .final-cta p {
+            color: rgba(255, 255, 255, .92);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .final-cta .small {
+            font-size: 13px;
+            opacity: .85;
+            margin-top: 14px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 16px 40px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        footer a {
+            color: #1677ff;
+            text-decoration: none;
+        }
+        footer .footer-logo {
+            height: 46px;
+            width: auto;
+            margin: 0 auto 14px;
+            opacity: .92;
+        }
+        footer .footer-afdian {
+            margin-bottom: 8px;
+        }
+
+        /* ---------- 图片放大 ---------- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .92);
+            z-index: 999;
+            padding: 28px;
+            overflow: auto;
+            cursor: zoom-out;
+        }
+        .lightbox.on {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .lightbox img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+        .lightbox .close {
+            position: fixed;
+            top: 14px;
+            right: 22px;
+            color: #fff;
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            opacity: .8;
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 40px 16px 44px;
+            }
+            header h1 {
+                font-size: 26px;
+            }
+            header .sub {
+                font-size: 15.5px;
+            }
+            .section {
+                padding: 24px 18px;
+                border-radius: 10px;
+            }
+            h2 {
+                font-size: 21px;
+            }
+            h3 {
+                font-size: 18px;
+                margin-top: 28px;
+            }
+            .btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 320px;
+                font-size: 16px;
+            }
+            nav a {
+                margin: 0 5px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="badge-top">Windows 桌面版 · 永久授权（可选网络版 + 手机 APP）</div>
+        <h1>颐养通</h1>
+        <div class="en">CarePilot</div>
+        <p class="sub">护了没护、几点护的、谁护的、当时什么状态——平时靠纸笔事后补，检查前突击填，家属一问就哑火。<br>把每一班、每一项都记成说得清、查得到、改不了的记录。</p>
+        <div class="kv">
+            <span>数据留在院内电脑</span>
+            <span>一次买断，无年费</span>
+            <span>断网也能记录</span>
+            <span>一机一码，离线激活</span>
+        </div>
+        <div class="hero-cta">
+            <a class="btn btn-download" href="http://14.215.237.133:1030/CarePilot.zip" target="_blank">📥 下载 Windows 版</a>
+            <a class="btn btn-ghost" href="#feature">先看看功能界面</a>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="../../index.html">首页</a>
+    <a href="../carePilot/index.html">颐养通</a>
+    <a href="../deliverPilot/index.html">配送通</a>
+    <a href="../aquaPilot/index.html">渔管通</a>
+    <a href="../kindyPilot/index.html">幼管通</a>
+    <a href="../droneRent/index.html">飞租通</a>
+    <a href="../liveSell/index.html">播销通</a>
+    <a href="../estatePilot/index.html">物管通</a>
+    <a href="../assetKeeper/index.html">资管易</a>
+    <a href="../autoCRM/index.html">客销管家</a>
+    <a href="../adProManager/index.html">广告工程管家</a>
+    <a href="../stockKeeper/index.html">仓管通</a>
+    <a href="../codeCraft/index.html">码小匠</a>
+    <a href="../rentKeeper/index.html">租管通</a>
+    <a href="../saleSystem/index.html">货物销售管理系统</a>
+    <a href="../qidantong/index.html">企档通</a>
+    <a href="../../about.html">售后与授权</a>
+</nav>
+
+<div class="container wrap">
+
+    <!-- 一、痛点与价值 -->
+    <div class="section">
+        <h2>养老机构最难管的不是钱，是"做过没做过"</h2>
+        <p class="h2-sub">护理单平时靠事后补、检查前突击填；等级评估凭印象，护理费跟着拍；用药靠手写，双人核对常省略；出了事才想起找记录——养老机构真正的风险，几乎都藏在这几处空白里。</p>
+
+        <p>颐养通把机构的一天按班次跑起来：早班接班看任务 → 逐项执行并填观察结果 → 体征异常报警 → 医嘱摆药、双人核对 → 事件按级上报 → 月末按护理等级出账单。每条记录都带时间、执行人和结果，<b>一经确认不可修改，只能补录并注明原因</b>——这不是给护理员找麻烦，是给机构留证据。</p>
+
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="ico">🗂️</div>
+                <h4>护理留痕，检查时拿得出手</h4>
+                <p>任务按班次与时间点自动生成，超计划 30 分钟未确认标为超时、班次结束未确认记为漏项；可按长者、按班次、按月份打印护理记录单。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">⚖️</div>
+                <h4>等级定频次，也定收费</h4>
+                <p>用 ADL、Barthel 加跌倒、压疮、吞咽、认知评估定级，等级直接决定护理项目频次与护理费标准；上调必须有评估依据和院长审批，次月生效。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">💊</div>
+                <h4>摆药双人核对，专柜双锁</h4>
+                <p>摆药完成后第二人逐格核对签字才能发药；发药按姓名、房号、药品、剂量、时间五项核对；精神类药品单独标识、专柜双锁、余量交接留痕。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">🚨</div>
+                <h4>事件按级闭环，同类不重复</h4>
+                <p>跌倒、压疮、误吸、走失按 Ⅰ—Ⅳ 级上报，Ⅱ 级以上 24 小时内告知监护人、7 日内出原因分析与整改，护理部主任验收；同类事件 30 天内重复自动提示。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二、功能详解 -->
+    <div class="section" id="feature">
+        <h2>功能详解：跟着一个班次走一遍</h2>
+        <p class="h2-sub">下面都是软件里的真实界面（数据为演示数据）。接班看任务 → 逐项执行 → 记录观察 → 异常上报 → 交班，就是一个班次的完整循环。</p>
+
+        <div class="flow">
+            <span class="node">入住登记</span><span class="arrow">→</span>
+            <span class="node">护理评估</span><span class="arrow">→</span>
+            <span class="node">照护计划</span><span class="arrow">→</span>
+            <span class="node">护理执行</span><span class="arrow">→</span>
+            <span class="node">医嘱给药</span><span class="arrow">→</span>
+            <span class="node">体征监测</span><span class="arrow">→</span>
+            <span class="node">事件处置</span><span class="arrow">→</span>
+            <span class="node">月度结算</span>
+        </div>
+
+        <h3>1. 工作台：今天多少人要照护，哪项漏了</h3>
+        <p class="desc-text">登录第一屏是八张指标卡：在住长者（附床位总数与入住率）、今日在岗（护理员 / 医护拆分）、待执行护理（附超时项数）、体征异常（已通知 / 待处理）、本月新入住、护理等级分布、本月收费（应收与实收比例）、家属满意度。下面接着待办提醒、快捷入口、护理完成率趋势和等级分布。</p>
+        <div class="shot">
+            <img src="../../assets/img/carePilot/home.png" alt="颐养通工作台界面" loading="lazy">
+            <div class="shot-cap">工作台：八张指标卡 + 待办提醒 + 护理完成率趋势 + 等级分布</div>
+        </div>
+        <ul class="vlist">
+            <li><b>指标卡能点进去：</b>「待执行护理」点开就是没确认的任务清单，超时的排在最前面。</li>
+            <li><b>待办自动生成：</b>护理任务超时与漏项、体征阈值触发、药品摆药待核对、事件待评估、证照临期、床位预留到期、欠费超 15 天。</li>
+            <li><b>院长和护理部看到的数字是一样的：</b>口径写死在系统里，不用各科室自己算。</li>
+        </ul>
+
+        <h3>2. 长者档案：一个人的所有事，都在一处</h3>
+        <p class="desc-text">建档时把身份信息、居住信息、健康信息（病史、过敏史）、监护关系、合同与告知书一次录齐。建档要求床位处于空置状态，监护人授权书与入住合同是必填项——不是流程繁琐，是这两样在检查和纠纷里最常用。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/carePilot/yizry.png" alt="长者档案界面" loading="lazy">
+                <div class="shot-cap">长者档案：身份、居住、健康、监护关系一处建档</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/carePilot/yizry2.png" alt="长者健康与监护信息界面" loading="lazy">
+                <div class="shot-cap">健康与监护：病史过敏史、护理等级、合同与告知书</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>退住不删档：</b>状态改为"退住"并记录日期与原因，档案转历史库保留 5 年以上，护理记录、事件记录与账单同步保留。</li>
+            <li><b>敏感信息脱敏：</b>身份证与电话默认脱敏显示，导出含身份信息的档案需要审批并留痕。</li>
+            <li><b>床位校验：</b>分配时校验护理等级与楼层匹配，专护长者只能进 24 小时值守楼层。</li>
+        </ul>
+
+        <h3>3. 照护计划与护理分级：等级定频次，也定收费</h3>
+        <p class="desc-text">评估用 ADL 日常生活能力量表与 Barthel 指数，结合跌倒风险、压疮风险（Braden）、吞咽功能、认知状态综合定级。定完级，系统按等级生成照护项目与频次清单，护理费和人力配置都跟着这个结论走。</p>
+        <div class="shot">
+            <img src="../../assets/img/carePilot/fljh.png" alt="照护计划与护理分级界面" loading="lazy">
+            <div class="shot-cap">照护计划：评估定级后自动带出项目清单与频次</div>
+        </div>
+        <ul class="vlist">
+            <li><b>五级划分：</b>自理、介助、介护一级、介护二级、专护，每级对应明确的项目频次（如介护二级翻身拍背 q2h、被动活动 bid）。</li>
+            <li><b>项目库预置 42 项：</b>翻身拍背、口腔护理、协助进食、鼻饲喂食、压疮换药、床上被动活动、认知训练、协助如厕、皮肤护理等，按等级自动匹配。</li>
+            <li><b>复评有规则：</b>入住满 30 天、病情变化、发生 Ⅱ 级以上事件、申请调级都会触发复评；逾期未复评在待办里提醒。</li>
+        </ul>
+
+        <h3>4. 护理执行记录：这是核心，也是最容易出纠纷的地方</h3>
+        <p class="desc-text">系统按"班次 + 时间点 + 护理项目"自动生成任务清单。护理员接班就能看到自己楼层当班要做什么，逐项确认并填写观察结果——皮肤、进食、排泄、精神、疼痛，必要时拍照留证。</p>
+        <div class="shot-grid three">
+            <div class="shot">
+                <img src="../../assets/img/carePilot/hljl.png" alt="护理执行任务清单界面" loading="lazy">
+                <div class="shot-cap">当班任务清单：按班次与时间点生成，超时标红</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/carePilot/hljl2.png" alt="护理执行确认界面" loading="lazy">
+                <div class="shot-cap">确认执行：填观察结果，必要时上传照片</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/carePilot/hljl23.png" alt="护理记录明细界面" loading="lazy">
+                <div class="shot-cap">记录明细：补录带特殊标识与原记录编号</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>必填项管住关键动作：</b>翻身须填体位与皮肤情况，鼻饲须填量与有无呛咳，压疮护理须填创面大小与渗液——不填过不去。</li>
+            <li><b>记录不可改：</b>确认后的护理记录不能修改，只能新增补录并注明原因、补录人与原记录编号，补录在列表里特殊标识。</li>
+            <li><b>交班要交得清：</b>交班需填重点长者、待处理事项、药品与耗材余量，<b>没填完不允许下班打卡</b>。</li>
+            <li><b>能打印：</b>按长者、按班次、按月份导出护理记录单，检查、家属查阅都拿得出手。</li>
+        </ul>
+
+        <h3>5. 医嘱与用药：四个人经手，才到长者嘴边</h3>
+        <p class="desc-text">用药是养老机构风险最高的环节。系统把流程卡成五道：医生开立 → 护士审核剂量与途径 → 按日按人摆药 → 第二人逐格核对签字 → 按时间点发药并记录。哪一步没做，下一步就走不下去。</p>
+        <div class="flow">
+            <span class="node">医生开立</span><span class="arrow">→</span>
+            <span class="node">护士审核</span><span class="arrow">→</span>
+            <span class="node">按人摆药</span><span class="arrow">→</span>
+            <span class="node">双人核对</span><span class="arrow">→</span>
+            <span class="node">五项核对发药</span><span class="arrow">→</span>
+            <span class="node">记录执行</span>
+        </div>
+        <ul class="vlist">
+            <li><b>摆药单按楼层分批：</b>长者、房号、药品、剂量、时间点一目了然，摆完由第二人逐格核对签字，未核对不得发药。</li>
+            <li><b>发药五项核对：</b>姓名、房号、药品、剂量、时间，记录执行人与实际时间。</li>
+            <li><b>精神类药品单独管：</b>单独标识、专柜双锁、出入库双人登记、余量交接留痕、月末盘点。</li>
+            <li><b>漏服与差错有路径：</b>漏服 2 小时内补录并说明；给药错误立即上报不良事件并通知监护人，不计入"悄悄处理"。</li>
+        </ul>
+
+        <h3>6. 体征与健康：发现"还没出事但快要出事"的人</h3>
+        <p class="desc-text">按护理等级设定监测频次，录入即时判定是否超阈值，异常自动提醒值班护士与医生，处置时限 2 小时，超时进待办。连续 3 次异常自动进入"重点关注"名单，院长工作台可见。</p>
+        <div class="shot">
+            <img src="../../assets/img/carePilot/tizyjk.png" alt="体征与健康监测界面" loading="lazy">
+            <div class="shot-cap">体征与健康：阈值判定、异常提醒、趋势与重点关注名单</div>
+        </div>
+        <ul class="vlist">
+            <li><b>阈值写死在系统里：</b>血压收缩压 ≥160 或 ≤90、舒张压 ≥100 或 ≤60；体温 ≥37.5℃ 或 ≤35.5℃；心率 >100 或 <55；血氧 <93%；空腹血糖 >7.0 或 <3.9。异常不靠人眼看。</li>
+            <li><b>频次跟等级走：</b>专护血压 2 次/日，介护 1 次/日，自理 2 次/周；体温每日 1 次，异常时加密到 4 次/日。</li>
+            <li><b>趋势能看出变化：</b>体重月度变化超过 5% 会单独提示——老人瘦得快，往往比发烧更值得警惕。</li>
+        </ul>
+
+        <h3>7. 安全与不良事件：记录不是目的，闭环才是</h3>
+        <p class="desc-text">跌倒、压疮、误吸、走失、用药差错按四级上报。事件报告要写清时间、地点、在场人员、经过、伤情、初步处置、告知情况，能附照片。整改按"原因—措施—责任人—期限—验收"五要素走完才算闭环。</p>
+        <div class="shot-grid three">
+            <div class="shot">
+                <img src="../../assets/img/carePilot/sansgl.png" alt="安全事件登记界面" loading="lazy">
+                <div class="shot-cap">事件登记：时间、地点、在场人员、经过与伤情</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/carePilot/sansgl2.png" alt="事件分级与上报界面" loading="lazy">
+                <div class="shot-cap">分级与上报：Ⅰ—Ⅳ 级，Ⅱ 级以上 24 小时内告知监护人</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/carePilot/sansgl3.png" alt="事件整改闭环界面" loading="lazy">
+                <div class="shot-cap">整改闭环：原因—措施—责任人—期限—验收</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>Ⅰ 级事件不留余地：</b>死亡或重度残疾、群体性事件，立即上报院长与民政部门，封存记录与物证，启动专项调查。</li>
+            <li><b>重复发生会被看见：</b>同类事件 30 天内重复发生，系统直接提示——那说明上次整改没做对。</li>
+            <li><b>整改要有人验收：</b>整改结果由护理部主任验收，不是填个"已处理"就完事。</li>
+        </ul>
+
+        <h3>8. 家属与探视：多数投诉，起于"信息不对称"</h3>
+        <p class="desc-text">告知、探视、回访三类沟通全部留痕。发生事件 2 小时内完成告知并记录告知对象与方式；探视登记来访人、关系、时间与携带物品；季度满意度回访记录评分与建议。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/carePilot/jiasytf.png" alt="家属探视登记界面" loading="lazy">
+                <div class="shot-cap">探视登记：来访人、关系、时间、携带物品</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/carePilot/jiasytf2.png" alt="家属沟通与回访界面" loading="lazy">
+                <div class="shot-cap">事件告知与回访：2 小时告知，季度满意度回访</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>家属能自己看：</b>可开只读账号，绑定到具体长者，只能看本长者的护理记录摘要、体征趋势与账单，不能导出。</li>
+            <li><b>告知有记录：</b>谁在几点、通过什么方式告知了哪位监护人，写清楚，事后不用各说各话。</li>
+        </ul>
+
+        <h3>9. 员工与排班：配比和证照，两个都不能踩线</h3>
+        <p class="desc-text">按楼层与班次排班，白班护理配比不低于 1:8、夜间不低于 1:20，专护区单独加配，每班至少 1 名持证人员。员工证照有效期到期前提醒，过期直接进待办。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/carePilot/ygypb.png" alt="员工档案与证照界面" loading="lazy">
+                <div class="shot-cap">员工档案：岗位、证照与有效期提醒</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/carePilot/ygypb2.png" alt="三班排班界面" loading="lazy">
+                <div class="shot-cap">三班排班：早 07—15、中 15—23、夜 23—07，配比自动校验</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>配比不达标会提示：</b>排班时按楼层算护理配比，低于标准直接拦下来。</li>
+            <li><b>一人可兼多岗：</b>小院常见护理员兼后勤、护士兼社工，账号可以授予多个角色，权限取并集但边界仍然有效。</li>
+        </ul>
+
+        <h3>10. 收费与结算：收费项目多、周期长，退住最麻烦</h3>
+        <p class="desc-text">每月 1 日生成当月账单，费用项跟护理等级、床位类型、餐型联动：床位费按房型、护理费按等级（调级次月生效）、餐费按实际就餐天数（鼻饲匀浆膳单独计价），医疗费与耗材费按实际发生登记。5 日前推送家属，逾期 15 天生成催缴任务，欠费超 2 个月进风险名单提示院长介入。</p>
+        <div class="shot-grid three">
+            <div class="shot">
+                <img src="../../assets/img/carePilot/shoufyjx.png" alt="收费与结算界面" loading="lazy">
+                <div class="shot-cap">月度账单：床位费、护理费、餐费按规则自动生成</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/carePilot/shoufyjx2.png" alt="押金台账界面" loading="lazy">
+                <div class="shot-cap">押金台账：单独记账，退住时扣除欠费与赔偿</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/carePilot/shoufyjx3.png" alt="欠费催缴界面" loading="lazy">
+                <div class="shot-cap">欠费催缴：逾期 15 天生成任务，超 2 个月进风险名单</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>退住结算不糊涂：</b>押金按床位类型单独建账，退住时扣欠费与损坏赔偿后结算，押金台账与收费流水分开。</li>
+            <li><b>医保与长护险只登记不对接：</b>按结算单人工登记结算单号，不计入家属应收——这版不做医保直连接口。</li>
+        </ul>
+
+        <h3>11. 物资与耗材：尿裤、护理垫、敷料，一月一批</h3>
+        <p class="desc-text">护理耗材、医疗耗材、清洁用品、食材四类分开管，出入库登记、库存预警、供应商与采购建议。食材另有保质期与留样要求，留样记录单独留存。</p>
+        <div class="shot">
+            <img src="../../assets/img/carePilot/wujyhc.png" alt="物资与耗材管理界面" loading="lazy">
+            <div class="shot-cap">物资与耗材：出入库、库存预警、供应商与采购建议</div>
+        </div>
+        <ul class="vlist">
+            <li><b>耗材能算到人：</b>纸尿裤、护理垫可按长者领用数量计价（可选），费用进当月账单。</li>
+            <li><b>库存低了提前提醒：</b>低于安全库存进待办，不至于断在周末。</li>
+        </ul>
+
+        <h3>12. 统计报表：把"我们做得不错"变成数字</h3>
+        <p class="desc-text">九类报表按月份、楼层、班组等维度出数：入住率与床位周转、护理等级分布、护理任务完成率、体征异常统计、用药与差错、不良事件分析、收费与欠费、员工工时与配比、家属满意度。检查要的材料、院里开会要的数据，直接导出或打印。</p>
+        <div class="shot">
+            <img src="../../assets/img/carePilot/tongjbb.png" alt="统计报表界面" loading="lazy">
+            <div class="shot-cap">统计报表：按月份与楼层切换维度，可导出 Excel 或打印</div>
+        </div>
+        <ul class="vlist">
+            <li><b>完成率按班组算：</b>应执行、已完成、超时、漏项四个数一起给，只看完成率容易被糊过去。</li>
+            <li><b>事件分析看闭环率与重复率：</b>这两个数才说明整改有没有用。</li>
+            <li><b>民政检查常看的三张表：</b>入住与床位、事件台账、护理记录，都能一次导出。</li>
+        </ul>
+
+        <h3>13. 系统设置与授权：参数、账号、备份，都在一处</h3>
+        <p class="desc-text">系统设置分六个页签：机构信息（名称、备案号、床位数、护理等级体系、负责人与电话）、账号与权限（新增、重置密码、角色分配、楼层与长者绑定）、照护参数（监测频次、阈值、提醒天数）、打印模板、备份恢复、授权信息。操作日志记录登录、退出、新增、修改、删除、确认、审核、导出、授权激活九类动作。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/carePilot/xitongsj.png" alt="系统设置界面" loading="lazy">
+                <div class="shot-cap">系统设置：机构信息、账号权限、照护参数、打印模板</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/carePilot/xitongsj2.png" alt="数据备份与恢复界面" loading="lazy">
+                <div class="shot-cap">备份与恢复：每日自动备份，恢复前校验哈希并二次确认</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>数据可靠性优先：</b>默认开 WAL，每日自动备份并校验哈希；护理站常年不关机、偶尔断电，这两种情况都考虑到了。</li>
+            <li><b>谁动过什么，都留痕：</b>日志按时间、账号、模块、动作、对象、变更摘要记录，导不出来也删不掉。</li>
+        </ul>
+
+        <h3>14. 康复与活动：对抗"越躺越弱"</h3>
+        <p class="desc-text">活动与康复按文娱、康复、认知干预、集体庆生、户外五类排期，卧床长者安排床边康复，参与记录计入个人活动档案——这也是家属最愿意看到的"日子过得好不好"。</p>
+        <div class="shot">
+            <img src="../../assets/img/carePilot/kfyhd.png" alt="康复与活动排期界面" loading="lazy">
+            <div class="shot-cap">康复与活动：五类排期，参与记录计入个人档案</div>
+        </div>
+        <ul class="vlist">
+            <li><b>床边康复有记录：</b>被动活动、耐受度记录都留档，康复师与护理部看的是同一份。</li>
+            <li><b>活动参与可统计：</b>谁参加了、参加了几次，季度回访时拿得出依据。</li>
+        </ul>
+
+        <p class="shot-note">以上截图为软件实际界面，图中数据仅为演示用途。</p>
+    </div>
+
+    <!-- 三、角色与权限 -->
+    <div class="section">
+        <h2>十二个角色，各看各的，一人可以兼几个岗</h2>
+        <p class="h2-sub">养老机构按"管理—护理—医疗—生活—运营"分岗，小院常一人多岗。系统允许一个账号授予多个角色；权限按"角色—菜单—操作—数据范围"四段控制，"本楼层""本长者"由管理员在账号里绑定。</p>
+        <div class="who-grid">
+            <div class="who-card">
+                <span class="role-tag">管理</span>
+                <h4>院长 / 管理员</h4>
+                <p>看全局、审批调级与退住结算、定事件等级、配参数、管账号、做授权激活，唯一能恢复备份和导出含身份信息档案的角色。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">管理</span>
+                <h4>护理部主任</h4>
+                <p>护理评估与定级、照护计划与复评、事件上报与整改验收、排班审核。不能改收费、不能改医嘱。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">护理</span>
+                <h4>护士</h4>
+                <p>医嘱审核、摆药核对、发药、体征录入、护理记录、事件上报。不能改护理等级与收费。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">护理</span>
+                <h4>护理员</h4>
+                <p>本楼层任务确认、体征录入、巡查记录、异常上报。只看得到本楼层长者，看不到收费和完整病史。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">医疗</span>
+                <h4>医生（医养结合）</h4>
+                <p>查房记录、医嘱开立与停嘱、体征查看、事件医学评估与转诊建议。不能直接发药、不能改收费。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">医疗</span>
+                <h4>康复师</h4>
+                <p>康复评估、训练计划、床边活动与耐受度记录。不能改护理等级、看不到收费明细。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">生活</span>
+                <h4>营养师 / 食堂</h4>
+                <p>食谱编排、治疗饮食配置、餐型分单、留样与食材领用。只看饮食禁忌，看不到病史全文与收费。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">生活</span>
+                <h4>社工 / 活动专员</h4>
+                <p>活动排期、参与名单、认知干预记录、家属回访与满意度。不能改护理与医疗记录。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">运营</span>
+                <h4>财务 / 收费</h4>
+                <p>月度账单、押金台账、收费登记、退住结算、欠费催缴、收费报表。不能改护理与用药记录。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">运营</span>
+                <h4>后勤 / 物资</h4>
+                <p>物资出入库、库存预警、供应商与采购申请。看不到长者档案与收费。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">只读</span>
+                <h4>家属（只读）</h4>
+                <p>只看绑定长者本人的护理记录摘要、体征趋势与账单缴费记录，无任何写操作，不可导出。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">只读</span>
+                <h4>外聘审计（只读）</h4>
+                <p>民政检查、第三方评估用：报表、事件记录、操作日志、证照与备案信息只读查看，导出带水印。</p>
+            </div>
+        </div>
+        <div class="tip-box">
+            <strong>两条硬规则：</strong>护理记录、发药记录、体征记录一经确认<b>不得修改</b>，只能新增补录并注明原因与原记录编号；身份证、电话等敏感字段默认脱敏，导出含身份信息的数据必须审批并留痕。
+        </div>
+    </div>
+
+    <!-- 四、适用机构 -->
+    <div class="section">
+        <h2>适合哪些机构用</h2>
+        <p class="h2-sub">核心就一条：床位在几十到三百张之间、有备案有检查、日常记录还在用纸的养老机构。</p>
+        <div class="who-grid">
+            <div class="who-card">
+                <span class="role-tag">50—120 床</span>
+                <h4>乡镇敬老院 / 公办机构</h4>
+                <p>护理记录靠纸笔、检查前集中补填。要的是"平时就记下来"，而不是临时突击。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">100—300 床</span>
+                <h4>民办养老院</h4>
+                <p>护理等级与收费对不上、家属质疑服务内容，最需要等级—频次—收费三者联动。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">80—200 床</span>
+                <h4>护理院 / 医养结合机构</h4>
+                <p>有医护驻点，医嘱与发药靠手写、差错风险高，双人核对和专柜双锁是刚需。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">30—60 床</span>
+                <h4>认知症照护专区</h4>
+                <p>走失、跌倒频发，事件复盘无据。按级上报、24 小时告知、整改验收能把责任链理清。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">20—50 床</span>
+                <h4>社区嵌入式养老中心</h4>
+                <p>床位不多但事杂：膳食、活动、探视、日间照料，一套台账全兜住。</p>
+            </div>
+        </div>
+        <div class="tip-box">
+            <strong>不太适合的情况：</strong>需要接入智能床垫 / 定位手环 / 门禁硬件、医保与长护险直连接口、多院区统一管理的——这些这一版不做。颐养通的核心是<b>把"做过没做过"记清楚</b>，院内台账为主，多人同时在线与手机 APP 端可另行部署。
+        </div>
+        <div class="tip-box" style="background:#f0f7ff;border-left-color:#1677ff;color:#0b4bb3;">
+            <strong style="color:#0b4bb3;">需要多人同时在线、护士在床边就用手机录？</strong>颐养通支持<b>网络版部署</b>（多台电脑同时在线、数据统一），并提供<b>手机 APP 端</b>，护理执行、体征录入、事件上报可以直接在手机上完成；也可以按机构流程做<b>定制修改开发</b>。<a href="../../about.html#contact" style="color:#1677ff;font-weight:600;">联系开发者了解部署方案 →</a>
+        </div>
+    </div>
+
+    <!-- 五、对比 -->
+    <div class="section">
+        <h2>跟纸笔护理单、Excel、通用养老 SaaS 比，差在哪</h2>
+        <p class="h2-sub">不是功能最多的，但一定是最容易在检查、纠纷和家属沟通时拿得出证据的那一种。</p>
+        <div class="cmp-wrap">
+            <table class="cmp">
+                <thead>
+                    <tr>
+                        <th>对比项</th>
+                        <th>纸笔护理单</th>
+                        <th>Excel 台账</th>
+                        <th>通用养老 SaaS</th>
+                        <th>本软件</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>护理过程留痕</th>
+                        <td class="no">事后补填</td>
+                        <td class="no">自己设表格，格式各写各的</td>
+                        <td>有</td>
+                        <td class="self">按班次生成，确认后不可改<small>只能补录并注明原因</small></td>
+                    </tr>
+                    <tr>
+                        <th>超时与漏项</th>
+                        <td class="no">靠个人自觉</td>
+                        <td class="no">根本看不出</td>
+                        <td>部分支持</td>
+                        <td class="self">30 分钟标超时，班次结束记漏项</td>
+                    </tr>
+                    <tr>
+                        <th>用药核对</th>
+                        <td class="no">手写签字，常省略</td>
+                        <td class="no">无</td>
+                        <td>有</td>
+                        <td class="self">双人核对 + 五项核对 + 专柜双锁</td>
+                    </tr>
+                    <tr>
+                        <th>体征异常</th>
+                        <td class="no">事后发现</td>
+                        <td class="no">要自己设条件格式</td>
+                        <td>有</td>
+                        <td class="self">阈值即时判定，2 小时处置时限</td>
+                    </tr>
+                    <tr>
+                        <th>事件闭环</th>
+                        <td class="no">口头交代</td>
+                        <td class="no">记一笔了事</td>
+                        <td>有</td>
+                        <td class="self">四级上报 + 整改验收 + 重复预警</td>
+                    </tr>
+                    <tr>
+                        <th>数据在哪</th>
+                        <td>纸本，怕水火</td>
+                        <td>自己电脑</td>
+                        <td class="no">厂商服务器</td>
+                        <td class="self">院内电脑，不上传</td>
+                    </tr>
+                    <tr>
+                        <th>断网能用</th>
+                        <td>能</td>
+                        <td>能</td>
+                        <td class="no">不能</td>
+                        <td class="self">能，本地部署全程离线</td>
+                    </tr>
+                    <tr>
+                        <th>费用</th>
+                        <td>便宜</td>
+                        <td>便宜</td>
+                        <td class="no">按床位/年订阅</td>
+                        <td class="self">一次买断，永久授权</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 六、安装与激活 -->
+    <div class="section">
+        <h2>安装与激活：护理站那台电脑装好就能用</h2>
+        <p>Windows 桌面程序，单一安装包，不依赖运行库，支持 125%—150% 缩放。数据默认放在用户目录下的独立数据文件夹（不用 Temp 目录，不怕系统清理），全程只监听本机、不对外开放端口。</p>
+        <div class="center">
+            <a class="btn btn-download" href="http://14.215.237.133:1030/CarePilot.zip" target="_blank">📥 下载 Windows 版</a>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="num">1</div>
+                <p>下载安装，双击运行（Windows 10 / 11 64 位）</p>
+            </div>
+            <div class="step">
+                <div class="num">2</div>
+                <p>注册管理员账号，先录机构信息与楼栋楼层</p>
+            </div>
+            <div class="step">
+                <div class="num">3</div>
+                <p>进「授权激活」页复制机器码（5 组 4 位带横杠，别改格式）</p>
+            </div>
+            <div class="step">
+                <div class="num">4</div>
+                <p>把机器码和购买凭证发出来换授权码与授权串，粘贴后离线验签解锁</p>
+            </div>
+        </div>
+        <p style="color:#94a3b8; font-size:13.5px; margin-top:14px;">未激活时为试用状态，顶部显示「试用中 · 剩余 XX 天」，功能完整可用；临近到期 7 天内弹窗提醒。试用到期后只能查看历史数据与<b>做数据备份</b>，新增、修改、删除、确认、导出、审批都会被拦住——备份始终可用，免得因为授权问题让护理数据保不住。</p>
+    </div>
+
+    <!-- 七、购买 -->
+    <div class="section">
+        <h2>购买授权：一次付费，永久使用</h2>
+        <p>一机一码永久授权，绑定护理站这台电脑的机器码，不设到期时间、不按床位收费。激活需要授权码与授权串同时提供，缺一不可；验签在本地完成，软件不联网校验。</p>
+        <div class="center">
+            <a class="btn btn-buy" href="【替换成颐养通的购买链接】" target="_blank">💰 前往购买授权</a>
+        </div>
+        <p class="center" style="color:#6b7280; font-size:14px; margin-top:6px;">付款后按机器码发放授权码与授权串 · 离线验签，不联网校验</p>
+        <p class="center" style="color:#94a3b8; font-size:13.5px; margin-top:10px;">具体价格与活动以下单页面为准；换机流程：旧机备份 → 新机装机取机器码 → 重新签发授权 → 新机恢复数据。</p>
+    </div>
+
+    <!-- 八、FAQ -->
+    <div class="section">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+            <strong>Q：长者信息、护理记录会上传到你们服务器吗？</strong>
+            <p>A：不会。桌面版全部数据存在院内这台电脑的本地数据库文件里，不联网也能完整使用；授权是离线验签，不上报机器码，也不读取业务数据。若采用网络版部署，数据库仍部署在院内自己的服务器上，数据不出院。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：护理员年纪大、不会用电脑怎么办？</strong>
+            <p>A：界面按"一屏一件事"设计：确认流程不超过三步，按钮做大、必填项高亮、关键操作二次确认。护理员日常只有两个动作——看任务、点确认填结果。另外支持打印纸质护理单，不会用电脑的可以继续用纸，由班组长补录。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：护理员填错了能改吗？</strong>
+            <p>A：不能直接改。护理记录一经确认就锁定，只能新增补录，并注明补录原因、补录人和原记录编号，补录记录在列表里会特殊标识。<b>这条看着别扭，实际是保护机构</b>：记录链完整、没被改动过，检查和纠纷时才站得住。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：家属想看老人的护理记录，怎么处理？</strong>
+            <p>A：可以给家属开只读账号，绑定到具体长者，只能看本长者的护理记录摘要、体征趋势和账单缴费，没有任何写操作，也不能导出。不想开账号就打印护理记录单给家属看。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：医保和长护险能对接吗？</strong>
+            <p>A：这一版不做直连接口。结算数据按单人工登记结算单号，不计入家属应收，账目照样能对清楚。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：能接智能床垫、定位手环、门禁吗？</strong>
+            <p>A：V1.0 不接硬件。巡查、门禁、离院都按人工登记留记录。硬件接入放在后续版本规划里，等做到再谈。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：等级评估谁说了算？系统会不会乱定级？</strong>
+            <p>A：系统只做汇总与计算：把 ADL、Barthel、跌倒、压疮、吞咽、认知的评估结果归到对应等级，给护理部参考。定级与调级由护理部主任确认，上调必须附评估依据并经院长审批，次月生效——决定权始终在人手上。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：护理费按等级收，等级改了钱会自动跟着改吗？</strong>
+            <p>A：护理费与等级联动，但<b>调级次月生效</b>，当月账单不变，避免月中调级把账算乱。床位费按房型固定，调价只对新生效账单起作用。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：突然断电会不会把数据弄坏？</strong>
+            <p>A：数据库开 WAL 模式，异常退出后数据不损坏；每日自动备份并校验哈希，恢复前二次确认。护理站的电脑经常常年不关机、偶尔断电，这两点都专门处理过。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：备份放在同一台电脑上，硬盘坏了不还是全丢？</strong>
+            <p>A：是。所以建议每月把备份导一次到 U 盘或另一台电脑——软件里能导出，成本极低。系统只负责自动备份，物理损坏这件事它兜不住。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：三百张床位会不会卡？</strong>
+            <p>A：按 300 张床位、日均 800 条护理记录、5 年约 150 万条数据设计：列表首屏 1.5 秒内，当班任务生成 3 秒内，月度账单生成 5 秒内，冷启动 5 秒内。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：换电脑了怎么办？</strong>
+            <p>A：授权绑定机器码，换机要重新签发。步骤：旧机备份导出 → 新机装软件取新机器码 → 重新签发授权 → 激活后恢复数据。升级版本不会丢数据，也不会丢授权。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：我们院很小，一个人管所有事，能用吗？</strong>
+            <p>A：能。小院就一个管理员账号，把护理、财务、后勤的角色都授给同一个人即可；权限仍按角色算，该留痕的地方一样留痕。等以后招了人，再按岗位拆账号。</p>
+        </div>
+    </div>
+
+    <!-- 九、结尾 CTA -->
+    <div class="final-cta">
+        <h2>先让一个楼层、一个班次跑顺</h2>
+        <p>把一层楼的房间床位、十来个长者和一个早班的任务录进去，走一遍接班、确认、交班——半天就知道这套东西合不合你们院的习惯。</p>
+        <a class="btn btn-download" href="http://14.215.237.133:1030/CarePilot.zip" target="_blank">📥 下载 Windows 版</a>
+        <a class="btn btn-buy" href="【替换成颐养通的购买链接】" target="_blank">💰 购买买断授权</a>
+        <div class="small">Windows 10 / 11（64 位）｜ 桌面版默认单机安装，也可部署网络版 ｜ 一次买断，永久使用 ｜ 支持定制修改开发</div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="container">
+        <img class="footer-logo" src="../../assets/img/linzi-logo-horizontal.png" alt="林子软件" width="134" height="46">
+        <p class="footer-contact" style="margin-bottom:8px; color:#4b5563;">联系方式：<a href="tel:18929748802" style="color:#111827;font-weight:700;text-decoration:none;">18929748802</a>（微信同号）</p>
+        <p class="footer-afdian">林子软件已入驻爱发电：<a href="https://ifdian.net/a/lin1030" target="_blank" rel="noopener noreferrer">https://ifdian.net/a/lin1030</a></p>
+        <p>© 2026 林子软件工具库 ｜ 单机工具均为买断授权模式 ｜ <a href="../../about.html">售后与授权说明</a></p>
+        <p style="font-size:13px; margin-top:6px; color:#9ca3af;">站内截图为软件真实界面，演示数据仅作示例。</p>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <span class="close" id="lbClose">&times;</span>
+    <img src="" alt="放大查看" id="lbImg">
+</div>
+
+<script>
+    (function () {
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lbImg');
+        var closeBtn = document.getElementById('lbClose');
+
+        document.querySelectorAll('.shot img').forEach(function (img) {
+            img.addEventListener('click', function () {
+                lbImg.src = img.currentSrc || img.src;
+                lbImg.alt = img.alt || '软件界面放大查看';
+                lb.classList.add('on');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLb() {
+            lb.classList.remove('on');
+            lbImg.src = '';
+            document.body.style.overflow = '';
+        }
+        lb.addEventListener('click', closeLb);
+        closeBtn.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+        });
+    })();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->

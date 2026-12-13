@@ -20,6 +20,7 @@ MASTER = os.path.join(VID, f"master_{PROJ}.wav")
 OUTNAME = f"promo_{PROJ}.mp4"
 
 T1 = T2 = T3 = T4 = 0.0
+T5 = None          # 可选的「追加提示段」起点（项目定义 EXTRA 时才有）
 DUR = 45.0
 TL = None
 SUBS = []
@@ -40,12 +41,13 @@ PHONE = "18929748802"
 
 # ---------------- 初始化 ----------------
 def load_timeline():
-    global TL, T1, T2, T3, T4, DUR, SUBS
+    global TL, T1, T2, T3, T4, T5, DUR, SUBS
     with open(TIMELINE, encoding="utf-8") as f:
         TL = json.load(f)
     T1 = TL["s2"]["start"] - 0.35
     T2 = TL["s3"]["start"] - 0.35
     T3 = TL["s4"]["start"] - 0.35
+    T5 = (TL["s5"]["start"] - 0.35) if "s5" in TL else None
     T4 = TL["total"]
     DUR = T4
 
@@ -65,6 +67,12 @@ def load_timeline():
         a = T2 + 0.15 if i == 0 else s3["start"] + d3 * f0
         b = T3 - 0.1 if i == n3 - 1 else s3["start"] + d3 * f1
         subs.append((a, b, txt))
+    # 追加提示段（网络版 / 手机 APP）自己一条字幕
+    if "s5" in TL and hasattr(P, "EXTRA"):
+        s5 = TL["s5"]
+        a = s5["start"] - 0.10
+        b = T3 + 0.30
+        subs.append((a, b, P.EXTRA["sub"]))
     SUBS = subs
 
 
@@ -102,6 +110,8 @@ def build_broll():
         return build_broll_aqua()
     if P.BROLL == "deliver":
         return build_broll_deliver()
+    if P.BROLL == "care":
+        return build_broll_care()
     return build_broll_ad()
 
 
@@ -532,6 +542,47 @@ def build_broll_deliver():
     return shots
 
 
+def build_broll_care():
+    """养老三组画面（与仓管通同款：桌面道具）
+    A 纸质护理执行单  B 纸质事件登记  C 药盒 + 交接本"""
+    W2, H2 = 1400, 2400
+    shots = []
+
+    # A：护理执行单（勾是下班前统一补的）
+    a = build_desk(W2, H2)
+    cs = make_care_sheet(281, 940, 1160).rotate(-6, expand=True, resample=Image.Resampling.BICUBIC)
+    s1 = 800 / float(cs.width)
+    cs = cs.resize((int(cs.width * s1), int(cs.height * s1)), Image.Resampling.LANCZOS)
+    a.alpha_composite(dof(cs, 0.20), (200, 700))
+    nbx = make_notebook(291, 250, 330, "交接本", (58, 96, 132)).rotate(10, expand=True, resample=Image.Resampling.BICUBIC)
+    a.alpha_composite(dof(nbx, 0.85), (55, 1760))
+    a.alpha_composite(make_sticky(["谁做的？"], 290, 230, seed=293, real=True), (880, 1420))
+    shots.append(a)
+
+    # B：跌倒事件登记（在场人员、告知栏都是问号）
+    b = build_desk(W2, H2)
+    ifo = make_incident_form(283, 880, 1140).rotate(-5, expand=True, resample=Image.Resampling.BICUBIC)
+    s2 = 790 / float(ifo.width)
+    ifo = ifo.resize((int(ifo.width * s2), int(ifo.height * s2)), Image.Resampling.LANCZOS)
+    b.alpha_composite(dof(ifo, 0.20), (200, 660))
+    nbx2 = make_notebook(295, 250, 330, "事件本", (120, 84, 48)).rotate(-9, expand=True, resample=Image.Resampling.BICUBIC)
+    b.alpha_composite(dof(nbx2, 0.85), (60, 1660))
+    b.alpha_composite(make_sticky(["几点？", "谁在场？"], 320, 300, seed=297, real=True), (830, 1150))
+    shots.append(b)
+
+    # C：交接班场景（交接本 + 护理单 + 便签）
+    c = build_desk(W2, H2)
+    nb3 = make_notebook(299, 420, 560, "药品交接", (96, 76, 120)).rotate(-8, expand=True, resample=Image.Resampling.BICUBIC)
+    c.alpha_composite(dof(nb3, 0.30), (560, 560))
+    cs2 = make_care_sheet(301, 940, 1160).rotate(7, expand=True, resample=Image.Resampling.BICUBIC)
+    s3 = 760 / float(cs2.width)
+    cs2 = cs2.resize((int(cs2.width * s3), int(cs2.height * s3)), Image.Resampling.LANCZOS)
+    c.alpha_composite(dof(cs2, 0.40), (170, 880))
+    c.alpha_composite(make_sticky(["核对没签"], 280, 224, seed=303, real=True), (960, 1120))
+    shots.append(c)
+    return shots
+
+
 def init_assets():
     global BG, BASE, BROLL, S3BG
     load_timeline()
@@ -758,7 +809,7 @@ def scene_suit(img, t):
         layer.putalpha(a)
         img.alpha_composite(layer)
 
-    cp = clamp((lt - span * 0.40) / 0.55)
+    cp = clamp((lt - span * 0.34) / 0.50)
     if cp > 0:
         cy = 830 + int(90 * (1 - ease_out(cp)))
         op = ease_out(cp)
@@ -772,8 +823,12 @@ def scene_suit(img, t):
             d.line([(84, ly), (996, ly)], fill=(120, 160, 210, int(46 * op)))
         d.text((100, cy + 8), "对比项", font=font(22, "r"), fill=(126, 152, 184, int(255 * op)))
         d.text((1000, cy + 8), "实际用起来", font=font(22, "r"), fill=(126, 152, 184, int(255 * op)), anchor="ra")
+        # 行入场节奏同样按段长自适应，保证 4 行都能在段内出完
+        n_row = max(1, len(ROWS))
+        row_step = min(0.72, max(0.30, (span * 0.30) / n_row))
+        row_t0 = span * 0.34 + 0.18
         for i, (name, desc, hi) in enumerate(ROWS):
-            ap = clamp((lt - (span * 0.44 + i * 0.72)) / 0.45)
+            ap = clamp((lt - (row_t0 + i * row_step)) / 0.38)
             if ap <= 0:
                 continue
             ry = cy + 44 + i * 108
@@ -787,6 +842,94 @@ def scene_suit(img, t):
                    fill=(BLUE_L if hi else (176, 194, 216)) + (int(255 * ap),), anchor="ra")
         img.alpha_composite(layer)
 
+    draw_subtitles(img, t)
+
+
+# ---------------- 场景 3.5：网络版 + 手机 APP（可选） ----------------
+def scene_extra(img, t):
+    """追加提示段。不伪造软件界面：只画「屏幕 + 手机」两块形状示意，
+    文字说明两端各做什么，避免观众误以为是真实手机截图。"""
+    E = P.EXTRA
+    lt = t - T5
+    span = max(2.0, T3 - T5)
+
+    bg = s3_backdrop(clamp(lt / 0.40))
+    if bg is not None:
+        img.alpha_composite(bg)
+
+    draw_text(img, (56, 208), "部署方式", 30, BLUE_L, "b")
+    draw_text(img, (56, 250), "网络版 + 手机 APP", 52, WHITE, "b")
+
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+
+    # 左侧：显示器（示意）
+    p1 = clamp((lt - 0.35) / 0.55)
+    if p1 > 0:
+        o1 = ease_out(p1)
+        dx = int(-40 * (1 - o1))
+        sx, sy, sw, sh = 70 + dx, 400, 520, 330
+        paste_shadow(layer, sx, sy, sw, sh, 18, blur=24, alpha=int(150 * o1), dy=10)
+        d.rounded_rectangle([sx, sy, sx + sw, sy + sh], radius=18,
+                            fill=(22, 44, 76, int(235 * o1)),
+                            outline=(120, 170, 240, int(150 * o1)), width=2)
+        # 屏幕里的三行「行块」，只做示意不写字
+        for i in range(4):
+            bw = sw - 90 - (60 if i == 3 else 0)
+            d.rounded_rectangle([sx + 40, sy + 56 + i * 62, sx + 40 + bw, sy + 56 + i * 62 + 34],
+                                radius=8, fill=(255, 255, 255, int((18 - i * 3) * o1)))
+        d.rounded_rectangle([sx + sw / 2 - 90, sy + sh + 16, sx + sw / 2 + 90, sy + sh + 30],
+                            radius=7, fill=(150, 175, 205, int(200 * o1)))
+        d.text((sx + sw / 2, sy + sh + 74), "网络版 · 多台电脑同时在线",
+               font=font(25, "b"), fill=(214, 228, 244, int(255 * o1)), anchor="ma")
+
+    # 右侧：手机（示意）
+    p2 = clamp((lt - 0.62) / 0.55)
+    if p2 > 0:
+        o2 = ease_out(p2)
+        mx, my, mw, mh = 730, 392, 268, 400
+        paste_shadow(layer, mx, my, mw, mh, 34, blur=26, alpha=int(170 * o2), dy=12)
+        d.rounded_rectangle([mx, my, mx + mw, my + mh], radius=30,
+                            fill=(22, 44, 76, int(240 * o2)),
+                            outline=(120, 170, 240, int(160 * o2)), width=3)
+        d.rounded_rectangle([mx + 96, my + 14, mx + mw - 96, my + 24], radius=5,
+                            fill=(150, 175, 205, int(160 * o2)))
+        for i in range(4):
+            bh = 46 if i == 0 else 36
+            d.rounded_rectangle([mx + 24, my + 48 + i * 62, mx + mw - 24, my + 48 + i * 62 + bh],
+                                radius=9, fill=(255, 255, 255, int((20 - i * 4) * o2)))
+        d.text((mx + mw / 2, my + mh + 74), "手机 APP 端 · 随手录",
+               font=font(25, "b"), fill=(214, 228, 244, int(255 * o2)), anchor="ma")
+
+    # 中间连接：一条虚线 + 括号说明
+    p3 = clamp((lt - 0.95) / 0.5)
+    if p3 > 0:
+        o3 = ease_out(p3)
+        for i in range(7):
+            d.ellipse([614 + i * 16, 596, 620 + i * 16, 602], fill=BLUE_L + (int(190 * o3),))
+        d.text((703, 646), "同一套数据", font=font(24, "r"), fill=MUTED + (int(230 * o3),), anchor="mm")
+
+    img.alpha_composite(layer)
+
+    # 三条要点，逐条浮出
+    ty = 1010
+    for i, (h, s) in enumerate(E["points"]):
+        p = clamp((lt - (1.10 + i * 0.42)) / 0.45)
+        if p <= 0:
+            continue
+        op = ease_out(p)
+        yy = ty + i * 128 + int(16 * (1 - op))
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(lay)
+        dd.rounded_rectangle([56, yy, 1024, yy + 104], radius=18,
+                             fill=(255, 255, 255, int(24 * op)),
+                             outline=(120, 170, 240, int(95 * op)))
+        dd.ellipse([88, yy + 38, 118, yy + 68], fill=BLUE + (int(240 * op),))
+        dd.text((148, yy + 24), h, font=font(31, "b"), fill=WHITE + (int(255 * op),))
+        dd.text((148, yy + 64), s, font=font(25, "r"), fill=(186, 206, 230, int(245 * op),))
+        img.alpha_composite(lay)
+
+    draw_topbar(img, t, "网络版")
     draw_subtitles(img, t)
 
 
@@ -915,7 +1058,7 @@ def scene_poster(img, t):
     d.text((W / 2, 1064), PHONE, font=font(100, "b"), fill=WHITE + (a,), anchor="mm")
     d.text((W / 2, 1140), "（微信同号）", font=font(34, "r"), fill=BLUE_L + (a,), anchor="ma")
 
-    chips = ["一次付费永久使用", "本地保存数据", "断网离线可用"]
+    chips = getattr(P, "END_CHIPS", ["一次付费永久使用", "本地保存数据", "断网离线可用"])
     cw, gap = 300, 16
     start = (W - (len(chips) * cw + (len(chips) - 1) * gap)) / 2
     for i, c in enumerate(chips):
@@ -923,6 +1066,19 @@ def scene_poster(img, t):
         d.rounded_rectangle([x, 1268, x + cw, 1326], radius=29,
                             fill=(255, 255, 255, int(16 * op)), outline=(130, 175, 240, int(66 * op)))
         d.text((x + cw / 2, 1297), c, font=font(26, "r"), fill=(216, 228, 244) + (a,), anchor="mm")
+
+    # 项目若声明了 EXTRA（网络版 / 手机 APP），片尾再挂一条，别只在中段提一次
+    if hasattr(P, "EXTRA"):
+        ep = clamp((t - T3 - 1.5) / 0.6)
+        if ep > 0:
+            ea = int(255 * ease_out(ep))
+            etxt = "支持网络版部署 · 配手机 APP 端"
+            etw = text_w(etxt, 28, "b") + 76
+            ex0 = (W - etw) / 2
+            d.rounded_rectangle([ex0, 1356, ex0 + etw, 1414], radius=29,
+                                fill=(34, 96, 190, int(90 * ease_out(ep))),
+                                outline=BLUE_L + (int(170 * ease_out(ep)),))
+            d.text((W / 2, 1385), etxt, font=font(28, "b"), fill=WHITE + (ea,), anchor="mm")
 
     sl = 40
     while text_w(P.SLOGAN, sl, "b") > 1000 and sl > 24:
@@ -944,9 +1100,14 @@ def render_frame(t):
         n = len(SCREENS)
         idx = int((t - TL["s2"]["start"] + 0.30) / (TL["s2"]["dur"] / float(n))) + 1
         draw_topbar(img, t, "功能", max(1, min(n, idx)), n)
-    elif t < T3:
+    elif T5 is None and t < T3:
         scene_suit(img, t)
         draw_topbar(img, t, "适配")
+    elif T5 is not None and t < T5:
+        scene_suit(img, t)
+        draw_topbar(img, t, "适配")
+    elif T5 is not None and t < T3:
+        scene_extra(img, t)
     else:
         scene_poster(img, t)
         ImageDraw.Draw(img).rectangle([0, 0, W * clamp(t / DUR), 5], fill=BLUE + (240,))
