@@ -572,6 +572,12 @@
             }
         }
     </style>
+    <script>
+        window.LinziHubTrackConfig = {
+            productCode: 'aquapilot'
+        };
+    </script>
+    <script src="../../assets/js/linzihub-web-track.js" defer></script>
 </head>
 <body>
 
@@ -588,7 +594,7 @@
             <span>一机一码，离线激活</span>
         </div>
         <div class="hero-cta">
-            <a class="btn btn-download" href="http://14.215.237.133:1030/AquaPilot.zip" target="_blank">📥 下载 Windows 版</a>
+            <a class="btn btn-download" data-track="download" href="http://14.215.237.133:1030/AquaPilot.zip" target="_blank">📥 下载 Windows 版</a>
             <a class="btn btn-ghost" href="#feature">先看看功能界面</a>
         </div>
     </div>
@@ -1036,7 +1042,7 @@
         <h2>安装与激活：场部电脑装好就能录</h2>
         <p>Windows 桌面程序，单一安装包，不需要另装运行库。首次启动读取本机机器码，在授权页粘贴授权码完成离线验签，之后不再需要联网。</p>
         <div class="center">
-            <a class="btn btn-download" href="http://14.215.237.133:1030/AquaPilot.zip" target="_blank">📥 下载 Windows 版</a>
+            <a class="btn btn-download" data-track="download" href="http://14.215.237.133:1030/AquaPilot.zip" target="_blank">📥 下载 Windows 版</a>
         </div>
         <div class="steps">
             <div class="step">
@@ -1064,7 +1070,7 @@
         <h2>购买授权：一次付费，永久使用</h2>
         <p>买断制永久授权，一机一码，绑定本机机器码，不设到期时间、不按年收费。换电脑需要重新取机器码申请授权，数据用备份文件迁移。</p>
         <div class="center">
-            <a class="btn btn-buy" href="https://ifdian.net/item/490eb656f05311f192e152540083324c" target="_blank">💰 前往购买授权</a>
+            <a class="btn btn-buy" data-track="purchase" href="https://ifdian.net/item/490eb656f05311f192e152540083324c" target="_blank">💰 前往购买授权</a>
         </div>
         <p class="center" style="color:#6b7280; font-size:14px; margin-top:6px;">付款后按机器码发放授权码 · 离线验签，不联网校验</p>
         <p class="center" style="color:#94a3b8; font-size:13.5px; margin-top:10px;">具体价格与活动以下单页面为准；换机流程：旧机备份 → 新机装机取机器码 → 重新签发授权 → 新机恢复数据。</p>
@@ -1127,8 +1133,8 @@
     <div class="final-cta">
         <h2>这一季的账，别再靠回忆</h2>
         <p>把手上几口塘和最近一个月的投喂录进去，月底看一眼单位成本，就知道这套东西值不值——半天就能判断。</p>
-        <a class="btn btn-download" href="http://14.215.237.133:1030/AquaPilot.zip" target="_blank">📥 下载 Windows 版</a>
-        <a class="btn btn-buy" href="https://ifdian.net/item/490eb656f05311f192e152540083324c" target="_blank">💰 购买买断授权</a>
+        <a class="btn btn-download" data-track="download" href="http://14.215.237.133:1030/AquaPilot.zip" target="_blank">📥 下载 Windows 版</a>
+        <a class="btn btn-buy" data-track="purchase" href="https://ifdian.net/item/490eb656f05311f192e152540083324c" target="_blank">💰 购买买断授权</a>
         <div class="small">Windows 10 / 11（64 位）｜ 单机版，无需服务器 ｜ 一次买断，永久使用 ｜ 支持定制修改开发</div>
     </div>
 
