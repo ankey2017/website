@@ -6,8 +6,8 @@
 
 ## 产品排序约定（重要）
 - **新产品一律排最前**（用户 2026-11-28 明确要求）。首页 `product-grid` 的卡片顺序与全站导航中的产品顺序保持一致，均按「新 → 旧」。
-- 当前顺序（15 款，新→旧）：**颐养通 carePilot** → 配送通 deliverPilot → 渔管通 aquaPilot → 幼管通 kindyPilot → 飞租通 droneRent → 播销通 liveSell → 物管通 estatePilot → 资管易 assetKeeper → 客销管家 autoCRM → 广告工程管家 adProManager → 仓管通 stockKeeper → 码小匠 codeCraft → 租管通 rentKeeper → 货物销售管理系统 saleSystem → 企档通 qidantong。
-- 导航已到 18 项（首页 + 15 产品 + 售后与授权）：产品页 nav 字号统一 **13.5px / margin 6px**（13 款时是 14.5px/8px），再加产品要继续压或改横向滚动。
+- 当前顺序（16 款，新→旧）：**民宿通 innPilot** → 颐养通 carePilot → 配送通 deliverPilot → 渔管通 aquaPilot → 幼管通 kindyPilot → 飞租通 droneRent → 播销通 liveSell → 物管通 estatePilot → 资管易 assetKeeper → 客销管家 autoCRM → 广告工程管家 adProManager → 仓管通 stockKeeper → 码小匠 codeCraft → 租管通 rentKeeper → 货物销售管理系统 saleSystem → 企档通 qidantong。
+- 导航已到 18 项（首页 + 16 产品 + 售后与授权；about 页多「关于我们」共 19 项）：产品页 nav 字号统一 **13.5px / margin 6px**（13 款时是 14.5px/8px），再加产品要继续压或改横向滚动。
 - 新版产品页模板（carePilot / deliverPilot / aquaPilot 等，2026-11 之后）：`body` 底色 `#f5f7fa`、文字 `#303133`；`h2` 用 `#0b4bb3`、`h3` 左边框 `#1677ff`、正文 `#4b5563`；下载按钮 `#52c41a`、购买按钮 `#ff4d4f`；页头为 渐变 `#2563eb→#1e40af` + `h1`(中文名) + `.en`(英文名) + `.sub` + `.kv` + `.hero-cta`；组件已扩展出 `.flow`(流程条)、`.shot-grid.two/.three`、`table.cmp td small`。老页面（codeCraft/rentKeeper/saleSystem 等）仍是 `#f8fafc` + `#2563eb/#10b981` 一套，新建页请照 `products/deliverPilot/index.html` 抄。
 
 - 新增产品时：① 建 `products/<slug>/index.html`；② 在 `index.html` 的 `product-grid` **最前面**插入 pcard，并把后续卡片注释序号 +1；③ 重建所有页面 `<nav>`（产品页前缀 `../`，about.html / about-us.html 前缀 `products/`）。**注意 about-us.html 的 nav 常被漏掉**，它用 `class="current"` 标记当前页。
@@ -18,6 +18,7 @@
 - **联系方式：18929748802**（林子，微信同号）。新增页面如需电话，必须与之一致；JSON-LD 内为 `+86-18929748802`。
 - 授权模式统一表述为「买断制、一机一码、本地离线校验、1 次免费换机补发」。
 - 未激活状态的表述差异：飞租通/播销通/客销管家/物管通/幼管通只能「查看界面」，资管易可试录 10 项，其余为「试用版限额」。按钮文案随之区分「下载 Windows 版」与「下载 Windows 试用版」。
+- 民宿通 innPilot（2026-12 新增）：**首次安装可试用 90 天**，试用期内全部功能开放，到期后只能查看历史数据与备份；激活需「授权码 + 授权串」两项同时提供（Ed25519 离线验签）。产品标识 `innpilot`（注意不是旧名 staypilot）。不接 OTA 官方 API（手动接单 + Excel 导入 + 房量半自动推送）。
 
 ## 注意
 - 产品页购买按钮若仍是 `【替换成...】` 占位，说明该商品链接未填写，属待补项。

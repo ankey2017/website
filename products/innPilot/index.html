@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>民宿通 InnPilot - 民宿客栈经营管理单机软件｜林子软件工具库</title>
+    <meta name="description" content="民宿通 InnPilot，面向民宿、客栈与乡村小院的单机版经营管理系统：房态日历、预订与渠道归集、入住与退房、房价与套餐、客户会员、保洁与维修、收银账单、财务应收、物资布草、员工排班与经营报表。Windows 单机版，数据本地存储，一机一码永久授权，首次安装可试用 90 天。">
+    <meta name="keywords" content="民宿通,InnPilot,民宿管理软件,客栈管理系统,民宿房态管理,预订管理,OTA渠道管理,民宿收银,保洁派单,布草管理,单机版民宿软件,买断制软件">
+    <meta property="og:title" content="民宿通 InnPilot - 房态、预订、收银、保洁，一台电脑管一家民宿">
+    <meta property="og:description" content="Windows 单机版民宿经营管理：房态日历一屏看清，渠道订单不重不漏，退房自动派保洁，出租率与 RevPAR 当天可见，数据留在前台电脑。">
+    <meta property="og:type" content="product">
+    <meta property="og:image" content="../../assets/img/innPilot/home.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", system-ui, -apple-system, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #303133;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            color: inherit;
+        }
+
+        /* ---------- 头部 ---------- */
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: #fff;
+            padding: 56px 16px 64px;
+            text-align: center;
+            position: relative;
+        }
+        header .badge-top {
+            display: inline-block;
+            font-size: 13px;
+            letter-spacing: .5px;
+            background: rgba(255, 255, 255, .16);
+            border: 1px solid rgba(255, 255, 255, .3);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        header h1 {
+            font-size: 36px;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        header .en {
+            font-size: 15px;
+            letter-spacing: 3px;
+            color: #dbeafe;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        header .sub {
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 500;
+            letter-spacing: .3px;
+            text-shadow: 0 1px 3px rgba(15, 23, 42, .22);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header .kv {
+            display: flex;
+            justify-content: center;
+            gap: 10px 26px;
+            flex-wrap: wrap;
+            margin-top: 26px;
+            font-size: 15px;
+            opacity: .95;
+        }
+        header .kv span::before {
+            content: "✓";
+            color: #6ee7b7;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+        .hero-cta {
+            margin-top: 32px;
+        }
+        nav {
+            background-color: #1e40af;
+            padding: 12px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(30, 64, 175, .25);
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 6px;
+            font-size: 13.5px;
+            white-space: nowrap;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- 布局 ---------- */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .wrap {
+            padding-bottom: 40px;
+        }
+        .section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 36px 36px 32px;
+            margin: 26px 0;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, .05);
+        }
+        h2 {
+            color: #0b4bb3;
+            font-size: 25px;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+        .h2-sub {
+            color: #606266;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+        h3 {
+            color: #1f2d3d;
+            font-size: 20px;
+            margin: 36px 0 6px;
+            padding-left: 12px;
+            border-left: 4px solid #1677ff;
+        }
+        h3:first-of-type {
+            margin-top: 8px;
+        }
+        p {
+            color: #4b5563;
+        }
+        .desc-text {
+            color: #606266;
+            margin: 12px 0 0;
+            font-size: 15.5px;
+        }
+        .vlist {
+            list-style: none;
+            margin: 14px 0 0;
+        }
+        .vlist li {
+            position: relative;
+            padding: 6px 0 6px 26px;
+            font-size: 15.5px;
+            color: #4b5563;
+        }
+        .vlist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            color: #52c41a;
+            font-weight: bold;
+        }
+        .vlist li b {
+            color: #1f2d3d;
+        }
+
+        /* ---------- 按钮 ---------- */
+        .btn {
+            display: inline-block;
+            padding: 14px 34px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            margin: 8px 6px;
+            transition: transform .15s, box-shadow .15s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+        }
+        .btn-download {
+            background: #52c41a;
+            color: #fff;
+        }
+        .btn-buy {
+            background: #ff4d4f;
+            color: #fff;
+        }
+        .btn-ghost {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .55);
+        }
+        .center {
+            text-align: center;
+        }
+
+        /* ---------- 价值卡片 ---------- */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+        .value-card {
+            background: #f7f9fc;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 22px 20px;
+        }
+        .value-card .ico {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .value-card h4 {
+            font-size: 17px;
+            color: #0b4bb3;
+            margin-bottom: 6px;
+        }
+        .value-card p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        /* ---------- 流程条 ---------- */
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 0 4px;
+            padding: 16px 18px;
+            background: #f0f7ff;
+            border: 1px dashed #b8d8ff;
+            border-radius: 10px;
+        }
+        .flow span.node {
+            font-size: 14.5px;
+            color: #0b4bb3;
+            background: #fff;
+            border: 1px solid #b8d8ff;
+            border-radius: 999px;
+            padding: 4px 14px;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .flow span.arrow {
+            color: #91caff;
+            font-size: 14px;
+        }
+
+        /* ---------- 截图 ---------- */
+        .shot {
+            margin: 18px 0 0;
+            background: #f1f5f9;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 8px;
+            cursor: zoom-in;
+            transition: border-color .15s;
+        }
+        .shot:hover {
+            border-color: #91caff;
+        }
+        .shot img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        .shot-cap {
+            font-size: 13px;
+            color: #606266;
+            text-align: center;
+            padding: 8px 0 2px;
+        }
+        .shot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .shot-grid .shot {
+            margin: 0;
+        }
+        .shot-grid.two {
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        }
+        .shot-grid.three {
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        }
+        .shot-note {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        /* ---------- 提示框 ---------- */
+        .tip-box {
+            background: #fffbe6;
+            border-left: 4px solid #faad14;
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 15px;
+            color: #8a6100;
+        }
+        .tip-box strong {
+            color: #7a5600;
+        }
+
+        /* ---------- 对比表 ---------- */
+        .cmp-wrap {
+            overflow-x: auto;
+            margin-top: 22px;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+        }
+        table.cmp {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+            font-size: 15px;
+        }
+        table.cmp th,
+        table.cmp td {
+            padding: 13px 14px;
+            text-align: center;
+            border-bottom: 1px solid #eef2f7;
+        }
+        table.cmp thead th {
+            background: #fafafa;
+            color: #303133;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        table.cmp tbody th {
+            text-align: left;
+            font-weight: 500;
+            color: #303133;
+            background: #fafbfc;
+            white-space: nowrap;
+        }
+        table.cmp td.self {
+            background: #f0f7ff;
+            color: #0b4bb3;
+            font-weight: 600;
+        }
+        table.cmp td.no {
+            color: #94a3b8;
+        }
+        table.cmp .yes {
+            color: #52c41a;
+            font-weight: 600;
+        }
+        table.cmp td small {
+            display: block;
+            color: #94a3b8;
+            font-size: 12.5px;
+            font-weight: 400;
+        }
+        table.cmp.fee td:first-child,
+        table.cmp.fee th:first-child {
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        /* ---------- 适用行业 ---------- */
+        .who-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .who-card {
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 18px 20px;
+            background: #fff;
+        }
+        .who-card h4 {
+            font-size: 16px;
+            color: #0b4bb3;
+            margin-bottom: 4px;
+        }
+        .who-card p {
+            font-size: 14px;
+            color: #606266;
+        }
+        .who-card .role-tag {
+            display: inline-block;
+            font-size: 12px;
+            background: #e8f2ff;
+            color: #0b4bb3;
+            border-radius: 4px;
+            padding: 1px 8px;
+            margin-bottom: 8px;
+        }
+
+        /* ---------- 步骤 ---------- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .step {
+            position: relative;
+            background: #f7f9fc;
+            border: 1px solid #e4e7ed;
+            border-radius: 10px;
+            padding: 20px 18px;
+        }
+        .step .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #1677ff;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .step p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        /* ---------- FAQ ---------- */
+        .faq-item {
+            padding: 16px 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-item strong {
+            display: block;
+            color: #0b4bb3;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        .faq-item p {
+            color: #4b5563;
+            font-size: 15px;
+        }
+
+        /* ---------- 底部 CTA ---------- */
+        .final-cta {
+            background: linear-gradient(135deg, #0b4bb3 0%, #1677ff 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 44px 32px;
+            text-align: center;
+            margin: 26px 0;
+        }
+        .final-cta h2 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .final-cta p {
+            color: rgba(255, 255, 255, .92);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .final-cta .small {
+            font-size: 13px;
+            opacity: .85;
+            margin-top: 14px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 16px 40px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        footer a {
+            color: #1677ff;
+            text-decoration: none;
+        }
+        footer .footer-logo {
+            height: 46px;
+            width: auto;
+            margin: 0 auto 14px;
+            opacity: .92;
+        }
+        footer .footer-afdian {
+            margin-bottom: 8px;
+        }
+
+        /* ---------- 图片放大 ---------- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .92);
+            z-index: 999;
+            padding: 28px;
+            overflow: auto;
+            cursor: zoom-out;
+        }
+        .lightbox.on {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .lightbox img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+        .lightbox .close {
+            position: fixed;
+            top: 14px;
+            right: 22px;
+            color: #fff;
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            opacity: .8;
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 40px 16px 44px;
+            }
+            header h1 {
+                font-size: 26px;
+            }
+            header .sub {
+                font-size: 15.5px;
+            }
+            .section {
+                padding: 24px 18px;
+                border-radius: 10px;
+            }
+            h2 {
+                font-size: 21px;
+            }
+            h3 {
+                font-size: 18px;
+                margin-top: 28px;
+            }
+            .btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 320px;
+                font-size: 16px;
+            }
+            nav a {
+                margin: 0 5px;
+                font-size: 13px;
+            }
+        }
+    </style>
+    <script>
+        window.LinziHubTrackConfig = {
+            productCode: 'innpilot'
+        };
+    </script>
+    <script src="../../assets/js/linzihub-web-track.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="badge-top">Windows 单机版 · 买断制 · 可试用 90 天</div>
+        <h1>民宿通</h1>
+        <div class="en">InnPilot</div>
+        <p class="sub">房态靠喊、订单记在本子上、押金收现金、退房忘了派保洁——十几间房的店，旺季最怕就这几处漏钱。<br>把房态、预订、入住、收银、保洁和报表，收进前台那一台电脑里。</p>
+        <div class="kv">
+            <span>数据留在前台电脑，不上云</span>
+            <span>一次买断，无年费</span>
+            <span>断网也能办理入住</span>
+            <span>一机一码，离线激活</span>
+        </div>
+        <div class="hero-cta">
+            <a class="btn btn-download" data-track="download" href="http://14.215.237.133:1030/InnPilot.zip" target="_blank">📥 下载 Windows 版</a>
+            <a class="btn btn-ghost" href="#feature">先看看功能界面</a>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="../../index.html">首页</a>
+    <a href="../innPilot/index.html">民宿通</a>
+    <a href="../carePilot/index.html">颐养通</a>
+    <a href="../deliverPilot/index.html">配送通</a>
+    <a href="../aquaPilot/index.html">渔管通</a>
+    <a href="../kindyPilot/index.html">幼管通</a>
+    <a href="../droneRent/index.html">飞租通</a>
+    <a href="../liveSell/index.html">播销通</a>
+    <a href="../estatePilot/index.html">物管通</a>
+    <a href="../assetKeeper/index.html">资管易</a>
+    <a href="../autoCRM/index.html">客销管家</a>
+    <a href="../adProManager/index.html">广告工程管家</a>
+    <a href="../stockKeeper/index.html">仓管通</a>
+    <a href="../codeCraft/index.html">码小匠</a>
+    <a href="../rentKeeper/index.html">租管通</a>
+    <a href="../saleSystem/index.html">货物销售管理系统</a>
+    <a href="../qidantong/index.html">企档通</a>
+    <a href="../../about.html">售后与授权</a>
+</nav>
+
+<div class="container wrap">
+
+    <!-- 一、痛点与价值 -->
+    <div class="section">
+        <h2>民宿的钱，最容易漏在"房态"和"一张单"上</h2>
+        <p class="h2-sub">订单散在四五个平台和两个微信里，房态靠喊、账目靠记；一到旺季就出现重单、超售、漏收款，退房后忘了派保洁，房间空着却卖不出去。</p>
+
+        <p>民宿通把店里的一天串成一条主线：平台订单到达或微信直订登记 → 排房 → 入住登记、收押金 → 在住消费与续住换房 → 退房结算 → 自动派保洁、查房放房 → 回访复购。任何一个环节出问题，都会在主线上留下记录，并推到工作台的待办里——<b>先把"一间房今天归谁、明天归谁"说清楚，再把"这一单收了多少钱、这间房什么时候能再卖"说清楚。</b></p>
+
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="ico">🛏️</div>
+                <h4>房态一屏看清，脏房卖不出去</h4>
+                <p>按楼栋、楼层铺开房态图，空房绿、在住蓝、待清洁黄、维修灰、锁房红。房态只能按状态机流转，在住不能直接变空房；排房和入住两处都校验净房。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">📵</div>
+                <h4>渠道订单不重不漏</h4>
+                <p>携程、美团、飞猪、抖音与微信直订归到同一张表，按渠道单号去重；可售房量为 0 时禁止新建预订，渠道房量推送也不超过可售数——超售在系统层面被拦住。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">💰</div>
+                <h4>一单到底，退房当场结清</h4>
+                <p>房费、客房增值消费、押金、折扣在一张账单里；房费、消费、押金、赔偿四项校验不通过不允许结账。押金单独台账，日终与现金核对。</p>
+            </div>
+            <div class="value-card">
+                <div class="ico">🧹</div>
+                <h4>退房后，房间能尽快再卖</h4>
+                <p>退房结算完成即自动生成清洁任务，打卡开始、完成、查房、放房形成闭环；清洁超 90 分钟未完成标红提醒店长，未查房通过的房间不允许售卖。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二、功能详解 -->
+    <div class="section" id="feature">
+        <h2>功能详解：跟着一间接待走一遍</h2>
+        <p class="h2-sub">下面都是软件里的真实界面（数据为演示数据）。接单确认 → 排房 → 入住登记 → 退房结算 → 保洁查房 → 放房，就是一间接待的完整一圈。</p>
+
+        <div class="flow">
+            <span class="node">接单确认</span><span class="arrow">→</span>
+            <span class="node">排房</span><span class="arrow">→</span>
+            <span class="node">入住登记</span><span class="arrow">→</span>
+            <span class="node">住宿期服务</span><span class="arrow">→</span>
+            <span class="node">退房结算</span><span class="arrow">→</span>
+            <span class="node">保洁查房</span><span class="arrow">→</span>
+            <span class="node">回访复购</span>
+        </div>
+
+        <h3>1. 工作台：今天住着多少人，哪件事还没做</h3>
+        <p class="desc-text">登录第一屏是八张指标卡：今日在住（附出租率）、今日预抵（已排房 / 待排房）、今日预离（附延迟退房）、可售空房（净房 / 脏房）、今日营收、出租率、平均房价 ADR、RevPAR。下面接着今日预抵预离、今日待办、近 7 日出租率与渠道占比。</p>
+        <div class="shot">
+            <img src="../../assets/img/innPilot/home.png" alt="民宿通工作台界面" loading="lazy">
+            <div class="shot-cap">工作台：八张指标卡 + 今日待办 + 近 7 日出租率 + 渠道占比</div>
+        </div>
+        <ul class="vlist">
+            <li><b>指标卡能点进去：</b>「今日预抵」点开就是今天该到店的订单，「可售空房」点开就是房态日历，不用先翻菜单。</li>
+            <li><b>待办自动生成：</b>平台订单超 30 分钟未确认、今日到店未排房、可售房不足（超售风险）、退房后清洁超时、查房未通过、报修未闭环、押金未退、协议单位账期临近、渠道房量推送失败。</li>
+            <li><b>指标口径写死在系统里：</b>出租率 = 已售间夜 ÷ 可售间夜，ADR = 客房收入 ÷ 已售间夜，RevPAR = 客房收入 ÷ 可售间夜；房费以外的增值消费不计入 ADR 与 RevPAR。</li>
+        </ul>
+
+        <h3>2. 房态日历：一间房今天归谁，明天归谁</h3>
+        <p class="desc-text">民宿通使用频率最高的页面。按楼栋与楼层分组，每个房间一块卡片，显示房号、房型、当前客人、离店日期与房态颜色；<b>点卡片直接办理入住、换房、续住、退房、锁房或派清洁</b>，不要求先进入菜单再找按钮。</p>
+        <div class="shot">
+            <img src="../../assets/img/innPilot/fantgl.png" alt="房态日历界面" loading="lazy">
+            <div class="shot-cap">房态日历：按楼栋楼层铺开的房态图，点房间直接操作</div>
+        </div>
+        <ul class="vlist">
+            <li><b>六种房态，颜色固定：</b>空房（净房）绿、在住蓝、待清洁黄、清洁中、维修灰、锁房红；不允许跨级跳变，在住不能直接变空房，必须先经过待清洁。</li>
+            <li><b>锁房不参与可售：</b>为团队、内部用房或维修预留的房间，锁房期间不计入可售，预留到期自动释放。</li>
+            <li><b>房态图是操作入口而不是看板：</b>换房、续住、置维修、派清洁都在卡片上完成，变更经状态机校验后即时反映。</li>
+            <li><b>日历视图看未来 14 天：</b>按日期横向查看每间房占用情况，接长住与整院订单心里有底。</li>
+        </ul>
+
+        <h3>3. 预订管理：几个平台的单，归到一张表</h3>
+        <p class="desc-text">把携程、美团、飞猪、抖音与微信直订的订单归集到同一张表，前台不必来回切后台。平台订单可手动录入或 Excel 导入；直订订单在前台一键登记，自动带出老客户信息与历史偏好。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/yudinggl.png" alt="预订管理界面" loading="lazy">
+                <div class="shot-cap">预订管理：各渠道订单统一列表，接单、排房、改期、取消</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/yudinggl2.png" alt="预订详情与排房界面" loading="lazy">
+                <div class="shot-cap">预订详情：房型房量、入住离店日期、房价与取消政策</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>超售保护在三个时点生效：</b>新建预订时校验可售数、渠道房量推送时按可售数上限、入住登记时校验房态，任何一处不满足都拦住。</li>
+            <li><b>平台单 30 分钟内要确认：</b>超过 30 分钟未确认自动进待办；到店日 18:00 仍未到店，可标记"未到"并按取消政策处理，标记时选择是否释放房量、是否退定金。</li>
+            <li><b>订单状态独立流转：</b>待确认 → 已确认 → 待入住 → 已入住 → 已离店，另有"未到""已取消"两个终态。</li>
+            <li><b>排房有偏好：</b>优先满足客人偏好（楼层、床型、安静、连住不换房），团队订单可一次占用多间并标记"团队"。</li>
+        </ul>
+
+        <h3>4. 入住与退房：一间房入住不超过 90 秒</h3>
+        <p class="desc-text">入住登记一次录入完成证件、同住人、押金与账单，页面按"左表单右账单"布局，回车即可跳下一项，常用项默认带出。前台最怕两件事：登记慢、算错账，这一页就是针对这两件事设计的。</p>
+        <div class="shot">
+            <img src="../../assets/img/innPilot/ruzugl.png" alt="入住与退房界面" loading="lazy">
+            <div class="shot-cap">入住与退房：证件登记、同住人、押金与账单同屏处理</div>
+        </div>
+        <ul class="vlist">
+            <li><b>证件登记支持多种证件：</b>身份证、护照、港澳台证件，手输或拍照存档；号码列表脱敏，只有授权角色可见全文。</li>
+            <li><b>同住人逐人登记：</b>姓名、证件号、与主客关系、年龄；未成年人单独提示，未登记人员不得留宿。</li>
+            <li><b>押金按房型标准带出：</b>普通 300、Loft 500、独栋 1000，支持现金、微信、支付宝、刷卡；押金退还记录退款方式与凭证号，现金退款需双人签字。</li>
+            <li><b>退房四项校验：</b>在住状态有效、消费全部入账、押金余额正确、损坏赔偿已登记，任一项不通过不允许结账；结账后房态置"待清洁"并派单。</li>
+            <li><b>续住与换房不用重登记：</b>续住按新日期重算房费，房态保持"在住"；换房生成换房单，账单与差价自动重算。</li>
+        </ul>
+
+        <h3>5. 客房房型与房价套餐：房型少但差异大，价格天天在变</h3>
+        <p class="desc-text">民宿房型少但差异大，同一栋楼可能每间格局都不同。系统按"房型—房间"两级管理：房型决定默认房价、可住人数与设施描述，房间可单独设置房价系数；价格用"日历 + 三档价 + 策略"覆盖，日历给出每天每房型的实际售价。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/jicda.png" alt="客房房型档案界面" loading="lazy">
+                <div class="shot-cap">房型档案：床型、可住人数、默认房价与设施清单</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/jicda2.png" alt="房间档案界面" loading="lazy">
+                <div class="shot-cap">房间档案：房号、楼栋楼层、所属房型与房价系数</div>
+            </div>
+        </div>
+        <div class="shot-grid three">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/jicda3.png" alt="日历房价界面" loading="lazy">
+                <div class="shot-cap">日历房价：每日售价与可售数，支持单日或区间改价</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/jicda4.png" alt="三档价格与策略界面" loading="lazy">
+                <div class="shot-cap">三档价与策略：平日 / 周末 / 节假日，连住与会员折扣</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/jicda5.png" alt="套餐与增值服务界面" loading="lazy">
+                <div class="shot-cap">套餐与增值服务：含早、接送、加床与整院包院</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>整院出租能管：</b>支持把一栋小院定义为一个"房间"，按整院计价与整院排房，内部房间仅作说明。</li>
+            <li><b>改价留痕：</b>每次改价记录改前改后、操作人、时间与原因；前台只能提交建议，由店长或业主确认。改价只对新预订生效，已确认订单不追溯。</li>
+            <li><b>折扣按最低一档执行，不叠加：</b>提前预订、连住、会员、余房紧张上浮，几条策略同时命中时取最优惠的一档。</li>
+            <li><b>节假日档位提前设：</b>建议提前 60 天设置，档位没设时工作台会提示，防止旺季还按平日价卖出。</li>
+        </ul>
+
+        <h3>6. 客户与会员：把"来过一次"变成"还会再来"</h3>
+        <p class="desc-text">系统自动按手机号归并同一客人的多次入住，形成消费轨迹；会员等级按累计入住次数或消费金额自动升级。客户档案含来源渠道、偏好标签（安静房、硬床、素食、带宠物、亲子）、入住历史、消费合计、储值与协议价。</p>
+        <div class="shot">
+            <img src="../../assets/img/innPilot/kehuyhy.png" alt="客户与会员界面" loading="lazy">
+            <div class="shot-cap">客户与会员：客户档案、会员等级、储值余额与协议单位</div>
+        </div>
+        <div class="cmp-wrap">
+            <table class="cmp fee">
+                <thead>
+                    <tr>
+                        <th>会员等级</th>
+                        <th>升级条件</th>
+                        <th>折扣</th>
+                        <th>权益</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>普通</th>
+                        <td>首次入住或登记即得</td>
+                        <td class="self">无</td>
+                        <td>生日券、免费停车</td>
+                    </tr>
+                    <tr>
+                        <th>银卡</th>
+                        <td>累计 3 次入住或消费满 3,000 元</td>
+                        <td class="self">98 折</td>
+                        <td>延迟退房 1 小时、单人早餐 1 份</td>
+                    </tr>
+                    <tr>
+                        <th>金卡</th>
+                        <td>累计 8 次入住或消费满 8,000 元</td>
+                        <td class="self">95 折</td>
+                        <td>免费升级房型（视房态）、接送站 1 次</td>
+                    </tr>
+                    <tr>
+                        <th>黑卡</th>
+                        <td>累计 20 次入住或消费满 20,000 元</td>
+                        <td class="self">9 折</td>
+                        <td>专属管家、免费接送、优先排房</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <ul class="vlist">
+            <li><b>储值与协议单位：</b>储值充 2,000 送 200，余额不可提现，可用于房费与客房增值消费；协议单位按协议价结算、月结账期 30 天，超额消费需审批。</li>
+            <li><b>黑名单有提示：</b>记录损坏设施、恶意逃单，预订时提示，接不接由店长决定。</li>
+            <li><b>隐私默认脱敏：</b>手机号与证件号在列表默认脱敏（前三后四）；导出含个人信息的客户数据需业主授权，导出文件写账号与时间水印并记录日志。</li>
+        </ul>
+
+        <h3>7. 渠道与 OTA：卖了多少、扣了多少、到手多少</h3>
+        <p class="desc-text">渠道是订单来源，也是佣金成本。系统按渠道维护档案、归集订单、推送房量与核算佣金。这版不接平台官方 API，采用"手动接单 + Excel 导入 + 房量半自动推送"，避免接口权限与稳定性影响门店日常经营。</p>
+        <div class="shot-grid three">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/qudaootagl.png" alt="渠道与OTA管理界面一" loading="lazy">
+                <div class="shot-cap">渠道档案：结算方式、佣金比例与账期</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/qudaootagl2.png" alt="渠道订单归集界面" loading="lazy">
+                <div class="shot-cap">订单归集：按渠道单号去重，重复导入自动拦截</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/qudaootagl3.png" alt="渠道房量与佣金界面" loading="lazy">
+                <div class="shot-cap">房量推送与佣金核算：推送失败重试并告警</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>渠道订单必须落到系统再排房：</b>平台后台只作为接单入口，防止两套房态各说各话。</li>
+            <li><b>拒单要写原因：</b>满房或价格错误可拒单，拒单率计入渠道考核；取消与未到进入渠道差异统计，用于与平台对账。</li>
+            <li><b>佣金自动算：</b>按订单金额 × 佣金比例计算，支持按渠道对账单导入核对；金额不符、重复订单、未到订单单独列为差异单逐笔处理。</li>
+            <li><b>差评生成改进任务：</b>记录各平台评分与差评内容，自动指派责任人。</li>
+        </ul>
+
+        <h3>8. 保洁与维修：退房后两小时，房间能不能再卖</h3>
+        <p class="desc-text">民宿最容易亏钱的地方不是没客人，而是有客人却交不出房。系统把保洁做成"自动派单—打卡清洁—查房—放房"的闭环，<b>未通过查房的房间不允许售卖</b>。</p>
+        <div class="shot">
+            <img src="../../assets/img/innPilot/baojieywx.png" alt="保洁与维修界面" loading="lazy">
+            <div class="shot-cap">保洁与维修：清洁任务、打卡时间、查房与报修工单</div>
+        </div>
+        <ul class="vlist">
+            <li><b>退房自动派单：</b>退房结算完成即生成清洁任务，按楼栋与在岗保洁自动或手动指派；保洁点"开始"与"完成"，记录起止时间。</li>
+            <li><b>超时标红：</b>清洁超过 90 分钟未完成标红并提醒店长，旺季一天少卖一间就是真金白银。</li>
+            <li><b>查房通过才放房：</b>客房管家或店长按查房单验收布草、客用品、设施、遗留物品；不合格退回返工并记录，通过后房态自动变"空房（净房）"。</li>
+            <li><b>报修闭环：</b>清洁或客人反馈发现故障当场登记报修，指派维修工，完工验收后才能恢复可售。</li>
+            <li><b>遗留物品登记保存 30 天：</b>贵重物品单独存放并通知客人；清洁与查房都留痕，投诉时拿得出证据。</li>
+        </ul>
+
+        <h3>9. 收银与账单：一张账单贯穿住宿全程</h3>
+        <p class="desc-text">入住时生成、在住时追加、退房时结清。账单结构固定为房费、客房增值消费、商品与其他四类，押金单独记账，折扣与冲账单独留痕。</p>
+        <div class="shot">
+            <img src="../../assets/img/innPilot/shouyinzd.png" alt="收银与账单界面" loading="lazy">
+            <div class="shot-cap">收银与账单：房费、增值消费、押金、折扣与收款一单结清</div>
+        </div>
+        <div class="cmp-wrap">
+            <table class="cmp fee">
+                <thead>
+                    <tr>
+                        <th>账单项目</th>
+                        <th>计费规则</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>房费</th>
+                        <td>日历价 × 间夜</td>
+                        <td class="self">续住与换房按新价重算差价</td>
+                    </tr>
+                    <tr>
+                        <th>加床与加早</th>
+                        <td>按间夜或按份计价</td>
+                        <td class="self">随房费一起结算，入住时确认</td>
+                    </tr>
+                    <tr>
+                        <th>客房增值消费</th>
+                        <td>洗衣、接送站、迷你吧、延时退房、代订门票按项计价</td>
+                        <td class="self">挂房账需客人确认</td>
+                    </tr>
+                    <tr>
+                        <th>商品</th>
+                        <td>饮料、土特产、伴手礼按库存扣减</td>
+                        <td class="self">库存不足时提示</td>
+                    </tr>
+                    <tr>
+                        <th>押金</th>
+                        <td>按房型标准收取，退房退还或抵扣</td>
+                        <td class="self">押金台账与营收分离</td>
+                    </tr>
+                    <tr>
+                        <th>折扣与冲账</th>
+                        <td>会员、连住、协议价取最低一档；冲账免单须填原因</td>
+                        <td class="self">超当日营收 3% 需业主确认</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <ul class="vlist">
+            <li><b>支付方式全：</b>现金、微信、支付宝、银行卡、挂账与储值抵扣，收款后可打印小票或发送电子账单。</li>
+            <li><b>日结自动生成：</b>每日 23:30 生成营业日报，按房费、增值消费、商品、其他四类汇总，按支付方式核对流水；现金长短款需登记并说明原因。</li>
+            <li><b>发票有记录：</b>支持电子普票与专票，记录抬头、税号、金额与开票状态，不做平台直连。</li>
+        </ul>
+
+        <h3>10. 财务与应收：当场结清和月结两条线分开记</h3>
+        <p class="desc-text">民宿的账有两条线：一条是客人当场结清，一条是协议单位与渠道月结。系统把两条线分开记，应收台账按客户与渠道归集，账期到了自动提醒。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/caiwumk.png" alt="财务模块界面一" loading="lazy">
+                <div class="shot-cap">财务模块：营收日报与日结，分支付方式与渠道汇总</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/caiwumk2.png" alt="应收台账界面" loading="lazy">
+                <div class="shot-cap">应收台账：协议单位与挂账客人按账期汇总，超期进催收待办</div>
+            </div>
+        </div>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/caiwumk3.png" alt="渠道结算界面" loading="lazy">
+                <div class="shot-cap">渠道结算：按渠道生成结算单，核对佣金、退款与差异单</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/caiwumk34.png" alt="费用成本与月度损益界面" loading="lazy">
+                <div class="shot-cap">费用成本与月度损益：收入减成本费用，算出这个月赚了多少</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>押金台账三栏：</b>在住押金余额、已退、抵扣，日终与现金核对，不跟营收混在一起。</li>
+            <li><b>简版损益够用：</b>收入端来自账单，成本端来自采购与工资登记，费用端手工录入；不追求精确到会计分录，但保证口径稳定、可对月份。</li>
+            <li><b>超期提醒：</b>协议单位应收超期 7 天自动进入催收待办。</li>
+        </ul>
+
+        <h3>11. 经营报表：调不调价，看数字说话</h3>
+        <p class="desc-text">报表的价值在于支持决策：调不调价、投不投渠道、要不要加保洁人手。所有报表支持按日期区间、楼栋、房型、渠道筛选，并可导出 Excel。</p>
+        <div class="shot">
+            <img src="../../assets/img/innPilot/jinybbzx.png" alt="经营报表中心界面" loading="lazy">
+            <div class="shot-cap">经营报表中心：出租率与间夜、ADR / RevPAR、渠道贡献、客源结构</div>
+        </div>
+        <ul class="vlist">
+            <li><b>十张固定报表：</b>出租率与间夜、房价与收益、渠道贡献、客源结构、增值消费、会员与复购、保洁与工单、布草与物耗、应收与押金、日结与现金流。</li>
+            <li><b>指标口径固定并注释：</b>出租率、ADR、RevPAR 三个数怎么算写在界面上，避免"营收好看、房价其实在降"。</li>
+            <li><b>增值消费单列：</b>房费以外的洗衣、接送、迷你吧等单列收入与渗透率，不混进平均房价。</li>
+        </ul>
+
+        <h3>12. 物资与布草：旺季的隐形瓶颈</h3>
+        <p class="desc-text">民宿的物资有两类最要紧：布草和客用品。布草周转不过来，房间就交不出去；客用品断货，客人体验立刻下降。系统按布草、客用品、清洁剂、商品四类管理，布草单独记在库、在用、在外洗涤三个数。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/wuzibckc.png" alt="物资与布草库存界面" loading="lazy">
+                <div class="shot-cap">物资与布草：在库 / 在用 / 在外洗涤三态计数</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/curk.png" alt="出入库与洗涤交接界面" loading="lazy">
+                <div class="shot-cap">出入库与洗涤交接：送洗、回洗、报损与领用登记</div>
+            </div>
+        </div>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/gonyinsgl.png" alt="供应商管理界面" loading="lazy">
+                <div class="shot-cap">供应商管理：结算方式、合作状态与采购建议</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/kucyj.png" alt="库存预警界面" loading="lazy">
+                <div class="shot-cap">库存预警：低于安全库存提示补货，按当日预抵提示布草是否够用</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>布草周转预警：</b>按"在库 + 在外"与当日预抵量估算，不足时提示当天加急送洗或临时调拨——40 间房一天两批客人，至少需要 3 套布草轮转。</li>
+            <li><b>清洁剂按定额领用：</b>按房型维护消耗定额，随清洁任务领用，避免过量领用。</li>
+            <li><b>月度盘点：</b>差异需说明原因并计入损耗。</li>
+        </ul>
+
+        <h3>13. 员工与排班：旺季人手、连续上班、健康证，三样都别踩线</h3>
+        <p class="desc-text">小店排班看似简单，实则最容易出问题。系统按班次排班并做三项校验：重复排班、连续上班超 6 天、休息不足 11 小时，直接阻断保存；证照到期前 30 天提醒。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/yangongpb.png" alt="员工档案与排班界面" loading="lazy">
+                <div class="shot-cap">员工档案与排班：岗位、负责区域、班次与加强班</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/yangongpb2.png" alt="排班校验界面" loading="lazy">
+                <div class="shot-cap">排班校验：重复排班、连续上班、休息不足直接拦下</div>
+            </div>
+        </div>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/yangongpb3.png" alt="考勤与提成界面" loading="lazy">
+                <div class="shot-cap">考勤与提成：实际工时、加班时长、按岗位规则月结提成</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/yangongpb4.png" alt="交接班界面" loading="lazy">
+                <div class="shot-cap">交接班：在住特殊要求、待退房、待清洁、押金与现金结余</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>交接班必填：</b>未填交班记录不允许下班打卡，在住客人的特殊要求不会在换班时丢掉。</li>
+            <li><b>证照有效期在档案里：</b>健康证与特种作业证到期前 30 天提醒。</li>
+            <li><b>提成规则按岗位设：</b>增值消费提成、好评奖励、旺季补贴，月结时自动计算。</li>
+        </ul>
+
+        <h3>14. 系统设置与操作日志：数据归店里自己管</h3>
+        <p class="desc-text">系统设置分五个页签：机构信息（名称、对外品牌、地址、电话、房量、入住退房时间）、账号与权限（角色分配、楼栋与班次绑定、启停用）、房态与接待参数（押金标准、清洁超时判定、超售保护）、收费与打印（入住单与账单模板、小票模板）、备份恢复。</p>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/xitongsj.png" alt="系统设置界面" loading="lazy">
+                <div class="shot-cap">系统设置：机构信息、房态参数、收费与打印、备份恢复</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/zanghgl.png" alt="账号管理界面" loading="lazy">
+                <div class="shot-cap">账号管理：新增账号、重置密码、角色分配与启停用</div>
+            </div>
+        </div>
+        <div class="shot-grid two">
+            <div class="shot">
+                <img src="../../assets/img/innPilot/zanghgl2.png" alt="角色权限界面" loading="lazy">
+                <div class="shot-cap">角色权限：角色—菜单—操作—数据范围四段式控制</div>
+            </div>
+            <div class="shot">
+                <img src="../../assets/img/innPilot/caozrz.png" alt="操作日志界面" loading="lazy">
+                <div class="shot-cap">操作日志：改价、冲账、删除、导出、授权激活全部留痕</div>
+            </div>
+        </div>
+        <ul class="vlist">
+            <li><b>日志记十类动作：</b>登录、退出、新增、修改、删除、改价、冲账、退款、导出、授权激活，只读，保留 36 个月。</li>
+            <li><b>改前改后的值都留着：</b>改价、冲账、免单、删除订单、导出含个人信息的数据必须记录变更前后值与审批人。</li>
+            <li><b>每天自动备份：</b>每日首次启动备份一次，保留最近 30 份，恢复前校验哈希，也能一键导出到 U 盘。</li>
+            <li><b>数据就在一个文件里：</b>%APPDATA%\InnPilot\data\innpilot.db，拷走就是完整备份。</li>
+        </ul>
+
+        <p class="shot-note">以上截图为软件实际界面，图中客人姓名、房号、金额与订单均为演示数据。</p>
+    </div>
+
+    <!-- 三、角色 -->
+    <div class="section">
+        <h2>九个岗位，各看各的，一个账号可以兼几个</h2>
+        <p class="h2-sub">民宿的岗位按"经营决策—前厅接待—客房后勤—财务"四段划分。绝大多数门店一人多岗，所以一个账号可同时授予多个角色；最小可用配置为业主、前台、客房三个账号，两三个人的店也能把权限分清。</p>
+        <div class="who-grid">
+            <div class="who-card">
+                <span class="role-tag">业主 / 总经理</span>
+                <h4>老板、合伙人</h4>
+                <p>全部模块，审批改价、冲账、免单与退款，管账号与授权，备份恢复。唯一能恢复备份、清空数据与导出含证件信息数据的角色。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">店长</span>
+                <h4>驻店店长、管家</h4>
+                <p>日常运营统筹、房价与套餐、渠道接单、异常处理、排班。不可修改授权与机器码，退款需业主审批。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">前台接待</span>
+                <h4>前台、管家助理</h4>
+                <p>接单确认、排房、入住登记、退房结算、收款与押金。不可改房价（只能申请）、不可冲账、不可导出客户数据。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">客房管家 / 保洁</span>
+                <h4>客房阿姨、保洁</h4>
+                <p>接收保洁任务、清洁打卡、查房、布草交接、报修登记。只看本楼栋房态与客人称谓，看不到手机号、证件号与金额。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">工程维修</span>
+                <h4>维修工、外聘师傅</h4>
+                <p>报修工单接单与完工、设备台账、维修费用登记。看不到客人信息与账单。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">收银 / 财务</span>
+                <h4>出纳、兼职会计</h4>
+                <p>账单、收款、退款、押金台账、发票、日结、应收与渠道佣金结算。不可修改预订与房态，不可删除已结账单。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">渠道运营</span>
+                <h4>负责 OTA 的店员</h4>
+                <p>渠道档案、房量推送、接单、评价维护、差异单。不可改房价（可提交建议），不可收款，不可见完整客户档案。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">库管 / 采购</span>
+                <h4>库管、采购</h4>
+                <p>布草与客用品出入库、洗涤单、库存预警、采购申请、供应商与盘点。不可见客户档案与账单金额。</p>
+            </div>
+            <div class="who-card">
+                <span class="role-tag">只读审计</span>
+                <h4>老板亲友、外部顾问</h4>
+                <p>只读查看报表、账单汇总与操作日志。全部写操作禁用，导出需业主授权并留痕。</p>
+            </div>
+        </div>
+        <div class="tip-box">
+            <strong>三类高风险动作单独设审批：</strong>① <b>改价</b>——前台只可提交建议，店长或业主确认，改价记录改前改后与原因；② <b>冲账与免单</b>——须填写原因，金额超过当日营收 3% 需业主二次确认；③ <b>导出含证件号或手机号的客户数据</b>——须业主授权，导出文件加注账号与时间水印。所有审批结果写入操作日志。
+        </div>
+    </div>
+
+    <!-- 四、适用人群 -->
+    <div class="section">
+        <h2>适合哪些人用</h2>
+        <p class="h2-sub">客房 8—40 间（或 3—10 个整院）、员工 2—10 人的自营民宿、精品客栈、近郊小院与景区民宿，前台电脑常开、靠微信和 Excel 管房态的最对症。</p>
+        <div class="who-grid">
+            <div class="who-card">
+                <h4>乡村民宿 / 农家院改造</h4>
+                <p>8—15 间房，2—4 人。房态靠微信群问、订单写在本子上、押金收现金——先把房态、预订和收银管起来。</p>
+            </div>
+            <div class="who-card">
+                <h4>精品民宿 / 客栈</h4>
+                <p>15—40 间房，5—10 人。多渠道订单分散易重单，房价常调难同步——渠道归集加超售保护最对症。</p>
+            </div>
+            <div class="who-card">
+                <h4>城市近郊小院</h4>
+                <p>6—12 间房，2—3 人。一人多岗，退房后忘了派保洁，房间空着卖不出——保洁闭环和待办提醒帮上忙。</p>
+            </div>
+            <div class="who-card">
+                <h4>院落群 / 整院出租</h4>
+                <p>3—10 栋整院。整院计价、连住包院、押金高，退房易扯皮——整院房型、套餐计价、押金台账与查房留痕。</p>
+            </div>
+            <div class="who-card">
+                <h4>景区民宿</h4>
+                <p>10—25 间房，旺季满房。旺季超售与漏单、价格档位混乱、账目对不上——超售保护、节假日价、日结与应收。</p>
+            </div>
+        </div>
+        <div class="tip-box">
+            <strong>说清楚不合适的情况：</strong>这版只做<b>民宿住宿经营</b>，餐饮厨房与点单出餐、农事采摘与体验活动排期、团建与研学活动、农产品销售都不在本产品范围内（由独立的农庄管理软件承接）。另外不做 OTA 平台官方 API 直连（订单以手动接单与 Excel 导入为主）、不做智能门锁与身份证读卡器的强制对接（预留接口）、不做集团多店实时汇总与收益管理算法、不做电子发票平台直连、不做财务总账与税务申报。单机版是一台电脑一个库，不支持多台电脑同时连同一个数据库。
+        </div>
+
+        <div class="tip-box" style="background:#f2f5ff;border-left-color:#2563eb;color:#16309e;">
+            <strong style="color:#16309e;">上面这些"不合适"，有一部分是能改的。</strong>如果这款软件和你店里的流程差一两步——多一个字段、换一套单据格式、加一道审批、多一条业务线——都可以做<b>定制修改开发</b>，不必为了一个环节换掉整套工具。<a href="../../about.html#custom" style="color:#1e3fd8;font-weight:600;">看看能定制什么 →</a>
+            <br>🌐 <b>需要多人同时在线、手机端操作？</b>这几款软件的网络版会陆续上线，进度和方案可以直接<a href="../../about.html#contact" style="color:#1e3fd8;font-weight:600;">联系开发者</a>。
+        </div>
+    </div>
+
+    <!-- 五、对比 -->
+    <div class="section">
+        <h2>跟纸质登记本 + 微信群、通用酒店 PMS 比，差在哪</h2>
+        <p class="h2-sub">通用酒店 PMS 管的是标准化客房与集团连锁，民宿通管的是"一间一个格局、整院出租、老板自己也要派保洁"的小店。</p>
+        <div class="cmp-wrap">
+            <table class="cmp">
+                <thead>
+                    <tr>
+                        <th>对比项</th>
+                        <th>纸质登记本 + 微信群</th>
+                        <th>通用酒店 PMS / SaaS</th>
+                        <th>民宿通</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>房态</th>
+                        <td class="no">靠喊，群里问</td>
+                        <td>有，按标准客房模型</td>
+                        <td class="self">房态图一屏看清，六种房态状态机</td>
+                    </tr>
+                    <tr>
+                        <th>渠道订单</th>
+                        <td class="no">几个后台来回切，易重单</td>
+                        <td>可接 OTA，按年收费</td>
+                        <td class="self">统一归集，渠道单号去重，超售拦截</td>
+                    </tr>
+                    <tr>
+                        <th>房价调整</th>
+                        <td class="no">随口报价，事后说不清</td>
+                        <td>有，配置复杂</td>
+                        <td class="self">日历价 + 三档价 + 策略，改价留痕</td>
+                    </tr>
+                    <tr>
+                        <th>入住与押金</th>
+                        <td class="no">本子记，押金收现金</td>
+                        <td>有，押金流程较固定</td>
+                        <td class="self">90 秒入住，押金台账与营收分离</td>
+                    </tr>
+                    <tr>
+                        <th>保洁与查房</th>
+                        <td class="no">退房后忘了派</td>
+                        <td>部分含客房打扫</td>
+                        <td class="self">退房自动派单，超 90 分钟标红，查房才放房</td>
+                    </tr>
+                    <tr>
+                        <th>整院出租</th>
+                        <td class="no">另开一本账</td>
+                        <td class="no">一般不按整院建模</td>
+                        <td class="self">一栋小院一个"房间"，整院计价排房</td>
+                    </tr>
+                    <tr>
+                        <th>布草物资</th>
+                        <td class="no">缺了才发现</td>
+                        <td class="no">多数不含</td>
+                        <td class="self">在库 / 在用 / 在外洗涤三态 + 周转预警</td>
+                    </tr>
+                    <tr>
+                        <th>报表</th>
+                        <td class="no">月底拍脑袋</td>
+                        <td>有，按模块另收费</td>
+                        <td class="self">出租率、ADR、RevPAR 当天可见</td>
+                    </tr>
+                    <tr>
+                        <th>数据在哪</th>
+                        <td>自己店里</td>
+                        <td class="no">厂商服务器</td>
+                        <td class="self">自己电脑，一个 .db 文件</td>
+                    </tr>
+                    <tr>
+                        <th>费用</th>
+                        <td>便宜</td>
+                        <td class="no">按年订阅，按房间数收费</td>
+                        <td class="self">一次买断，先试 90 天</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 六、安装与激活 -->
+    <div class="section">
+        <h2>安装与激活：前台那台电脑装好就能用</h2>
+        <p>Windows 桌面程序，单一 exe，不依赖运行库，全程只监听本机、不对外开放端口。支持 A4 激光打印机（入住单、账单）与可选 80 mm 小票机（押金凭证）。首次安装后可<b>试用 90 天，试用期内全部功能开放</b>；数据默认放在 %APPDATA%\InnPilot\，每日自动备份、保留最近 30 份。</p>
+        <div class="center">
+            <a class="btn btn-download" data-track="download" href="http://14.215.237.133:1030/InnPilot.zip" target="_blank">📥 下载 Windows 版</a>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="num">1</div>
+                <p>下载解压，双击运行（Windows 10 / 11 64 位）</p>
+            </div>
+            <div class="step">
+                <div class="num">2</div>
+                <p>先录机构信息、楼栋楼层与房型，开始 90 天试用</p>
+            </div>
+            <div class="step">
+                <div class="num">3</div>
+                <p>决定购买后，进「授权激活」页复制机器码（5 组 4 位带横杠，别改格式）</p>
+            </div>
+            <div class="step">
+                <div class="num">4</div>
+                <p>把机器码和购买凭证发出来换授权码与授权串，两项一起粘贴离线验签解锁</p>
+            </div>
+        </div>
+        <p style="color:#94a3b8; font-size:13.5px; margin-top:14px;">未激活时为试用状态，顶部显示「试用中 · 剩余 XX 天」，临近到期 7 天内弹窗提醒。试用到期后只能查看历史数据与<b>做数据备份</b>，新增、修改、退房结算、导出、审批都会被拦住——备份在过期状态下仍可用，免得因为授权问题让订单与账目保不住。激活需要授权码与授权串同时提供，缺一不可。</p>
+    </div>
+
+    <!-- 七、购买 -->
+    <div class="section">
+        <h2>购买授权：一次付费，永久使用</h2>
+        <p>买断制永久授权，一机一码，绑定前台这台电脑的机器码，不设到期时间、不按房间数收费。验签在本地完成，软件不联网校验；换电脑需要重新取机器码申请授权，数据用备份文件迁移。</p>
+        <div class="center">
+            <a class="btn btn-buy" data-track="purchase" href="https://ifdian.net/item/7c0ea76804f411f28070525400c8052f" target="_blank" rel="noopener noreferrer">💰 前往购买授权</a>
+        </div>
+        <p class="center" style="color:#6b7280; font-size:14px; margin-top:6px;">付款后按机器码发放授权码与授权串 · 离线验签，不联网校验</p>
+        <p class="center" style="color:#94a3b8; font-size:13.5px; margin-top:10px;">具体价格与活动以下单页面为准；换机流程：旧机备份 → 新机装机取机器码 → 重新签发授权 → 新机恢复数据。</p>
+    </div>
+
+    <!-- 八、FAQ -->
+    <div class="section">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+            <strong>Q：没买能先试用吗？试用到期会怎样？</strong>
+            <p>A：可以。首次安装自首次启用起算 90 天，试用期内全部功能开放，到期前 7 天弹窗提醒。试用到期后只能查看历史数据与<b>做数据备份</b>，新增、修改、退房结算、导出、审批都会被拦住。备份始终可用，避免授权问题导致订单与账目无法保全。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：携程、美团的订单能自动同步进来吗？</strong>
+            <p>A：这版不接 OTA 官方 API，采用"手动接单 + Excel 导入 + 房量半自动推送"：平台订单手动录入或按模板导入，系统按渠道单号自动去重，重复导入会被拦截并提示原订单；房量按可售数向渠道推送，推送失败重试并告警。OTA 直连放在后续版本规划里。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：会不会出现超售、重单？</strong>
+            <p>A：超售保护在三个时点生效：新建预订时校验当日可售、渠道房量推送不超过可售数、入住登记时校验房态。可售房量为 0 时新建预订直接被拦；渠道单号重复导入自动拦截。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：脏房会不会被卖给当天到店的客人？</strong>
+            <p>A：不会。房态固定为六种，不允许跨级跳变——"在住"不能直接变"空房"，必须先经过"待清洁"；预订排房与入住登记两处都校验房态，非"空房（净房）"不能排给当日到店客人。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：退房后忘了派保洁，房间空着卖不出去怎么办？</strong>
+            <p>A：退房结算完成即自动生成清洁任务并指派到人；清洁超 90 分钟未完成标红并提醒店长。清洁完成后由客房管家或店长查房，布草、客用品、设施、遗留物品逐项验收，<b>未通过查房的房间不允许售卖</b>，查房通过后房态才自动变"空房（净房）"。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：前台能随便改房价吗？</strong>
+            <p>A：不能。前台只能提交改价建议，由店长或业主确认；每次改价记录改前改后、操作人、时间与原因。改价只对新预订生效，已确认订单不追溯，避免客人到店发现价格被改。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：押金怎么管，不怕退错吗？</strong>
+            <p>A：押金按房型标准带出（普通 300、Loft 500、独栋 1000），单独记台账，与营收分离；退还时记录退款方式与凭证号，现金退款需双人签字；押金抵扣欠费时打印抵扣说明交客人签字，日终与现金核对。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：整院出租、连住包院能管吗？</strong>
+            <p>A：能。支持把一栋小院定义为一个"房间"，按整院计价与整院排房，内部房间仅作说明；套餐里可维护整院包院价与单项价；日历视图能看未来 14 天占用，接长住与整院订单时心里有数。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：会员等级和折扣是自动算的吗？</strong>
+            <p>A：是。按手机号归并同一客人的多次入住，等级按累计入住次数或消费金额自动升级：银卡 98 折、金卡 95 折、黑卡 9 折；折扣按最低一档执行、不叠加。储值与协议价单独记账。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：布草周转不过来，系统能提前提醒吗？</strong>
+            <p>A：能。布草按在库、在用、在外洗涤三个数计数，系统结合当日预抵量估算是否够用，不足时提示当天加急送洗或临时调拨；客用品低于安全库存也会预警。40 间房一天两批客人，至少需要 3 套布草轮转。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：店里就两三个人，一人兼几个岗怎么配？</strong>
+            <p>A：一个账号可同时授予多个角色。最小可用配置是业主、前台、客房三个账号；两三个人的店也可以把多个角色授给同一个人，权限仍按角色算，该留痕的地方一样留痕。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：断网还能办理入住和收款吗？</strong>
+            <p>A：能。全部数据保存在本机 SQLite 数据库文件中，装好即用、断网可跑；只有 OTA 房量推送与授权激活时短时联网，授权验签全程离线。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：电脑坏了数据会丢吗？</strong>
+            <p>A：软件每日首次启动自动备份，保留最近 30 份，恢复前校验哈希并二次确认，也能一键导出到 U 盘。但备份和数据库在同一台机器上——硬盘坏了会一起丢，建议每月导一次到 U 盘或另一台电脑。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：换电脑了怎么办？</strong>
+            <p>A：授权绑定机器码，换机要重新申请（含 1 次免费换机补发）。步骤：旧机备份并导出 → 新机装软件取新机器码 → 重新签发授权 → 激活后恢复数据。升级版本不会丢数据，也不会丢授权。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：民宿通和农庄管理是一套吗？</strong>
+            <p>A：不是。V2.0 起改为纯民宿版，餐饮厨房、农事采摘、活动排期与农产品销售都移除了，这部分业务由独立的农庄管理软件承接；民宿通只把住宿经营的房态、订单、收银、保洁做顺。</p>
+        </div>
+    </div>
+
+    <!-- 九、结尾 CTA -->
+    <div class="final-cta">
+        <h2>先把十几间房的房态和账理顺，再谈扩张</h2>
+        <p>把一栋楼的房型房间、今天的几笔预订和一个班次录进去，走一遍入住、退房、派保洁、查房放房——半天就知道这套东西合不合你的店。</p>
+        <a class="btn btn-download" data-track="download" href="http://14.215.237.133:1030/InnPilot.zip" target="_blank">📥 下载 Windows 版</a>
+        <a class="btn btn-buy" data-track="purchase" href="https://ifdian.net/item/7c0ea76804f411f28070525400c8052f" target="_blank" rel="noopener noreferrer">💰 购买买断授权</a>
+        <div class="small">Windows 10 / 11（64 位）｜ 单机版，无需服务器 ｜ 一次买断，永久使用 ｜ 支持定制修改开发</div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="container">
+        <img class="footer-logo" src="../../assets/img/linzi-logo-horizontal.png" alt="林子软件" width="134" height="46">
+        <p class="footer-contact" style="margin-bottom:8px; color:#4b5563;">联系方式：<a href="tel:18929748802" style="color:#111827;font-weight:700;text-decoration:none;">18929748802</a>（微信同号）</p>
+        <p class="footer-afdian">林子软件已入驻爱发电：<a href="https://ifdian.net/a/lin1030" target="_blank" rel="noopener noreferrer">https://ifdian.net/a/lin1030</a></p>
+        <p>© 2026 林子软件工具库 ｜ 单机工具均为买断授权模式 ｜ <a href="../../about.html">售后与授权说明</a></p>
+        <p style="font-size:13px; margin-top:6px; color:#9ca3af;">站内截图为软件真实界面，演示数据仅作示例。</p>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <span class="close" id="lbClose">&times;</span>
+    <img src="" alt="放大查看" id="lbImg">
+</div>
+
+<script>
+    (function () {
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lbImg');
+        var closeBtn = document.getElementById('lbClose');
+
+        document.querySelectorAll('.shot img').forEach(function (img) {
+            img.addEventListener('click', function () {
+                lbImg.src = img.currentSrc || img.src;
+                lbImg.alt = img.alt || '软件界面放大查看';
+                lb.classList.add('on');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLb() {
+            lb.classList.remove('on');
+            lbImg.src = '';
+            document.body.style.overflow = '';
+        }
+        lb.addEventListener('click', closeLb);
+        closeBtn.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+        });
+    })();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
